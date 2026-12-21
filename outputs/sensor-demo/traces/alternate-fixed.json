@@ -1,0 +1,127 @@
+{
+  "source_file": "sensor.S",
+  "source_sha256": "c3564c8964e9aa51afa1d226321fbac31ebf16eedafb2dfe32544eaf542754e1",
+  "elf_sha256": "7a50e71acf120314d44b724f05e2f20d0f0b1f94f974fd88dd8d6af4e1933c4b",
+  "program_passed": true,
+  "loop_cycles": 418,
+  "warm_cycles": 128,
+  "events": [
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1007,
+      "source": "sensor.S:29"
+    },
+    {
+      "pc": "0x80000038",
+      "taken": false,
+      "cycle": 1015,
+      "source": "sensor.S:29"
+    },
+    {
+      "pc": "0x80000050",
+      "taken": false,
+      "cycle": 1072,
+      "source": "sensor.S:29"
+    },
+    {
+      "pc": "0x80000068",
+      "taken": false,
+      "cycle": 1080,
+      "source": "sensor.S:29"
+    },
+    {
+      "pc": "0x80000080",
+      "taken": false,
+      "cycle": 1135,
+      "source": "sensor.S:29"
+    },
+    {
+      "pc": "0x80000098",
+      "taken": false,
+      "cycle": 1143,
+      "source": "sensor.S:29"
+    },
+    {
+      "pc": "0x800000b0",
+      "taken": false,
+      "cycle": 1151,
+      "source": "sensor.S:29"
+    },
+    {
+      "pc": "0x800000c8",
+      "taken": false,
+      "cycle": 1208,
+      "source": "sensor.S:29"
+    },
+    {
+      "pc": "0x800000e0",
+      "taken": false,
+      "cycle": 1216,
+      "source": "sensor.S:29"
+    },
+    {
+      "pc": "0x800000f8",
+      "taken": false,
+      "cycle": 1224,
+      "source": "sensor.S:29"
+    },
+    {
+      "pc": "0x80000110",
+      "taken": false,
+      "cycle": 1281,
+      "source": "sensor.S:29"
+    },
+    {
+      "pc": "0x80000128",
+      "taken": false,
+      "cycle": 1289,
+      "source": "sensor.S:29"
+    },
+    {
+      "pc": "0x80000140",
+      "taken": false,
+      "cycle": 1344,
+      "source": "sensor.S:29"
+    },
+    {
+      "pc": "0x80000158",
+      "taken": false,
+      "cycle": 1352,
+      "source": "sensor.S:29"
+    },
+    {
+      "pc": "0x80000170",
+      "taken": false,
+      "cycle": 1360,
+      "source": "sensor.S:29"
+    },
+    {
+      "pc": "0x80000188",
+      "taken": false,
+      "cycle": 1417,
+      "source": "sensor.S:29"
+    }
+  ],
+  "kernel": "fixed",
+  "packet": "alternate",
+  "samples": [
+    0,
+    128,
+    12,
+    141,
+    35,
+    156,
+    48,
+    169,
+    67,
+    180,
+    83,
+    199,
+    101,
+    224,
+    127,
+    254
+  ],
+  "checked_result": 1451
+}

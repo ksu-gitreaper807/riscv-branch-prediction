@@ -1,0 +1,57 @@
+{
+  "source_file": "candidate.S",
+  "source_sha256": "fff312af6f7987439e04b81eb9890691c235a6dc29c658803c1e809508965be7",
+  "elf_sha256": "8165fa79a6dc7c257fd2b56a9df0bdae91ba6519bc5de07c139fb86f5cd32cc1",
+  "program_passed": true,
+  "loop_cycles": 47,
+  "events": [
+    {
+      "pc": "0x80000014",
+      "taken": true,
+      "cycle": 177,
+      "source": "candidate.S:13"
+    },
+    {
+      "pc": "0x80000014",
+      "taken": true,
+      "cycle": 184,
+      "source": "candidate.S:13"
+    },
+    {
+      "pc": "0x80000014",
+      "taken": true,
+      "cycle": 191,
+      "source": "candidate.S:13"
+    },
+    {
+      "pc": "0x80000014",
+      "taken": true,
+      "cycle": 198,
+      "source": "candidate.S:13"
+    },
+    {
+      "pc": "0x80000014",
+      "taken": true,
+      "cycle": 205,
+      "source": "candidate.S:13"
+    },
+    {
+      "pc": "0x80000014",
+      "taken": true,
+      "cycle": 209,
+      "source": "candidate.S:13"
+    },
+    {
+      "pc": "0x80000014",
+      "taken": true,
+      "cycle": 213,
+      "source": "candidate.S:13"
+    },
+    {
+      "pc": "0x80000014",
+      "taken": false,
+      "cycle": 220,
+      "source": "candidate.S:13"
+    }
+  ]
+}

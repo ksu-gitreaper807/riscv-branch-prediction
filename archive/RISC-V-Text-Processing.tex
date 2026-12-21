@@ -1,0 +1,223 @@
+\documentclass[10pt,letterpaper,twocolumn]{article}
+\usepackage[margin=.75in,top=1.04in,bottom=.8in,headheight=18pt,headsep=12pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx,helvet}
+\usepackage{booktabs,fancyhdr,titlesec,balance,amsmath,tikz,pgfplots}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\pgfplotsset{compat=1.17}
+\definecolor{access}{HTML}{0072BC}
+\definecolor{ink}{HTML}{34465A}
+\newcommand{\blue}[1]{{\sffamily\bfseries\color{access}#1}}
+\setlength{\columnsep}{17pt}
+\setlength{\parindent}{11pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{{\sffamily\color{access}\Large\textbf{IEEE} Access}}
+\fancyhead[R]{\sffamily\scriptsize Kushal Gowda S et al. / Branch Prediction and Input Fuzzing on RISC-V}
+\fancyfoot[L]{\sffamily\scriptsize December 2026\quad Author manuscript}
+\fancyfoot[R]{\sffamily\scriptsize\thepage}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\titleformat{\section}{\sffamily\bfseries\color{access}\small}{\thesection.}{.5em}{\MakeUppercase}
+\titleformat{\subsection}{\sffamily\bfseries\itshape\color{ink}\footnotesize}{\thesubsection.}{.5em}{\MakeUppercase}
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+\newcommand{\capline}[2]{\par\noindent\parbox{\linewidth}{\sffamily\footnotesize\blue{#1.}\enspace #2}\par\vspace{4pt}}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\refitem}[2]{\par\noindent\hangindent=16pt\makebox[16pt][l]{[#1]}#2\par\vspace{3pt}}
+\hypersetup{pdftitle={Branch Prediction and Input Fuzzing for RISC-V Text Processing on an Artix-7 FPGA},pdfauthor={Kushal Gowda S, N Litheesh, Mayaskara Bhat and K. B. Ramesh}}
+\begin{document}
+\twocolumn[{\begin{minipage}{\textwidth}
+\vspace*{-40pt}
+\hfill\begin{tabular}{@{}r@{}}{\sffamily\fontsize{19}{22}\selectfont\color{access}\textbf{IEEE} Access}\\[-1pt]
+{\sffamily\fontsize{5.5}{7}\selectfont\color{ink}Multidisciplinary $\vert$ Rapid Review $\vert$ Open Access Journal}\end{tabular}
+\par\vspace{12pt}
+{\sffamily\scriptsize Author manuscript, 20 December 2026\par}
+\vspace{14pt}
+{\raggedright\sffamily\bfseries\fontsize{21}{25}\selectfont\color{access}Branch Prediction and Input Fuzzing for RISC-V Text Processing on an Artix-7 FPGA\par}
+\vspace{7pt}
+{\sffamily\bfseries\small Kushal Gowda S, N Litheesh, Mayaskara Bhat and K. B. Ramesh\par}
+{\footnotesize Department of Computer Science, RV College of Engineering, Bengaluru, India\par
+Corresponding author: K. B. Ramesh.\par}
+\vspace{9pt}
+{\small\hspace*{10pt}\blue{ABSTRACT}\enspace
+A program that mispredicts fewer branches can still take longer to run. We study this trade-off using a familiar text-processing task, counting the newline characters in a file. We evaluate three RISC-V loops against GNU wc and compare their execution cycles with direction misses from a Rocket predictor replay. On a 128-byte text excerpt, reversing the loop exit reduced misses from seven to one but increased execution time from 1,088 to 1,196 cycles. A four-byte loop retained seven misses and finished in 687 cycles. We then use a VexRiscv processor and a feedback-driven input generator to investigate the effects of newline placement. Across 128 paired trials in register-transfer-level simulation, a branchless newline test reduced mean cycles per 32-byte block from 386.36 to 368. It was faster in 119 trials and slower in seven. We also report physical measurements of the Rocket replay engine on an EDGE Artix-7 board using a separate sensor workload. These experiments show why a reviewer needs both branch histories and execution times to judge a code change.\par}
+\vspace{7pt}
+{\small\hspace*{10pt}\blue{INDEX TERMS}\enspace Branch prediction, field-programmable gate arrays, input fuzzing, performance measurement, RISC-V, software optimization.\par}
+\vspace{4pt}\end{minipage}}]
+\thispagestyle{first}
+\section{Introduction}
+A developer reviewing a log file may run \texttt{wc -l} to count its lines. A line counter scans the file for newline bytes. A short status log might contain one newline every few characters. A long diagnostic message might contain none in the same span. Even if two files have identical sizes and line counts, the positions of the newlines can change how often the processor predicts a branch incorrectly.
+
+Even the decision to continue a loop has a cost. A programmer can arrange for the conditional branch to be taken only at the exit. This makes the common direction easy for a predictor initialized to predict fall-through. Repeating the loop may then require a separate jump. An optimizer that rewards only fewer conditional misses overlooks that jump.
+
+We study two questions. First, when do conditional misses and elapsed cycles rank the same edits differently? Second, how much can the ordering of bytes change the cost of a program when the number of newlines is fixed? The first question concerns program structure. The second concerns input sensitivity. Both require control over the code, the data and the initial predictor state.
+
+We implement two experiments around a common display and serial interface. The replay experiment makes decisions visible one at a time. The execution experiment places a processor and an input generator in the same hardware design. An independent count checks each answer. This arrangement lets a reviewer trace a performance claim to a specific branch and input.
+
+\section{Background and scope}
+\subsection{Prediction and execution}
+A direction predictor guesses whether a conditional branch will transfer control to its target or continue sequentially. A target predictor supplies an address when a transfer is expected. A correct direction guess can still leave a processor waiting for the target. A correctly predicted jump also consumes an instruction and may affect the instruction fetch stream.
+
+Chipyard provides a framework for generating and simulating RISC-V systems [1]. We use a Rocket configuration to measure retired instruction sequences and execution intervals. A second core, VexRiscv [2], lets us examine the effect of predictor feedback on a running program. Each comparison holds the processor and measurement method fixed.
+
+\subsection{Application and unit of work}
+GNU \texttt{wc -l} counts newline characters [3]. A final line without a terminating newline contributes zero to the count. On the test system, an ASCII line feed has byte value 10. For a block $x$ of $n$ bytes, we compute
+\begin{equation}
+ D(x)=\sum_{i=0}^{n-1}\mathbf{1}[x_i=10].
+\end{equation}
+Consider a file with two records, each followed by a newline, and a third record still being written. The answer is two. Adding a line feed raises the count to three. A carriage return alone leaves it unchanged. These cases give a simple external check on the output of the RISC-V routines. We time the scan of a block already in memory. Opening a file, reading storage and printing the count lie outside the measured interval.
+
+\section{System design}
+\subsection{Mode selection and observation}
+The target board uses an XC7A50T in the FTG256 package with a 50 MHz oscillator [4]. Slide switch SW5 selects the experiment. Two synchronizer stages sample the switch. The controller accepts a change after 500,000 stable clocks, or 10 ms at the target frequency. The inactive engine receives reset. The selected engine drives a serial transmitter and a two-line character display.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[every node/.style={font=\sffamily\scriptsize,align=center},box/.style={draw=access,fill=access!5,rounded corners=2pt,minimum width=3.65cm,minimum height=.69cm},arr/.style={->,>=stealth,thick,ink}]
+\node[box] (a) at (0,0) {Rocket simulator\\retired branch trace};
+\node[box] (b) at (0,-1.15) {Rocket predictor\\serialized replay};
+\node[box] (c) at (4.15,0) {Input generator\\seed or mutation};
+\node[box] (d) at (4.15,-1.15) {VexRiscv core\\paired firmware runs};
+\node[box] (e) at (4.15,-2.32) {Check output and\\retain highest miss count};
+\node[box] (f) at (0,-2.32) {Prediction, history\\and last training PC};
+\node[box,minimum width=7.8cm,fill=ink!7,draw=ink] (g) at (2.075,-3.53) {SW5 selects the LCD and UART output};
+\draw[arr] (a)--(b);\draw[arr](b)--(f);\draw[arr](c)--(d);\draw[arr](d)--(e);
+\draw[arr](e.east)--++(.19,0)|-(c.east);
+\draw[arr](f.south)--(f.south|-g.north);\draw[arr](e.south)--(e.south|-g.north);
+\end{tikzpicture}\par\vspace{4pt}
+\capline{FIGURE 1}{The left path receives a laptop trace. The right path generates and scores inputs locally. Feedback retains the most difficult input found so far.}
+\end{minipage}\end{center}
+
+\subsection{Rocket trace replay}
+A host record contains the instruction address, length, event kind, actual direction and a target when available. The board predicts from the current state before applying the observed outcome. Each accepted record advances the predictor once.
+
+The replay implementation uses an eight-bit global history and a 512-entry direction table. The lookup combines the fetch address with a hash of the history. A conditional branch writes its observed direction to the selected entry. A separate record tracks which instruction last trained that entry. The display distinguishes a first visit from a repeated visit or an update by another instruction sharing the entry.
+
+The first loop branch in the text scan illustrates history dependence. At instruction address \texttt{0x8000002C}, the first lookup selects entry 11 with history zero. The next visit selects entry 267 with history 128. Both predictions are fall-through and both outcomes are taken. The first update therefore does not help the second lookup. One repeatedly taken branch can accumulate several misses during startup.
+
+Replay serializes events in observed order. Speculative fetches, overlapping updates and recovery activity in a running processor can affect timing. We measure Rocket cycles separately from the replay.
+
+\subsection{Execution with feedback}
+The second mode uses a generated VexRiscv core [2], [5]. We modified the decode prediction path to read a 64-entry, one-bit table indexed by instruction address bits 7 through 2. Each entry starts at zero. When a conditional branch advances through execute, the core compares its prediction with the resolved outcome and writes the outcome to the table. The same prediction steers execution. Counting only instructions that advance prevents duplicate events during stalls.
+
+Two firmware images scan the same 32-byte block. Each load supplies one byte through a memory-mapped register. The original branches over an increment when the byte differs from 10. The edit applies \texttt{xori} with 10, then \texttt{seqz} to produce one for equality and zero otherwise. An addition updates the count. Both retain the loop branch. We time the interval between the first input load and the result store at the execute stage. Reset, input selection and serial output occur outside this interval.
+
+\section{Experimental method}
+\subsection{Comparing proposed edits}
+The Rocket baseline reads a byte, tests equality with 10 using arithmetic instructions, adds the result and branches back when more input remains. The first edit reverses the exit test and introduces an unconditional jump to repeat the loop. The second loads four bytes before evaluating their four contributions. This reduces the number of continuation tests by a factor of four.
+
+We use a 128-byte excerpt from the project's plain-text documentation. It includes a heading, a blank line and part of a paragraph. The four-byte implementation assumes a nonempty block whose length is divisible by four. We enforce this precondition for all three variants. A general file utility would also handle empty files and the remaining one to three bytes of a partial block.
+
+For each input, the host invokes GNU coreutils 9.12 with the line-count option and supplies its output to the RISC-V test harness. Four additional blocks exercise ordinary letters, consecutive line feeds, a carriage return followed by a line feed, and a final unterminated record. We execute each version twice per input, then use the first execution of the documentation excerpt for comparison.
+
+\subsection{Generating difficult text blocks}
+For the VexRiscv experiment, a 32-bit word encodes one text block. Bit zero supplies the first character. A clear bit produces a line feed and a set bit produces the letter A. These two symbols cover every possible sequence of newline decisions over 32 bytes. The hardware obtains an independent reference count from the population count of the input word $w$,
+\begin{equation}
+ D(w)=32-\operatorname{popcount}(w).
+\end{equation}
+Both programs receive the same word, with a reset before each execution. A mismatch in the output or expected branch count raises a fault. A watchdog bounds the duration of each execution. The verification script also reconstructs each block and checks the count against GNU wc.
+
+The generator starts with four controls, then alternates one fresh pseudorandom word with three mutations. A 32-bit linear feedback shift register starts at \texttt{0x6145B93E}. A mutation flips one bit of the highest-scoring word observed so far. The original program's direction miss count is the score. Strict improvement replaces the retained word, so ties preserve the first maximum. The edited program sees the same inputs and cannot influence which ones are selected.
+
+\subsection{An independent prediction check}
+Let $b_i$ be one for the letter A and zero otherwise. The original newline branch is taken when $b_i=1$. Its predictor retains the last outcome. The newline branch and the loop branch occupy distinct entries. With an initial direction of zero, the expected total miss count is
+\begin{equation}
+ M(w)=2+b_0+\sum_{i=1}^{31}\mathbf{1}[b_i\ne b_{i-1}].
+\end{equation}
+The constant two accounts for the first taken loop branch and the final exit. The edited program retains only these two misses. Equation (3) gives a test for every trial independently of the processor counters. It also supplies an upper bound. A block that starts with A and alternates at every position incurs 34 misses. The best word found in a finite campaign can therefore be compared with a known optimum.
+
+\section{Results}
+\subsection{When the rankings disagree}
+All three programs matched GNU wc on all five inputs. The documentation excerpt contains two line feeds. Table I reports execution time and the control-flow events for this excerpt.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\capline{TABLE I}{Rocket text scan. Misses come from simulated replay. Cycles come from Rocket execution.}
+\small\setlength{\tabcolsep}{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Version & Conditional & Direct & Misses & Cycles\\
+ & branches & jumps & & \\ \midrule
+Original & 128 & 0 & 7 & 1,088\\
+Inverted exit & 128 & 127 & 1 & 1,196\\
+Four-byte groups & 32 & 0 & 7 & 687\\
+\bottomrule
+\end{tabular*}
+\end{minipage}\end{center}
+The inverted exit eliminated six misses but added 127 direct jumps. The loop took 108 extra cycles, a 9.9\% increase. Processing four bytes at once eliminated 96 loop decisions and retained the same seven misses as the original. Execution fell by 401 cycles, or 36.9\%. The last comparison shows that the miss rate alone can be particularly misleading. It rose from 5.5\% to 21.9\% because the denominator shrank, even as the scan finished sooner.
+
+\subsection{Equal counts, different input order}
+The grouped block begins with 16 line feeds and ends with 16 letters. The newline branch changes direction once. The paired block repeats two letters and two line feeds eight times. It starts with a miss and changes direction 15 times. Both blocks return 16, but the original takes 38 more cycles for the paired input. Table II includes the constant inputs as controls.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\capline{TABLE II}{Selected 32-byte inputs in VexRiscv simulation. Each edited run incurred two misses and took 368 cycles.}
+\small\setlength{\tabcolsep}{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Input order & Line feeds & Original misses & Cycles\\\midrule
+All line feeds &32&2&336\\
+All letters &0&3&338\\
+Grouped halves &16&3&338\\
+Alternating pairs &16&18&376\\
+Highest observed &15&27&398\\\bottomrule
+\end{tabular*}
+\end{minipage}\end{center}
+\subsection{Search behavior}
+The 128 pairs comprised four controls, 31 fresh generator outputs and 93 mutations. We observed 90 distinct words. The original averaged 18.23 misses on fresh words and 24.34 on mutations. The generator repeatedly visited difficult neighborhoods because it retained the highest-scoring parent.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.7cm,xmin=0,xmax=127,ymin=0,ymax=36,xtick={0,25,50,75,100,127},ytick={0,10,20,27,34},tick label style={font=\scriptsize},label style={font=\footnotesize},xlabel={Trial index},ylabel={Direction misses},axis line style={ink},ymajorgrids,grid style={black!12},axis lines=left]
+\addplot[only marks,mark=*,mark size=1.1pt,color=access!70] coordinates {(0,2) (1,3) (2,3) (3,18) (4,18) (5,18) (6,18) (7,18) (8,19) (9,18) (10,18) (11,17) (12,16) (13,17) (14,19) (15,19) (16,13) (17,21) (18,21) (19,19) (20,13) (21,19) (22,23) (23,23) (24,13) (25,21) (26,25) (27,23) (28,13) (29,23) (30,23) (31,25) (32,16) (33,23) (34,25) (35,25) (36,15) (37,23) (38,23) (39,25) (40,15) (41,23) (42,23) (43,25) (44,16) (45,25) (46,25) (47,23) (48,17) (49,25) (50,27) (51,25) (52,19) (53,25) (54,27) (55,27) (56,19) (57,27) (58,27) (59,27) (60,19) (61,25) (62,25) (63,25) (64,19) (65,25) (66,25) (67,27) (68,18) (69,27) (70,27) (71,25) (72,22) (73,25) (74,25) (75,27) (76,20) (77,25) (78,27) (79,25) (80,19) (81,25) (82,25) (83,25) (84,20) (85,25) (86,25) (87,25) (88,20) (89,27) (90,25) (91,27) (92,23) (93,25) (94,25) (95,27) (96,22) (97,27) (98,25) (99,25) (100,24) (101,25) (102,25) (103,27) (104,22) (105,27) (106,27) (107,27) (108,23) (109,25) (110,25) (111,26) (112,21) (113,26) (114,26) (115,26) (116,17) (117,25) (118,25) (119,25) (120,18) (121,27) (122,25) (123,27) (124,16) (125,25) (126,27) (127,25)};
+\addplot[const plot,thick,ink] coordinates {(0,2) (1,3) (2,3) (3,18) (4,18) (5,18) (6,18) (7,18) (8,19) (9,19) (10,19) (11,19) (12,19) (13,19) (14,19) (15,19) (16,19) (17,21) (18,21) (19,21) (20,21) (21,21) (22,23) (23,23) (24,23) (25,23) (26,25) (27,25) (28,25) (29,25) (30,25) (31,25) (32,25) (33,25) (34,25) (35,25) (36,25) (37,25) (38,25) (39,25) (40,25) (41,25) (42,25) (43,25) (44,25) (45,25) (46,25) (47,25) (48,25) (49,25) (50,27) (51,27) (52,27) (53,27) (54,27) (55,27) (56,27) (57,27) (58,27) (59,27) (60,27) (61,27) (62,27) (63,27) (64,27) (65,27) (66,27) (67,27) (68,27) (69,27) (70,27) (71,27) (72,27) (73,27) (74,27) (75,27) (76,27) (77,27) (78,27) (79,27) (80,27) (81,27) (82,27) (83,27) (84,27) (85,27) (86,27) (87,27) (88,27) (89,27) (90,27) (91,27) (92,27) (93,27) (94,27) (95,27) (96,27) (97,27) (98,27) (99,27) (100,27) (101,27) (102,27) (103,27) (104,27) (105,27) (106,27) (107,27) (108,27) (109,27) (110,27) (111,27) (112,27) (113,27) (114,27) (115,27) (116,27) (117,27) (118,27) (119,27) (120,27) (121,27) (122,27) (123,27) (124,27) (125,27) (126,27) (127,27)};
+\addplot[dashed,orange!80!black,thick] coordinates {(0,34) (127,34)};
+\node[anchor=south west,font=\scriptsize,color=ink] at (axis cs:51,27){Peak at trial 50};
+\end{axis}
+\end{tikzpicture}\par\vspace{4pt}
+\capline{FIGURE 2}{Original-program misses per trial (dots), the running maximum (solid line) and the analytical bound of 34 (dashed line).}
+\end{minipage}\end{center}
+The first maximum occurred at zero-based trial 50. The pattern \texttt{0xAAD49B4D} produced 15 newlines, 27 misses and 398 cycles. The edited program returned 15 in 368 cycles with two misses. The search reached 27 of the 34 possible misses. Finding a difficult case and proving that it is the worst possible case are distinct tasks.
+
+Across the campaign, the original incurred 2,855 misses in 8,192 conditional branches. The edit incurred 256 misses in 4,096 branches. Total misses fell by 91.0\%. Total measured time fell from 49,454 to 47,104 cycles, a 4.75\% reduction. The edit was faster in 119 trials, slower in seven and tied in two. Each trial carries equal weight, including repeated blocks.
+
+\section{Hardware validation}
+We tested the Rocket replay path on the physical EDGE board using a separate sensor workload. The loop sums readings of at least 128 and rejects a packet containing 255. The original executes a fault check, a threshold test and a loop branch for each of 16 readings. The edit keeps the fault checks, masks out low values and expands the fixed-size loop. Both returned 1,451 on the valid test packet. The physical predictor recorded 18 misses in 48 conditional branches before the edit and zero in 16 afterwards.
+
+The first simulated Rocket execution of this sensor workload took 182 cycles for the original and 416 for the edit. On immediate repetition, the corresponding times were 169 and 128 cycles. The ordering reversed between the first and second calls. A claim about repeated throughput therefore needs an explicit account of startup costs.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\capline{TABLE III}{Post-route Vivado resource use for the physical Rocket replay design on the XC7A50T.}
+\small\setlength{\tabcolsep}{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Resource & Used & Available & Utilization\\\midrule
+Slice LUTs &11,301&32,600&34.67\%\\
+Slice registers &23,671&65,200&36.31\%\\
+Block RAM tiles &0&75&0\%\\
+DSP units &0&120&0\%\\\bottomrule
+\end{tabular*}
+\end{minipage}\end{center}
+The replay image met its 20 ns period constraint with 3.641 ns worst setup slack and 0.047 ns worst hold slack. Table III applies to that image alone. A separate Verilator test of the combined design exercised two complete mode changes in each direction. It decoded the LCD interface, checked the serial report against the retained result and verified a fresh replay after each return. The combined design still requires placement, routing, timing analysis and physical validation.
+
+\balance\section{Discussion and limitations}
+\subsection{Choosing the optimization objective}
+For a reviewer concerned with execution time, the inverted exit in Table I provides a useful test of the objective. A miss-first ranking prefers the one-miss candidate. A cycle-first ranking selects the four-byte candidate. The review procedure first checks the result, then uses the declared performance objective, and finally consults predictor state to explain the change. Recording the proposal before measurement gives a reviewer a way to check whether the suggested mechanism actually occurred.
+
+A second choice arises for text with predictable spacing. On the grouped block, the original took 338 cycles and the edit took 368. The edit saved one miss but executed a comparison and addition sequence for every byte. On alternating pairs, the same edit saved 16 misses and eight cycles. A reviewer should consider how often a deployment encounters each type of input.
+
+\subsection{Validity of the measurements}
+The two processors run different starting programs. The Rocket loop already uses arithmetic for the newline test. Changing newline placement therefore leaves its loop decisions unchanged for a fixed length. The VexRiscv original branches on the character value, making it suitable for studying input order.
+
+The feedback policy oversamples blocks with frequent changes in direction. Its 4.75\% cycle reduction describes this campaign. Estimating performance on typical documents would require independent samples of prose, logs and source files. Our implementations reproduce the newline-counting rule. The measurements establish no speedup for the installed GNU utility, which serves as the correctness reference.
+
+The one-bit predictor makes the experiment analytically tractable. Longer histories, shared entries and speculative updates would change the relationship between transitions and misses. Future work should evaluate the same candidate programs under additional predictor configurations and reserve unseen frames for final timing measurements.
+
+\section{Conclusion}
+In the Rocket scan, the fastest loop retained all seven baseline misses, while the loop with one miss took the most cycles. On VexRiscv, rearranging a block with 16 line feeds increased misses from three to eighteen and changed which implementation won. Together, these results give a practical rule for evaluating edits. Verify the line count, compare cycles on representative inputs and use prediction history to explain differences between inputs.
+
+\section*{References}
+{\footnotesize\raggedright
+\refitem{1}{A. Amid et al., “Chipyard: Integrated design, simulation, and implementation framework for custom SoCs,” \emph{IEEE Micro}, vol. 40, no. 4, 2020. \href{https://doi.org/10.1109/MM.2020.2996616}{doi: 10.1109/MM.2020.2996616}.}
+\refitem{2}{SpinalHDL, “VexRiscv: A FPGA friendly 32 bit RISC-V CPU implementation,” source code and plugin documentation. \url{https://github.com/SpinalHDL/VexRiscv}}
+\refitem{3}{Free Software Foundation, “wc: Print newline, word, and byte counts,” \emph{GNU Coreutils Manual}. \href{https://www.gnu.org/software/coreutils/manual/html_node/wc-invocation.html}{GNU wc documentation}.}
+\refitem{4}{Invent Logics, “EDGE Artix 7 FPGA Development Board User Manual.” \href{https://allaboutfpga.com/edge-artix-7-fpga-development-board-user-manual/}{Board specifications and pin assignments}.}
+\refitem{5}{LiteX Hub, “Python data package for VexRiscv,” generated Verilog, \texttt{VexRiscv\_Full.v}. \url{https://github.com/litex-hub/pythondata-cpu-vexriscv}}
+}
+\end{document}

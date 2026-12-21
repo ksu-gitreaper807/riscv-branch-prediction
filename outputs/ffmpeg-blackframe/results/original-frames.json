@@ -1,0 +1,40 @@
+{
+  "width": 368,
+  "height": 368,
+  "fade_applied": false,
+  "threshold": 32,
+  "frames": [
+    {
+      "source_frame": 0,
+      "pts_seconds": 0.0,
+      "dark_pixels": 55,
+      "ffmpeg_percent": 0,
+      "rtl_percent": 0,
+      "meets_98_percent": false
+    },
+    {
+      "source_frame": 30,
+      "pts_seconds": 1.003544,
+      "dark_pixels": 28,
+      "ffmpeg_percent": 0,
+      "rtl_percent": 0,
+      "meets_98_percent": false
+    },
+    {
+      "source_frame": 60,
+      "pts_seconds": 2.003289,
+      "dark_pixels": 34,
+      "ffmpeg_percent": 0,
+      "rtl_percent": 0,
+      "meets_98_percent": false
+    },
+    {
+      "source_frame": 90,
+      "pts_seconds": 2.993044,
+      "dark_pixels": 40,
+      "ffmpeg_percent": 0,
+      "rtl_percent": 0,
+      "meets_98_percent": false
+    }
+  ]
+}

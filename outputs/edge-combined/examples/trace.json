@@ -1,0 +1,137 @@
+{
+  "source_file": "loop.S",
+  "source_sha256": "c442693d7635d4310e6696b471a339e94c47827a4ee657c422fce2814524bd06",
+  "elf_sha256": "238a22a7c7d4111a11d453a06202ad9d412a276690115f845bf1c73b5041c5db",
+  "program_passed": true,
+  "loop_cycles": 67,
+  "events": [
+    {
+      "pc": "0x8000000c",
+      "taken": true,
+      "cycle": 175,
+      "source": "loop.S:12",
+      "length": 4,
+      "target": "0x80000014"
+    },
+    {
+      "pc": "0x80000018",
+      "taken": true,
+      "cycle": 180,
+      "source": "loop.S:17",
+      "length": 4,
+      "target": "0x80000008"
+    },
+    {
+      "pc": "0x8000000c",
+      "taken": false,
+      "cycle": 185,
+      "source": "loop.S:12",
+      "length": 4,
+      "target": "0x80000014"
+    },
+    {
+      "pc": "0x80000018",
+      "taken": true,
+      "cycle": 188,
+      "source": "loop.S:17",
+      "length": 4,
+      "target": "0x80000008"
+    },
+    {
+      "pc": "0x8000000c",
+      "taken": true,
+      "cycle": 193,
+      "source": "loop.S:12",
+      "length": 4,
+      "target": "0x80000014"
+    },
+    {
+      "pc": "0x80000018",
+      "taken": true,
+      "cycle": 196,
+      "source": "loop.S:17",
+      "length": 4,
+      "target": "0x80000008"
+    },
+    {
+      "pc": "0x8000000c",
+      "taken": false,
+      "cycle": 198,
+      "source": "loop.S:12",
+      "length": 4,
+      "target": "0x80000014"
+    },
+    {
+      "pc": "0x80000018",
+      "taken": true,
+      "cycle": 201,
+      "source": "loop.S:17",
+      "length": 4,
+      "target": "0x80000008"
+    },
+    {
+      "pc": "0x8000000c",
+      "taken": true,
+      "cycle": 206,
+      "source": "loop.S:12",
+      "length": 4,
+      "target": "0x80000014"
+    },
+    {
+      "pc": "0x80000018",
+      "taken": true,
+      "cycle": 211,
+      "source": "loop.S:17",
+      "length": 4,
+      "target": "0x80000008"
+    },
+    {
+      "pc": "0x8000000c",
+      "taken": false,
+      "cycle": 213,
+      "source": "loop.S:12",
+      "length": 4,
+      "target": "0x80000014"
+    },
+    {
+      "pc": "0x80000018",
+      "taken": true,
+      "cycle": 219,
+      "source": "loop.S:17",
+      "length": 4,
+      "target": "0x80000008"
+    },
+    {
+      "pc": "0x8000000c",
+      "taken": true,
+      "cycle": 224,
+      "source": "loop.S:12",
+      "length": 4,
+      "target": "0x80000014"
+    },
+    {
+      "pc": "0x80000018",
+      "taken": true,
+      "cycle": 229,
+      "source": "loop.S:17",
+      "length": 4,
+      "target": "0x80000008"
+    },
+    {
+      "pc": "0x8000000c",
+      "taken": false,
+      "cycle": 231,
+      "source": "loop.S:12",
+      "length": 4,
+      "target": "0x80000014"
+    },
+    {
+      "pc": "0x80000018",
+      "taken": false,
+      "cycle": 237,
+      "source": "loop.S:17",
+      "length": 4,
+      "target": "0x80000008"
+    }
+  ]
+}

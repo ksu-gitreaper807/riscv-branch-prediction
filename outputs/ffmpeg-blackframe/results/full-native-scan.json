@@ -1,0 +1,7 @@
+{
+  "decoded_frames": 849,
+  "threshold": 32,
+  "min_dark_percent": 0,
+  "max_dark_percent": 0,
+  "frames_at_or_above_98_percent": 0
+}

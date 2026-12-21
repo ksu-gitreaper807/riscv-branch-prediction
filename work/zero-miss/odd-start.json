@@ -1,0 +1,93 @@
+{
+  "source_file": "odd-start.S",
+  "source_sha256": "bb766326bdca87773d04853355c819b4defaf5f0e0e81ed8de0d1cf7f85ae7f4",
+  "elf_sha256": "71e90adb26b68c865db4a5c47447f3c84aa24d94dd720ce0aab6a8c80e4d7f09",
+  "program_passed": true,
+  "loop_cycles": 60,
+  "events": [
+    {
+      "pc": "0x8000000c",
+      "taken": false,
+      "cycle": 175,
+      "source": "odd-start.S:12"
+    },
+    {
+      "pc": "0x80000018",
+      "taken": true,
+      "cycle": 178,
+      "source": "odd-start.S:17"
+    },
+    {
+      "pc": "0x8000000c",
+      "taken": true,
+      "cycle": 183,
+      "source": "odd-start.S:12"
+    },
+    {
+      "pc": "0x80000018",
+      "taken": true,
+      "cycle": 188,
+      "source": "odd-start.S:17"
+    },
+    {
+      "pc": "0x8000000c",
+      "taken": false,
+      "cycle": 193,
+      "source": "odd-start.S:12"
+    },
+    {
+      "pc": "0x80000018",
+      "taken": true,
+      "cycle": 196,
+      "source": "odd-start.S:17"
+    },
+    {
+      "pc": "0x8000000c",
+      "taken": true,
+      "cycle": 201,
+      "source": "odd-start.S:12"
+    },
+    {
+      "pc": "0x80000018",
+      "taken": true,
+      "cycle": 206,
+      "source": "odd-start.S:17"
+    },
+    {
+      "pc": "0x8000000c",
+      "taken": false,
+      "cycle": 209,
+      "source": "odd-start.S:12"
+    },
+    {
+      "pc": "0x80000018",
+      "taken": true,
+      "cycle": 212,
+      "source": "odd-start.S:17"
+    },
+    {
+      "pc": "0x8000000c",
+      "taken": true,
+      "cycle": 214,
+      "source": "odd-start.S:12"
+    },
+    {
+      "pc": "0x80000018",
+      "taken": true,
+      "cycle": 219,
+      "source": "odd-start.S:17"
+    },
+    {
+      "pc": "0x8000000c",
+      "taken": false,
+      "cycle": 224,
+      "source": "odd-start.S:12"
+    },
+    {
+      "pc": "0x80000018",
+      "taken": false,
+      "cycle": 230,
+      "source": "odd-start.S:17"
+    }
+  ]
+}

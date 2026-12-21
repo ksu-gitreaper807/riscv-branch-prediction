@@ -1,0 +1,222 @@
+\documentclass[10pt,letterpaper,twocolumn]{article}
+\usepackage[margin=.75in,top=1.04in,bottom=.8in,headheight=18pt,headsep=12pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx,helvet}
+\usepackage{booktabs,fancyhdr,titlesec,balance,amsmath,tikz,pgfplots}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\pgfplotsset{compat=1.17}
+\definecolor{access}{HTML}{0072BC}
+\definecolor{ink}{HTML}{34465A}
+\newcommand{\blue}[1]{{\sffamily\bfseries\color{access}#1}}
+\setlength{\columnsep}{17pt}
+\setlength{\parindent}{11pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{{\sffamily\color{access}\Large\textbf{IEEE} Access}}
+\fancyhead[R]{\sffamily\scriptsize Kushal Gowda S et al. / Branch Prediction in a RISC-V Line Counter}
+\fancyfoot[L]{\sffamily\scriptsize December 2026\quad Author manuscript}
+\fancyfoot[R]{\sffamily\scriptsize\thepage}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\titleformat{\section}{\sffamily\bfseries\color{access}\small}{\thesection.}{.5em}{\MakeUppercase}
+\titleformat{\subsection}{\sffamily\bfseries\itshape\color{ink}\footnotesize}{\thesubsection.}{.5em}{\MakeUppercase}
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+\newcommand{\capline}[2]{\par\noindent\parbox{\linewidth}{\sffamily\footnotesize\blue{#1.}\enspace #2}\par\vspace{4pt}}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\refitem}[2]{\par\noindent\hangindent=16pt\makebox[16pt][l]{[#1]}#2\par\vspace{3pt}}
+\hypersetup{pdftitle={When Fewer Branch Misses Cost More Cycles in a RISC-V Line Counter},pdfauthor={Kushal Gowda S, N Litheesh, Mayaskara Bhat and K. B. Ramesh}}
+\linespread{1.145}
+\begin{document}
+\raggedbottom
+\twocolumn[{\begin{minipage}{\textwidth}
+\vspace*{-40pt}
+\hfill\begin{tabular}{@{}r@{}}{\sffamily\fontsize{19}{22}\selectfont\color{access}\textbf{IEEE} Access}\\[-1pt]
+{\sffamily\fontsize{5.5}{7}\selectfont\color{ink}Multidisciplinary $\vert$ Rapid Review $\vert$ Open Access Journal}\end{tabular}
+\par\vspace{12pt}
+{\sffamily\scriptsize Author manuscript, 20 December 2026\par}
+\vspace{14pt}
+{\raggedright\sffamily\bfseries\fontsize{21}{25}\selectfont\color{access}When Fewer Branch Misses Cost More Cycles in a RISC-V Line Counter\par}
+\vspace{7pt}
+{\sffamily\bfseries\small Kushal Gowda S, N Litheesh, Mayaskara Bhat and K. B. Ramesh\par}
+{\footnotesize Department of Computer Science, RV College of Engineering, Bengaluru, India\par
+Corresponding author: K. B. Ramesh.\par}
+\vspace{9pt}
+{\small\hspace*{10pt}\blue{ABSTRACT}\enspace
+We changed the exit test in a RISC-V loop that counts newlines. The predictor missed once instead of seven times, yet the loop took 108 more cycles to scan the same 128 bytes. The trace showed what we had overlooked. Making the common case fall through had added a jump on every iteration except the last. A second edit left all seven misses in place and reduced the time from 1,088 to 687 cycles. We follow the history table entries behind those misses and describe how we checked the replay protocol on an EDGE Artix-7 board. We then used a modified VexRiscv core in simulation to study a branch whose outcome depended on the characters in the file. Removing that branch saved 4.75\% of the cycles across 128 paired trials. When we excluded the controls and the inputs we had deliberately mutated to provoke misses, the saving fell to 2.20\%. The choice of test inputs affected how much credit we gave the edit.\par}
+\vspace{7pt}
+{\small\hspace*{10pt}\blue{INDEX TERMS}\enspace Branch prediction, field-programmable gate arrays, input fuzzing, performance measurement, RISC-V, software optimization.\par}
+\vspace{4pt}\end{minipage}}]
+\thispagestyle{first}
+\section{Introduction}
+Our test file begins with the heading “\# EDGE 50T dual-mode demo”, a blank line and the beginning of a paragraph. It ends in the middle of the word “selects”. We stopped copying the board documentation at byte 128. An editor shows three lines. GNU \texttt{wc -l} prints 2. Only two lines end with a newline [3].
+
+We chose this small part of a familiar utility because we could check the answer by hand and account for every instruction in the loop. We wanted to know whether a branch report could help a reviewer choose between two edits. One changed which way the processor usually went at the bottom of the loop. The other changed how often it had to decide.
+
+Looking at the assembly raised a second question. If we moved both newlines to the start of the file, would the predictor notice? In our Rocket program the answer was no. The only conditional branch in the measured region tested the address of the next byte. We needed a different loop to study how the contents of the file affected prediction.
+
+\section{What we measured}
+\subsection{The counting operation}
+For a block of $n$ bytes we count each occurrence of byte value 10,
+\begin{equation}
+ D(x)=\sum_{i=0}^{n-1}\mathbf{1}[x_i=10].
+\end{equation}
+We wrote the loops in assembly and used GNU \texttt{wc -l} to check their answers. Opening the file, reading it from disk and printing the result fall outside the measurement. The four-byte loop requires a positive multiple of four bytes. A file utility would also have to handle empty files and a final partial group.
+
+\subsection{Two ways to observe a branch}
+We ran the Rocket programs under Chipyard [1] and recorded the control transfers that retired in each loop. The simulator supplied the cycle counts. We then fed the recorded events in order to a separate Rocket predictor model starting from reset. This let us stop at an individual prediction and inspect its history. Replay cannot tell us how many cycles a speculative fetch cost the running processor. A Rocket miss in this paper means a wrong conditional direction in replay.
+
+For the input experiment we used Verilator to simulate a VexRiscv processor [2], [5] with a one-bit predictor in its decode path. Here a wrong prediction affects which instruction the processor fetches. We compare edits within each processor because the two processors use different predictors, memory interfaces and timing boundaries.
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[every node/.style={font=\sffamily\scriptsize,align=center},box/.style={draw=access,fill=access!5,rounded corners=2pt,minimum width=3.65cm,minimum height=.69cm},arr/.style={->,>=stealth,thick,ink}]
+\node[box] (a) at (0,0) {Rocket simulator\\retired branch trace};
+\node[box] (b) at (0,-1.15) {Rocket predictor\\serialized replay};
+\node[box] (c) at (4.15,0) {Input generator\\seed or mutation};
+\node[box] (d) at (4.15,-1.15) {VexRiscv core\\paired firmware runs};
+\node[box] (e) at (4.15,-2.32) {Check output and\\retain highest miss count};
+\node[box] (f) at (0,-2.32) {Prediction, history\\and last training PC};
+\node[box,minimum width=7.8cm,fill=ink!7,draw=ink] (g) at (2.075,-3.53) {SW5 selects the LCD and UART output};
+\draw[arr] (a)--(b);\draw[arr](b)--(f);\draw[arr](c)--(d);\draw[arr](d)--(e);
+\draw[arr](e.east)--++(.19,0)|-(c.east);
+\draw[arr](f.south)--(f.south|-g.north);\draw[arr](e.south)--(e.south|-g.north);
+\end{tikzpicture}\par\vspace{4pt}
+\capline{FIGURE 1}{The left path receives a laptop trace. The right path generates and scores inputs locally. Feedback retains the most difficult input found so far.}
+\end{minipage}\end{center}
+
+\section{Following the Rocket trace}
+\subsection{Why did the same instruction miss twice?}
+The first branch in \texttt{original.S} is at address \texttt{0x8000002C}. It goes back to the load at \texttt{0x80000018}. On its first visit the predictor reads entry 11, predicts fall-through and gets the answer wrong. One byte later the same instruction goes back again, and the predictor misses again.
+
+The useful field in the trace was the history \emph{before} each lookup. The predictor combines an eight-bit history with the fetch address to select one of 512 entries. The first taken branch changed that history from 0 to 128. The next lookup went to entry 267. Training entry 11 could do nothing for that prediction.
+
+The first five visits selected entries 11, 267, 395, 203 and 75. All five missed. The next miss came on visit 8 at entry 139. By visit 127 the history was 255 and entry 75 correctly predicted a return to the load. On visit 128 the history and index were identical, but the pointer had reached the end. That was the seventh miss.
+
+\subsection{Accounting for the extra jump}
+The original loop loads a byte, applies \texttt{xori} with 10 and uses \texttt{seqz} to turn equality into a one. It adds that value to the count and advances the pointer. The sixth instruction, \texttt{bne}, returns to the load if any bytes remain.
+
+We replaced that last instruction with two lines.
+\begin{quote}\ttfamily\small
+beq t0, t1, region\_end\\
+j region\_begin
+\end{quote}
+Now the conditional branch falls through 127 times. Only the final exit surprises the predictor. Immediately below the conditional branch sits the jump back to the load. We executed it 127 times. This accounts exactly for the increase from 768 to 895 retired instructions. The measured increase was 108 cycles. Assigning one cycle to each extra jump would give the wrong answer.
+
+The other edit loads four consecutive bytes into four registers. It still compares each byte separately. A single pointer update and one branch serve the whole group. We removed 96 pointer updates and 96 branches, leaving 576 instructions.
+\begin{center}\begin{minipage}{\linewidth}\centering
+\capline{TABLE I}{Rocket text scan. Misses come from simulated replay. Cycles come from Rocket execution.}
+\small\setlength{\tabcolsep}{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Version & Conditional & Direct & Misses & Cycles\\
+ & branches & jumps & & \\ \midrule
+Original & 128 & 0 & 7 & 1,088\\
+Inverted exit & 128 & 127 & 1 & 1,196\\
+Four-byte groups & 32 & 0 & 7 & 687\\
+\bottomrule
+\end{tabular*}
+\end{minipage}\end{center}
+The grouped loop missed on visits 1 through 5, then 8 and 32. The last miss moved with the exit. The miss rate rose from 7/128 to 7/32 even as execution time fell by 401 cycles. A reviewer who ranked these loops by miss rate would have rejected the fastest one.
+
+We ran the same block again immediately. The original, inverted and grouped loops took 1,033, 1,157 and 585 cycles respectively. The ranking held on this repeat. We also checked the count on short inputs covering ordinary letters, adjacent newlines, a carriage return followed by a newline and an unterminated record.
+
+\section{Making the input matter}
+\subsection{Two blocks with sixteen newlines}
+For VexRiscv we wrote a loop that skips an increment when the current byte differs from 10. The edited version always executes the arithmetic comparison used in the Rocket loop. Both versions still branch at the bottom of the loop.
+
+We placed sixteen newlines before sixteen letters, then tried two letters followed by two newlines eight times. Both blocks required sixteen increments in the original loop. The time changed by 38 cycles. At 368 cycles the arithmetic version lost by 30 cycles on the first block and won by eight on the second.
+\begin{center}\begin{minipage}{\linewidth}\centering
+\capline{TABLE II}{Selected 32-byte inputs in VexRiscv simulation. Each edited run incurred two misses and took 368 cycles.}
+\small\setlength{\tabcolsep}{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Input order & Line feeds & Original misses & Cycles\\\midrule
+All line feeds &32&2&336\\
+All letters &0&3&338\\
+Grouped halves &16&3&338\\
+Alternating pairs &16&18&376\\
+Highest observed &15&27&398\\\bottomrule
+\end{tabular*}
+\end{minipage}\end{center}
+\subsection{Checking the counter by hand}
+The modified core uses bits 7 through 2 of the instruction address to select one of 64 one-bit entries. Each starts at zero and remembers the last resolved direction. The two branches use different entries. We count a branch when it advances through execute so that a stall cannot count the same instruction twice.
+
+We represent a block by a 32-bit word $w$, starting with the least significant bit. A one supplies the letter A and a zero supplies a newline. This gives us a reference result without running either loop.
+\begin{equation}
+ D(w)=32-\operatorname{popcount}(w).
+\end{equation}
+Let $b_i$ denote bit $i$. The branch that skips the increment misses on an initial A and whenever adjacent bits differ. The loop adds two misses, one when it first goes back and one when it exits. Thus
+\begin{equation}
+ M(w)=2+b_0+\sum_{i=1}^{31}\mathbf{1}[b_i\ne b_{i-1}].
+\end{equation}
+The grouped halves start with a newline and change once, giving three misses. The pairs start with A and change fifteen times, giving eighteen. We recomputed Eq. (3) from every saved input word. It agreed with all 128 original miss counts. The edited loop recorded two misses throughout.
+
+\subsection{Where to stop the clock}
+Each character arrives in a separate memory-mapped word. We start timing at the first input load and stop at the result store. The load is at address 16 in both firmware images. The store is at 36 in the original and 40 in the edit. A monitor watching address 36 in both images would stop at the edited loop branch. A reviewer changing the firmware must check the timing markers as well.
+
+\section{Searching for difficult inputs}
+We reset the core before each run and give both versions the same word. After the first four controls in Table II, the generator produces one fresh word followed by three single-bit mutations per group. A linear feedback shift register starts at \texttt{0x6145B93E}. We retain a new parent only when the original loop incurs more misses than on the previous best input. A tie leaves the parent unchanged.
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.7cm,xmin=0,xmax=127,ymin=0,ymax=36,xtick={0,25,50,75,100,127},ytick={0,10,20,27,34},tick label style={font=\scriptsize},label style={font=\footnotesize},xlabel={Trial index},ylabel={Direction misses},axis line style={ink},ymajorgrids,grid style={black!12},axis lines=left]
+\addplot[only marks,mark=*,mark size=1.1pt,color=access!70] coordinates {(0,2) (1,3) (2,3) (3,18) (4,18) (5,18) (6,18) (7,18) (8,19) (9,18) (10,18) (11,17) (12,16) (13,17) (14,19) (15,19) (16,13) (17,21) (18,21) (19,19) (20,13) (21,19) (22,23) (23,23) (24,13) (25,21) (26,25) (27,23) (28,13) (29,23) (30,23) (31,25) (32,16) (33,23) (34,25) (35,25) (36,15) (37,23) (38,23) (39,25) (40,15) (41,23) (42,23) (43,25) (44,16) (45,25) (46,25) (47,23) (48,17) (49,25) (50,27) (51,25) (52,19) (53,25) (54,27) (55,27) (56,19) (57,27) (58,27) (59,27) (60,19) (61,25) (62,25) (63,25) (64,19) (65,25) (66,25) (67,27) (68,18) (69,27) (70,27) (71,25) (72,22) (73,25) (74,25) (75,27) (76,20) (77,25) (78,27) (79,25) (80,19) (81,25) (82,25) (83,25) (84,20) (85,25) (86,25) (87,25) (88,20) (89,27) (90,25) (91,27) (92,23) (93,25) (94,25) (95,27) (96,22) (97,27) (98,25) (99,25) (100,24) (101,25) (102,25) (103,27) (104,22) (105,27) (106,27) (107,27) (108,23) (109,25) (110,25) (111,26) (112,21) (113,26) (114,26) (115,26) (116,17) (117,25) (118,25) (119,25) (120,18) (121,27) (122,25) (123,27) (124,16) (125,25) (126,27) (127,25)};
+\addplot[const plot,thick,ink] coordinates {(0,2) (1,3) (2,3) (3,18) (4,18) (5,18) (6,18) (7,18) (8,19) (9,19) (10,19) (11,19) (12,19) (13,19) (14,19) (15,19) (16,19) (17,21) (18,21) (19,21) (20,21) (21,21) (22,23) (23,23) (24,23) (25,23) (26,25) (27,25) (28,25) (29,25) (30,25) (31,25) (32,25) (33,25) (34,25) (35,25) (36,25) (37,25) (38,25) (39,25) (40,25) (41,25) (42,25) (43,25) (44,25) (45,25) (46,25) (47,25) (48,25) (49,25) (50,27) (51,27) (52,27) (53,27) (54,27) (55,27) (56,27) (57,27) (58,27) (59,27) (60,27) (61,27) (62,27) (63,27) (64,27) (65,27) (66,27) (67,27) (68,27) (69,27) (70,27) (71,27) (72,27) (73,27) (74,27) (75,27) (76,27) (77,27) (78,27) (79,27) (80,27) (81,27) (82,27) (83,27) (84,27) (85,27) (86,27) (87,27) (88,27) (89,27) (90,27) (91,27) (92,27) (93,27) (94,27) (95,27) (96,27) (97,27) (98,27) (99,27) (100,27) (101,27) (102,27) (103,27) (104,27) (105,27) (106,27) (107,27) (108,27) (109,27) (110,27) (111,27) (112,27) (113,27) (114,27) (115,27) (116,27) (117,27) (118,27) (119,27) (120,27) (121,27) (122,27) (123,27) (124,27) (125,27) (126,27) (127,27)};
+\addplot[dashed,orange!80!black,thick] coordinates {(0,34) (127,34)};
+\node[anchor=south west,font=\scriptsize,color=ink] at (axis cs:51,27){Peak at trial 50};
+\end{axis}
+\end{tikzpicture}\par\vspace{4pt}
+\capline{FIGURE 2}{Original-program misses per trial (dots), the running maximum (solid line) and the analytical bound of 34 (dashed line).}
+\end{minipage}\end{center}
+The simulated serial interface reported the following result at the end of the run.
+\begin{center}\small\texttt{P=AAD49B4D M=1B/02 C=018E/0170}\end{center}
+The numbers are hexadecimal. The block first appeared at trial 50, with trials numbered from zero. Both loops counted 15 newlines. The original missed 27 times and took 398 cycles. The edit missed twice and took 368 cycles. We knew the search had room to improve. A block starting with A and changing at every byte would give $2+1+31=34$ misses.
+
+\subsection{How much did the search influence the result?}
+We found 90 distinct words among the 128 trials. A difficult word could appear several times and contribute its full saving each time. We therefore went back to the trial log and added up the cycles three ways.
+
+\begin{center}\begin{minipage}{\linewidth}
+\capline{TABLE III}{Cycle totals for three overlapping selections from the same run. Savings use the original total in each row.}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Selection & Pairs & Original & Edited & Saved\\\midrule
+All trials &128&49,454&47,104&4.75\%\\
+Distinct words &90&34,488&33,120&3.97\%\\
+Fresh draws &31&11,665&11,408&2.20\%\\\bottomrule
+\end{tabular*}\end{minipage}\end{center}
+The edit won 119 times, lost seven times and tied twice. Among the 31 fresh draws it won 25 times. Those draws exclude the four controls and all mutations. They still come from a single seed and contain only two characters. None of the rows estimates the saving on a typical directory of text files.
+
+\section{Debugging the board interface}
+\subsection{An acknowledgment before a result}
+During bring-up the board answered reset with \texttt{D0} and accepted the first record with \texttt{D1}. At that point the console could sit waiting even though the serial link worked. In manual mode the board waits for a step. SW21 advances the display and SW4 selects automatic replay. The distinction between accepting a record and returning its prediction mattered when we were watching the console.
+
+The sensor run gives a concrete example. The first record was for address \texttt{0x80000020}. After \texttt{D1}, the result packet began with \texttt{D2}. The host decoded history zero, index eight, a prediction of fall-through and an actual fall-through. The same sequence occurred at the end of the upload. The console printed the upload acknowledgment before the last prediction arrived. We used the result packets to count hits and misses.
+
+\subsection{What ran on the Artix-7}
+The physical EDGE board [4] replayed a sensor trace. The program added readings of at least 128 and checked for a fault value of 255. The edit expanded the 16-reading loop and masked low readings while keeping each fault check. Both programs returned 1,451. For this valid packet, the FPGA recorded 18 misses in 48 conditional branches before the edit and zero in 16 afterwards.
+
+The zero looked encouraging until we checked the first call in the Rocket simulator. It took 416 cycles for the expanded code and 182 for the original. On the next call the expanded code took 128 cycles and the original took 169. Even after that faster second call, the expanded code had spent 544 cycles against 351. Two calls do not establish a steady-state cost.
+\balance
+\begin{center}\begin{minipage}{\linewidth}\centering
+\capline{TABLE IV}{Post-route Vivado resource use for the physical Rocket replay design on the XC7A50T.}
+\small\setlength{\tabcolsep}{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Resource & Used & Available & Utilization\\\midrule
+Slice LUTs &11,301&32,600&34.67\%\\
+Slice registers &23,671&65,200&36.31\%\\
+Block RAM tiles &0&75&0\%\\
+DSP units &0&120&0\%\\\bottomrule
+\end{tabular*}
+\end{minipage}\end{center}
+The routed replay image met the 20 ns clock constraint with 3.641 ns of setup slack and 0.047 ns of hold slack. These figures apply only to the replay image. The combined design uses SW5 to select the active engine after 10 ms of stable input at 50 MHz. Changing modes resets the inactive engine. We tested switching in simulation. The line-counting fuzzer results also come from simulation. We have yet to place, route and test that combined workload on the board.
+
+\section{Conclusion}
+For the 128-byte sample we would keep the four-byte loop. The reason is visible in its instruction count and in both timings. For the 32-byte loop we would ask to see the intended input first. Sixteen newlines gave us a case for keeping the branch and another for removing it.
+
+A useful review of a proposed edit should include the input bytes, the expected output, the instructions that changed and the cycle counts alongside the prediction trace. In our case the most informative instruction was the unconditional jump. It never appeared in the conditional miss total.
+\section*{References}
+{\footnotesize\raggedright
+\refitem{1}{A. Amid et al., “Chipyard: Integrated design, simulation, and implementation framework for custom SoCs,” \emph{IEEE Micro}, vol. 40, no. 4, 2020. \href{https://doi.org/10.1109/MM.2020.2996616}{doi: 10.1109/MM.2020.2996616}.}
+\refitem{2}{SpinalHDL, “VexRiscv: A FPGA friendly 32 bit RISC-V CPU implementation,” source code and plugin documentation. \url{https://github.com/SpinalHDL/VexRiscv}}
+\refitem{3}{Free Software Foundation, “wc: Print newline, word, and byte counts,” \emph{GNU Coreutils Manual}. \href{https://www.gnu.org/software/coreutils/manual/html_node/wc-invocation.html}{GNU wc documentation}.}
+\refitem{4}{Invent Logics, “EDGE Artix 7 FPGA Development Board User Manual.” \href{https://allaboutfpga.com/edge-artix-7-fpga-development-board-user-manual/}{Board specifications and pin assignments}.}
+\refitem{5}{LiteX Hub, “Python data package for VexRiscv,” generated Verilog, \texttt{VexRiscv\_Full.v}. \url{https://github.com/litex-hub/pythondata-cpu-vexriscv}}
+}
+\end{document}

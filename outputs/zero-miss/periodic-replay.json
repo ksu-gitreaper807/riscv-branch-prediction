@@ -1,0 +1,135 @@
+{
+  "origin": "Host-side periodic predictor replay",
+  "model": {
+    "0x8000000c": [
+      true,
+      false
+    ],
+    "0x80000018": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "branches": 16,
+  "misses": 0,
+  "events": [
+    {
+      "pc": "0x8000000c",
+      "phase": 0,
+      "predicted_taken": true,
+      "taken": true,
+      "miss": false
+    },
+    {
+      "pc": "0x80000018",
+      "phase": 0,
+      "predicted_taken": true,
+      "taken": true,
+      "miss": false
+    },
+    {
+      "pc": "0x8000000c",
+      "phase": 1,
+      "predicted_taken": false,
+      "taken": false,
+      "miss": false
+    },
+    {
+      "pc": "0x80000018",
+      "phase": 1,
+      "predicted_taken": true,
+      "taken": true,
+      "miss": false
+    },
+    {
+      "pc": "0x8000000c",
+      "phase": 0,
+      "predicted_taken": true,
+      "taken": true,
+      "miss": false
+    },
+    {
+      "pc": "0x80000018",
+      "phase": 2,
+      "predicted_taken": true,
+      "taken": true,
+      "miss": false
+    },
+    {
+      "pc": "0x8000000c",
+      "phase": 1,
+      "predicted_taken": false,
+      "taken": false,
+      "miss": false
+    },
+    {
+      "pc": "0x80000018",
+      "phase": 3,
+      "predicted_taken": true,
+      "taken": true,
+      "miss": false
+    },
+    {
+      "pc": "0x8000000c",
+      "phase": 0,
+      "predicted_taken": true,
+      "taken": true,
+      "miss": false
+    },
+    {
+      "pc": "0x80000018",
+      "phase": 4,
+      "predicted_taken": true,
+      "taken": true,
+      "miss": false
+    },
+    {
+      "pc": "0x8000000c",
+      "phase": 1,
+      "predicted_taken": false,
+      "taken": false,
+      "miss": false
+    },
+    {
+      "pc": "0x80000018",
+      "phase": 5,
+      "predicted_taken": true,
+      "taken": true,
+      "miss": false
+    },
+    {
+      "pc": "0x8000000c",
+      "phase": 0,
+      "predicted_taken": true,
+      "taken": true,
+      "miss": false
+    },
+    {
+      "pc": "0x80000018",
+      "phase": 6,
+      "predicted_taken": true,
+      "taken": true,
+      "miss": false
+    },
+    {
+      "pc": "0x8000000c",
+      "phase": 1,
+      "predicted_taken": false,
+      "taken": false,
+      "miss": false
+    },
+    {
+      "pc": "0x80000018",
+      "phase": 7,
+      "predicted_taken": false,
+      "taken": false,
+      "miss": false
+    }
+  ]
+}

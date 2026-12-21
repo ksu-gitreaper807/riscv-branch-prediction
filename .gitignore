@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.history
+*.jou
+*.aux
+.Xil/
+build/
+obj_dir/
+.env*

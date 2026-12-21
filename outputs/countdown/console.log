@@ -1,0 +1,18 @@
+RX d0
+[RESET ACK] Cold Rocket predictor. Uploading 3 records.
+RX d1
+[UPLOAD ACK 1/3] PC 0x80000008. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 00 02 01 00 00 00 00 00
+[RESULT] H=00000000 I=002 P=N A=T MISS
+RX d1
+[UPLOAD ACK 2/3] PC 0x80000008. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 80 02 05 00 00 00 00 00
+[RESULT] H=10000000 I=102 P=N A=T MISS
+RX d1
+[UPLOAD ACK 3/3] PC 0x80000008. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+[TRACE UPLOADED] Final record acknowledged.
+RX d2 c0 82 04 00 00 00 00 00
+[RESULT] H=11000000 I=182 P=N A=N HIT
+RX df
+VERIFIED 3 2 PROJECT_ROOT/outputs/countdown/report.json
+FTDI close 0

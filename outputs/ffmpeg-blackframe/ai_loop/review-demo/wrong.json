@@ -1,0 +1,5 @@
+{
+  "author": "Codex (review demonstration)",
+  "assembly": ".Lloop:\nlbu t3, 0(t0)\nsltiu t3, t3, 33\nadd t2, t2, t3\naddi t0, t0, 1\nbeq t0, t1, region_end\nj .Lloop",
+  "reason": "Negative control: include brightness 32 to test whether the correctness check catches an off-by-one edit."
+}

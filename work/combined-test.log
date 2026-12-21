@@ -1,0 +1,241 @@
+lcd_16x2.vhd:15:12:note: found ROM "n112", width: 8 bits, depth: 8
+  constant init : init_bytes := (x"30", x"30", x"30", x"38",
+           ^
+uart_link.vhd:17:13:warning: unhandled attribute "async_reg" [-Wunhandled-attribute]
+  attribute ASYNC_REG of meta, sample : signal is "TRUE";
+            ^
+uart_link.vhd:17:13:warning: unhandled attribute "async_reg" [-Wunhandled-attribute]
+  attribute ASYNC_REG of meta, sample : signal is "TRUE";
+            ^
+%Warning-PINMISSING: engine.sv:28:14: Cell has missing pin: 'iBusWishbone_WE'
+   28 |     VexRiscv cpu(
+      |              ^~~
+                     ... For warning description see https://verilator.org/warn/PINMISSING?v=5.022
+                     ... Use "/* verilator lint_off PINMISSING */" and lint_on around source to disable this message.
+%Warning-PINMISSING: engine.sv:28:14: Cell has missing pin: 'iBusWishbone_DAT_MOSI'
+   28 |     VexRiscv cpu(
+      |              ^~~
+%Warning-PINMISSING: engine.sv:28:14: Cell has missing pin: 'iBusWishbone_SEL'
+   28 |     VexRiscv cpu(
+      |              ^~~
+%Warning-PINMISSING: engine.sv:28:14: Cell has missing pin: 'iBusWishbone_CTI'
+   28 |     VexRiscv cpu(
+      |              ^~~
+%Warning-PINMISSING: engine.sv:28:14: Cell has missing pin: 'iBusWishbone_BTE'
+   28 |     VexRiscv cpu(
+      |              ^~~
+%Warning-PINMISSING: engine.sv:28:14: Cell has missing pin: 'dBusWishbone_SEL'
+   28 |     VexRiscv cpu(
+      |              ^~~
+%Warning-PINMISSING: engine.sv:28:14: Cell has missing pin: 'dBusWishbone_CTI'
+   28 |     VexRiscv cpu(
+      |              ^~~
+%Warning-PINMISSING: engine.sv:28:14: Cell has missing pin: 'dBusWishbone_BTE'
+   28 |     VexRiscv cpu(
+      |              ^~~
+%Warning-PINMISSING: edge_fuzzer.sv:15:12: Cell has missing pin: 'trial'
+   15 |     engine search(.clk(clk), .reset(reset), .done(done), .fault(fault),
+      |            ^~~~~~
+%Warning-PINMISSING: edge_fuzzer.sv:15:12: Cell has missing pin: 'pattern'
+   15 |     engine search(.clk(clk), .reset(reset), .done(done), .fault(fault),
+      |            ^~~~~~
+%Warning-PINMISSING: edge_fuzzer.sv:15:12: Cell has missing pin: 'masked'
+   15 |     engine search(.clk(clk), .reset(reset), .done(done), .fault(fault),
+      |            ^~~~~~
+%Warning-PINMISSING: edge_fuzzer.sv:15:12: Cell has missing pin: 'misses'
+   15 |     engine search(.clk(clk), .reset(reset), .done(done), .fault(fault),
+      |            ^~~~~~
+%Warning-PINMISSING: edge_fuzzer.sv:15:12: Cell has missing pin: 'branches'
+   15 |     engine search(.clk(clk), .reset(reset), .done(done), .fault(fault),
+      |            ^~~~~~
+%Warning-PINMISSING: edge_fuzzer.sv:15:12: Cell has missing pin: 'cycles'
+   15 |     engine search(.clk(clk), .reset(reset), .done(done), .fault(fault),
+      |            ^~~~~~
+%Warning-PINMISSING: edge_fuzzer.sv:15:12: Cell has missing pin: 'complete'
+   15 |     engine search(.clk(clk), .reset(reset), .done(done), .fault(fault),
+      |            ^~~~~~
+%Warning-PINMISSING: edge_fuzzer.sv:15:12: Cell has missing pin: 'result'
+   15 |     engine search(.clk(clk), .reset(reset), .done(done), .fault(fault),
+      |            ^~~~~~
+%Warning-TIMESCALEMOD: /tmp/tmp.f0DRbSCtFO/io.v:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2017 3.14.2.3)
+    1 | module uart_link_Brtl_434
+      |        ^~~~~~~~~~~~~~~~~~
+                       VexRiscv.v:9:8: ... Location of module with timescale
+    9 | module VexRiscv (
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /tmp/tmp.f0DRbSCtFO/io.v:482:8: Timescale missing on this module as other modules have it (IEEE 1800-2017 3.14.2.3)
+  482 | module lcd_16x2_Brtl
+      |        ^~~~~~~~~~~~~
+                       VexRiscv.v:9:8: ... Location of module with timescale
+    9 | module VexRiscv (
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: /tmp/tmp.f0DRbSCtFO/io.v:988:8: Timescale missing on this module as other modules have it (IEEE 1800-2017 3.14.2.3)
+  988 | module board_io
+      |        ^~~~~~~~
+                       VexRiscv.v:9:8: ... Location of module with timescale
+    9 | module VexRiscv (
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: rocket/table_512x1.sv:3:8: Timescale missing on this module as other modules have it (IEEE 1800-2017 3.14.2.3)
+    3 | module table_512x1(  
+      |        ^~~~~~~~~~~
+                       VexRiscv.v:9:8: ... Location of module with timescale
+    9 | module VexRiscv (
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: rocket/BTB.sv:59:8: Timescale missing on this module as other modules have it (IEEE 1800-2017 3.14.2.3)
+   59 | module BTB(  
+      |        ^~~
+                       VexRiscv.v:9:8: ... Location of module with timescale
+    9 | module VexRiscv (
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: rocket_replay.sv:3:8: Timescale missing on this module as other modules have it (IEEE 1800-2017 3.14.2.3)
+    3 | module rocket_replay(
+      |        ^~~~~~~~~~~~~
+                       VexRiscv.v:9:8: ... Location of module with timescale
+    9 | module VexRiscv (
+      |        ^~~~~~~~
+%Warning-TIMESCALEMOD: edge_rocket.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2017 3.14.2.3)
+    1 | module edge_rocket #(
+      |        ^~~~~~~~~~~
+                       VexRiscv.v:9:8: ... Location of module with timescale
+    9 | module VexRiscv (
+      |        ^~~~~~~~
+%Warning-WIDTHTRUNC: VexRiscv.v:1406:44: Operator ASSIGNW expects 27 bits on the Assign RHS, but Assign RHS's SHIFTR generates 32 bits.
+                                       : ... note: In instance 'edge_combined.campaign.search.cpu'
+ 1406 |   assign _zz_io_cpu_flush_payload_lineId_1 = (execute_RS1 >>> 3'd5);
+      |                                            ^
+%Warning-WIDTHTRUNC: VexRiscv.v:1447:33: Operator ASSIGNW expects 27 bits on the Assign RHS, but Assign RHS's SHIFTR generates 32 bits.
+                                       : ... note: In instance 'edge_combined.campaign.search.cpu'
+ 1447 |   assign _zz_iBusWishbone_ADR_1 = (iBus_cmd_payload_address >>> 3'd5);
+      |                                 ^
+%Warning-WIDTHTRUNC: VexRiscv.v:4814:27: Operator ASSIGNW expects 30 bits on the Assign RHS, but Assign RHS's SHIFTR generates 32 bits.
+                                       : ... note: In instance 'edge_combined.campaign.search.cpu'
+ 4814 |   assign dBusWishbone_ADR = ((_zz_dBusWishbone_ADR_1 ? {{dBus_cmd_payload_address[31 : 5],_zz_dBusWishbone_ADR},2'b00} : {dBus_cmd_payload_address[31 : 2],2'b00}) >>> 2'd2);
+      |                           ^
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:40: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_0' generates 3 bits.
+                                          : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:40: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                          : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:90: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_1' generates 3 bits.
+                                          : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:90: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                          : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:140: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_2' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:140: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:190: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_3' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:190: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:240: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_4' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:240: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:290: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_5' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:290: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:340: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_6' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:340: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:390: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_7' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:390: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:440: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_8' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:440: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:490: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_9' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:490: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:541: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_10' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:541: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:593: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_11' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:593: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:645: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_12' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:645: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:697: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_13' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:697: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:749: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_14' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:749: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:801: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_15' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:801: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:853: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_16' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:853: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:905: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_17' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:905: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:957: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_18' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:957: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                           : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:1009: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_19' generates 3 bits.
+                                            : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:1009: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                            : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:1061: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_20' generates 3 bits.
+                                            : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:1061: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                            : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:1113: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_21' generates 3 bits.
+                                            : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:1113: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                            : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:1165: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_22' generates 3 bits.
+                                            : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:1165: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                            : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:1217: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_23' generates 3 bits.
+                                            : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:1217: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                            : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:1269: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_24' generates 3 bits.
+                                            : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:1269: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                            : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:1321: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_25' generates 3 bits.
+                                            : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:1321: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                            : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:1373: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_26' generates 3 bits.
+                                            : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:1373: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                            : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:1425: Operator COND expects 32 or 5 bits on the Conditional True, but Conditional True's VARREF 'tgtPages_27' generates 3 bits.
+                                            : ... note: In instance 'edge_combined.replay.engine.predictor'
+%Warning-WIDTHEXPAND: rocket/BTB.sv:990:1425: Operator COND expects 32 or 5 bits on the Conditional False, but Conditional False's CONST '3'h0' generates 3 bits.
+                                            : ... note: In instance 'edge_combined.replay.engine.predictor'
+make: Entering directory '/tmp/tmp.f0DRbSCtFO/obj'
+/home/user/Desktop/chipyard/.conda-env/bin/x86_64-conda-linux-gnu-c++  -I.  -MMD -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -Os -c -o board.o PROJECT_ROOT/outputs/edge-combined/tests/board.cpp
+/home/user/Desktop/chipyard/.conda-env/bin/x86_64-conda-linux-gnu-c++ -Os  -I.  -MMD -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -c -o verilated.o /home/user/Desktop/chipyard/.conda-env/share/verilator/include/verilated.cpp
+/home/user/Desktop/chipyard/.conda-env/bin/x86_64-conda-linux-gnu-c++ -Os  -I.  -MMD -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -c -o verilated_dpi.o /home/user/Desktop/chipyard/.conda-env/share/verilator/include/verilated_dpi.cpp
+/home/user/Desktop/chipyard/.conda-env/bin/x86_64-conda-linux-gnu-c++ -Os  -I.  -MMD -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -c -o verilated_threads.o /home/user/Desktop/chipyard/.conda-env/share/verilator/include/verilated_threads.cpp
+/home/user/Desktop/chipyard/.conda-env/bin/python3 /home/user/Desktop/chipyard/.conda-env/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vedge_combined.cpp Vedge_combined___024root__DepSet_h1a2aa51c__0.cpp Vedge_combined___024root__DepSet_h359aa378__0.cpp Vedge_combined_edge_combined__DepSet_hc785893e__0.cpp Vedge_combined_edge_combined__DepSet_h0903779a__0.cpp Vedge_combined_edge_fuzzer__DepSet_h7584983a__0.cpp Vedge_combined_engine__DepSet_hd430c904__0.cpp Vedge_combined_VexRiscv__DepSet_hced818f5__0.cpp Vedge_combined_VexRiscv__DepSet_h681d4638__0.cpp Vedge_combined__Dpi.cpp Vedge_combined__ConstPool_0.cpp Vedge_combined___024root__Slow.cpp Vedge_combined___024root__DepSet_h1a2aa51c__0__Slow.cpp Vedge_combined___024root__DepSet_h359aa378__0__Slow.cpp Vedge_combined_edge_combined__Slow.cpp Vedge_combined_edge_combined__DepSet_h0903779a__0__Slow.cpp Vedge_combined_edge_fuzzer__Slow.cpp Vedge_combined_edge_fuzzer__DepSet_h7584983a__0__Slow.cpp Vedge_combined_edge_fuzzer__DepSet_h57046896__0__Slow.cpp Vedge_combined_engine__Slow.cpp Vedge_combined_engine__DepSet_hd430c904__0__Slow.cpp Vedge_combined_engine__DepSet_hf7b0b780__0__Slow.cpp Vedge_combined_VexRiscv__Slow.cpp Vedge_combined_VexRiscv__DepSet_hced818f5__0__Slow.cpp Vedge_combined__Syms.cpp > Vedge_combined__ALL.cpp
+echo "" > Vedge_combined__ALL.verilator_deplist.tmp
+/home/user/Desktop/chipyard/.conda-env/bin/x86_64-conda-linux-gnu-c++ -Os  -I.  -MMD -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -c -o Vedge_combined__ALL.o Vedge_combined__ALL.cpp
+Archive /home/user/Desktop/chipyard/.conda-env/bin/x86_64-conda-linux-gnu-ar -rcs Vedge_combined__ALL.a Vedge_combined__ALL.o
+/home/user/Desktop/chipyard/.conda-env/bin/x86_64-conda-linux-gnu-c++    board.o verilated.o verilated_dpi.o verilated_threads.o Vedge_combined__ALL.a    -pthread -lpthread -latomic   -o Vedge_combined
+rm Vedge_combined__ALL.verilator_deplist.tmp
+make: Leaving directory '/tmp/tmp.f0DRbSCtFO/obj'
+trace.json: 16 steps, 12 direction misses
+candidate-trace.json: 8 steps, 5 direction misses
+PASS two SW5 round trips, UART, LCD and cold replay
+PASS all six LCD pages, last BHT trainer (cold/same/different), split PC and legacy end address, prediction before resolve, BHT/BTB/RAS attribution, target verdicts, manual/automatic UART and branch counts

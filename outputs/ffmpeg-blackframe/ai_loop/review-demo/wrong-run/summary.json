@@ -1,0 +1,35 @@
+{
+  "best": "1x-backedge",
+  "versions": {
+    "1x-backedge": {
+      "misses": 7,
+      "cycles": 2810,
+      "conditionals": 368,
+      "jumps": 0
+    },
+    "rewrite-1": {
+      "rejected": "Rocket workload failed. 0000] inst=[0000006f] DASM(0000006f)\nC0:       4382 [1] pc=[000000008000005c] W[r 0=0000000080000060][1] R[r 0=0000000000000000] R[r 0=0000000000000000] inst=[0000006f] DASM(0000006f)\n*** FAILED *** (tohost = 1)\nC0:       4384 [1] pc=[000000008000005c] W[r 0=0000000080000060][1] R[r 0=0000000000000000] R[r 0=0000000000000000] inst=[0000006f] DASM(0000006f)\nC0:       4386 [1] pc=[000000008000005c] W[r 0=0000000080000060][1] R[r 0=0000000000000000] R[r 0=0000000000000000] inst=[0000006f] DASM(0000006f)\nC0:       4387 [1] pc=[000000008000005c] W[r 0=0000000080000060][1] R[r 0=0000000000000000] R[r 0=0000000000000000] inst=[0000006f] DASM(0000006f)\nC0:       4388 [1] pc=[000000008000005c] W[r 0=0000000080000060][1] R[r 0=0000000000000000] R[r 0=0000000000000000] inst=[0000006f] DASM(0000006f)\n"
+    }
+  },
+  "proposer": "Reviewer-submitted JSON",
+  "backend": "Verilated EDGE board RTL",
+  "row_sha256": "0619d2491314800b870848cab770c416aa73e01e9d69c1f4e09a6f3c9ec269ec",
+  "checked_dark_counts": [
+    35,
+    1,
+    0,
+    10
+  ],
+  "ffmpeg_dark_percentages": [
+    9,
+    100,
+    0,
+    40
+  ],
+  "checked_widths": [
+    368,
+    1,
+    9,
+    25
+  ]
+}

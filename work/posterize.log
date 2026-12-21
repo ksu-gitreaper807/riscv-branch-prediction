@@ -1,0 +1,28 @@
+[ROCKET] Compiled. Running the program and checking its result.
+Traceback (most recent call last):
+  File "PROJECT_ROOT/outputs/posterize-demo/measure.py", line 62, in <module>
+    jobs = [(case, pixels, mode) for case, pixels in cases for mode in ("threshold", "shift")]
+    ^^^^^^
+  File "PROJECT_ROOT/outputs/posterize-demo/measure.py", line 49, in main
+    shutil.copyfile(ROOT / source.name, source)
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "PROJECT_ROOT/outputs/posterize-demo/host/capture.py", line 17, in capture
+    run = subprocess.run([root / "sims/verilator/simulator-chipyard.harness-RocketConfig",
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+                         cwd=directory, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=600)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2154, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1268, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '[PosixPath('/home/user/Desktop/chipyard/sims/verilator/simulator-chipyard.harness-RocketConfig'), '+permissive', '+loadmem=/tmp/tmpd4k_l8o5/program.elf', '+dramsim', '+dramsim_ini_dir=/home/user/Desktop/chipyard/generators/testchipip/src/main/resources/dramsim2_ini', '+max-cycles=200000', '+verbose', '+permissive-off', PosixPath('/tmp/tmpd4k_l8o5/program.elf')]' timed out after 90 seconds

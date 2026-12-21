@@ -1,0 +1,99 @@
+{
+  "source_file": "posterize.S",
+  "source_sha256": "1c477b41b0d8f8f4a8c888fc7fcb2f9b7561f2a92b1b67d587826d14d298d0b4",
+  "elf_sha256": "94bbb12f4abbd5eb40796b0c7774c4637e0ff6f00c7805464037a68d9b844f58",
+  "program_passed": true,
+  "retired_instructions": 72,
+  "loop_cycles": 117,
+  "warm_cycles": 108,
+  "events": [
+    {
+      "pc": "0x80000054",
+      "taken": true,
+      "cycle": 1066,
+      "source": "posterize.S:33"
+    },
+    {
+      "pc": "0x80000054",
+      "taken": true,
+      "cycle": 1077,
+      "source": "posterize.S:33"
+    },
+    {
+      "pc": "0x80000054",
+      "taken": true,
+      "cycle": 1088,
+      "source": "posterize.S:33"
+    },
+    {
+      "pc": "0x80000054",
+      "taken": true,
+      "cycle": 1099,
+      "source": "posterize.S:33"
+    },
+    {
+      "pc": "0x80000054",
+      "taken": true,
+      "cycle": 1110,
+      "source": "posterize.S:33"
+    },
+    {
+      "pc": "0x80000054",
+      "taken": true,
+      "cycle": 1118,
+      "source": "posterize.S:33"
+    },
+    {
+      "pc": "0x80000054",
+      "taken": true,
+      "cycle": 1126,
+      "source": "posterize.S:33"
+    },
+    {
+      "pc": "0x80000054",
+      "taken": true,
+      "cycle": 1137,
+      "source": "posterize.S:33"
+    },
+    {
+      "pc": "0x80000054",
+      "taken": true,
+      "cycle": 1148,
+      "source": "posterize.S:33"
+    },
+    {
+      "pc": "0x80000054",
+      "taken": true,
+      "cycle": 1156,
+      "source": "posterize.S:33"
+    },
+    {
+      "pc": "0x80000054",
+      "taken": true,
+      "cycle": 1164,
+      "source": "posterize.S:33"
+    },
+    {
+      "pc": "0x80000054",
+      "taken": false,
+      "cycle": 1172,
+      "source": "posterize.S:33"
+    }
+  ],
+  "case": "strip",
+  "kernel": "shift",
+  "input_values": [
+    89,
+    93,
+    99,
+    103,
+    103,
+    128,
+    125,
+    138,
+    148,
+    163,
+    196,
+    199
+  ]
+}

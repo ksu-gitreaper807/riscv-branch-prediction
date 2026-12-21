@@ -1,0 +1,38 @@
+{
+  "best": "rewrite-1",
+  "versions": {
+    "1x-backedge": {
+      "misses": 7,
+      "cycles": 2810,
+      "conditionals": 368,
+      "jumps": 0
+    },
+    "rewrite-1": {
+      "misses": 1,
+      "cycles": 3162,
+      "conditionals": 368,
+      "jumps": 367
+    }
+  },
+  "proposer": "Reviewer-submitted JSON",
+  "backend": "Verilated EDGE board RTL",
+  "row_sha256": "0619d2491314800b870848cab770c416aa73e01e9d69c1f4e09a6f3c9ec269ec",
+  "checked_dark_counts": [
+    35,
+    1,
+    0,
+    10
+  ],
+  "ffmpeg_dark_percentages": [
+    9,
+    100,
+    0,
+    40
+  ],
+  "checked_widths": [
+    368,
+    1,
+    9,
+    25
+  ]
+}

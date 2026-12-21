@@ -1,0 +1,32 @@
+{
+  "predictor": "Chipyard RocketConfig ece7b9ad, serialized cold replay",
+  "workload": {
+    "source_file": "unrolled.S",
+    "source_sha256": "4635a42e8fc0446fde0af4a44490263f06478ea74b8f891552ad7d8e63765682",
+    "elf_sha256": "433b8b58377ed77a618d7a15a9173dae1db22488d349ff8607231d3794b55234",
+    "program_passed": true,
+    "loop_cycles": 4
+  },
+  "events": [
+    {
+      "pc": "0x80000010",
+      "taken": false,
+      "cycle": 176,
+      "source": "unrolled.S:12",
+      "sequence": 1,
+      "fetch_pc": "0x80000010",
+      "history_before": 0,
+      "table_index": 4,
+      "predicted_taken": false,
+      "direction_hit": true,
+      "btb_hit": false,
+      "predicted_target": null
+    }
+  ],
+  "records": 1,
+  "direction_misses": 0,
+  "measurement": {
+    "backend": "physical EDGE XC7A50T",
+    "usb_serial": "REDACTED"
+  }
+}

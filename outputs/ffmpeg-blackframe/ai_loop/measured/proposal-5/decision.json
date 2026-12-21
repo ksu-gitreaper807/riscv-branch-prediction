@@ -1,0 +1,13 @@
+{
+  "model": "Bayesian linear surrogate",
+  "edit": "4x-backedge",
+  "predictions": {
+    "4x-backedge": {
+      "mean": 6.9268127794133685,
+      "uncertainty": 0.6833800723887539,
+      "acquisition": 6.243432707024614
+    }
+  },
+  "baseline_taken_misses": 6,
+  "reason": "Lowest predicted miss count minus one posterior standard deviation."
+}

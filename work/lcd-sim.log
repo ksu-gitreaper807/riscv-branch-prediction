@@ -1,0 +1,11 @@
+PROJECT_ROOT/outputs/edge-lcd/tb_edge_demo.vhd:74:5:@38680ns:(report note): PASS: manual and auto, pause/resume, both Rocket traces, all 24 predictions and displayed counts
+PROJECT_ROOT/outputs/edge-lcd/tb_lcd.vhd:85:5:@85753010ns:(report note): PASS LCD initialization, timing, manual/auto/live branches, coherent rows, end and reset
+PROJECT_ROOT/outputs/edge-lcd/tb_live.vhd:68:5:@7582230ns:(report note): PASS UART replay
+[RESET ACK] FPGA ready; predictor initialized weakly not taken
+[UPLOAD START] 16 branch records, one outstanding at a time
+[TRACE UPLOADED] All 16 records acknowledged by FPGA
+[READBACK COMPLETE] 16 results, 10 misses; end acknowledged
+[RESET ACK] FPGA ready; predictor initialized weakly not taken
+[UPLOAD START] 8 branch records, one outstanding at a time
+[TRACE UPLOADED] All 8 records acknowledged by FPGA
+[READBACK COMPLETE] 8 results, 2 misses; end acknowledged

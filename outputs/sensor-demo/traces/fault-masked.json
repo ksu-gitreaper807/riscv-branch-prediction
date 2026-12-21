@@ -1,0 +1,121 @@
+{
+  "source_file": "sensor.S",
+  "source_sha256": "c3564c8964e9aa51afa1d226321fbac31ebf16eedafb2dfe32544eaf542754e1",
+  "elf_sha256": "e8b6cf4a4da1060c433e3570d48b4334b4a2b41e0c67ff1fad25930fbb527b52",
+  "program_passed": true,
+  "loop_cycles": 145,
+  "warm_cycles": 93,
+  "events": [
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1007,
+      "source": "sensor.S:36"
+    },
+    {
+      "pc": "0x8000003c",
+      "taken": true,
+      "cycle": 1014,
+      "source": "sensor.S:46"
+    },
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1021,
+      "source": "sensor.S:36"
+    },
+    {
+      "pc": "0x8000003c",
+      "taken": true,
+      "cycle": 1028,
+      "source": "sensor.S:46"
+    },
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1035,
+      "source": "sensor.S:36"
+    },
+    {
+      "pc": "0x8000003c",
+      "taken": true,
+      "cycle": 1042,
+      "source": "sensor.S:46"
+    },
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1046,
+      "source": "sensor.S:36"
+    },
+    {
+      "pc": "0x8000003c",
+      "taken": true,
+      "cycle": 1053,
+      "source": "sensor.S:46"
+    },
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1060,
+      "source": "sensor.S:36"
+    },
+    {
+      "pc": "0x8000003c",
+      "taken": true,
+      "cycle": 1067,
+      "source": "sensor.S:46"
+    },
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1071,
+      "source": "sensor.S:36"
+    },
+    {
+      "pc": "0x8000003c",
+      "taken": true,
+      "cycle": 1078,
+      "source": "sensor.S:46"
+    },
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1082,
+      "source": "sensor.S:36"
+    },
+    {
+      "pc": "0x8000003c",
+      "taken": true,
+      "cycle": 1089,
+      "source": "sensor.S:46"
+    },
+    {
+      "pc": "0x80000020",
+      "taken": true,
+      "cycle": 1093,
+      "source": "sensor.S:36"
+    }
+  ],
+  "kernel": "masked",
+  "packet": "fault",
+  "samples": [
+    0,
+    128,
+    12,
+    141,
+    35,
+    156,
+    48,
+    255,
+    67,
+    180,
+    83,
+    199,
+    101,
+    224,
+    127,
+    254
+  ],
+  "checked_result": -1
+}

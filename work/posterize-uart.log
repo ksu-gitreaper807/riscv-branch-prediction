@@ -1,0 +1,3 @@
+PROJECT_ROOT/outputs/edge-lcd/tb_live.vhd:68:5:@11021510ns:(report note): PASS UART replay
+strip-threshold 24 5
+strip-shift 12 2

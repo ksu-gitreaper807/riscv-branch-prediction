@@ -1,0 +1,5 @@
+{
+  "original": ".globl parity_branch\nparity_branch:\n    beqz t2, skip_increment\n    addi t1, t1, 1\nskip_increment:\n",
+  "replacement": "    add t1, t1, t2\n",
+  "reason": "The preceding AND produces exactly zero or one. Adding it directly preserves the odd-number count while removing the conditional that missed eight times."
+}

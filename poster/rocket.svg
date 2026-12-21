@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540">
+<rect x="0" y="0" width="1280" height="540" rx="5" fill="white"/>
+<text x="42" y="65" fill="#102C46" font-family="DejaVu Sans" font-size="38" font-weight="700">The fastest loop still missed seven times</text>
+<text x="43" y="110" fill="#466078" font-family="DejaVu Sans" font-size="23" font-weight="400">Rocket   /   Same 128 bytes and output in every run   /   Lower values are better</text>
+<text x="42" y="181" fill="#466078" font-family="DejaVu Sans" font-size="25" font-weight="700">Loop</text>
+<text x="335" y="181" fill="#466078" font-family="DejaVu Sans" font-size="25" font-weight="700">Direction misses</text>
+<text x="765" y="181" fill="#466078" font-family="DejaVu Sans" font-size="25" font-weight="700">First-run cycles</text>
+<text x="42" y="250" fill="#102C46" font-family="DejaVu Sans" font-size="26" font-weight="700">Original</text>
+<rect x="335" y="223" width="280" height="31" rx="5" fill="#102C46"/>
+<text x="629" y="250" fill="#102C46" font-family="DejaVu Sans" font-size="26" font-weight="700">7</text>
+<rect x="765" y="223" width="331.84" height="31" rx="5" fill="#102C46"/>
+<text x="1110.84" y="250" fill="#102C46" font-family="DejaVu Sans" font-size="26" font-weight="700">1,088</text>
+<text x="42" y="330" fill="#BB492C" font-family="DejaVu Sans" font-size="26" font-weight="700">Inverted exit</text>
+<rect x="335" y="303" width="40" height="31" rx="5" fill="#BB492C"/>
+<text x="389" y="330" fill="#BB492C" font-family="DejaVu Sans" font-size="26" font-weight="700">1</text>
+<rect x="765" y="303" width="364.78" height="31" rx="5" fill="#BB492C"/>
+<text x="1143.78" y="330" fill="#BB492C" font-family="DejaVu Sans" font-size="26" font-weight="700">1,196</text>
+<text x="42" y="410" fill="#007C72" font-family="DejaVu Sans" font-size="26" font-weight="700">Four-byte groups</text>
+<rect x="335" y="383" width="280" height="31" rx="5" fill="#007C72"/>
+<text x="629" y="410" fill="#007C72" font-family="DejaVu Sans" font-size="26" font-weight="700">7</text>
+<rect x="765" y="383" width="209.535" height="31" rx="5" fill="#007C72"/>
+<text x="988.535" y="410" fill="#007C72" font-family="DejaVu Sans" font-size="26" font-weight="700">687</text>
+<text x="42" y="495" fill="#466078" font-family="DejaVu Sans" font-size="23" font-weight="400">Misses come from cold predictor replay. Cycles come from Rocket simulation.</text>
+</svg>

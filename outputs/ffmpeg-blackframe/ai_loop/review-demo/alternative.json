@@ -1,0 +1,5 @@
+{
+  "author": "Codex (review demonstration)",
+  "assembly": ".Lloop:\nlbu t3, 0(t0)\nsltiu t3, t3, 32\nadd t2, t2, t3\naddi t0, t0, 1\nbeq t0, t1, region_end\nj .Lloop",
+  "reason": "Keep the one-pixel body. Invert the loop test so only the final conditional is taken."
+}

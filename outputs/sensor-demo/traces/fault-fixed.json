@@ -1,0 +1,79 @@
+{
+  "source_file": "sensor.S",
+  "source_sha256": "c3564c8964e9aa51afa1d226321fbac31ebf16eedafb2dfe32544eaf542754e1",
+  "elf_sha256": "5927f0eb051ba2c6edc6c8883b354f4723590d8e47d0ce402c6c43684d7d3221",
+  "program_passed": true,
+  "loop_cycles": 260,
+  "warm_cycles": 62,
+  "events": [
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1007,
+      "source": "sensor.S:29"
+    },
+    {
+      "pc": "0x80000038",
+      "taken": false,
+      "cycle": 1015,
+      "source": "sensor.S:29"
+    },
+    {
+      "pc": "0x80000050",
+      "taken": false,
+      "cycle": 1072,
+      "source": "sensor.S:29"
+    },
+    {
+      "pc": "0x80000068",
+      "taken": false,
+      "cycle": 1080,
+      "source": "sensor.S:29"
+    },
+    {
+      "pc": "0x80000080",
+      "taken": false,
+      "cycle": 1135,
+      "source": "sensor.S:29"
+    },
+    {
+      "pc": "0x80000098",
+      "taken": false,
+      "cycle": 1143,
+      "source": "sensor.S:29"
+    },
+    {
+      "pc": "0x800000b0",
+      "taken": false,
+      "cycle": 1151,
+      "source": "sensor.S:29"
+    },
+    {
+      "pc": "0x800000c8",
+      "taken": true,
+      "cycle": 1208,
+      "source": "sensor.S:29"
+    }
+  ],
+  "kernel": "fixed",
+  "packet": "fault",
+  "samples": [
+    0,
+    128,
+    12,
+    141,
+    35,
+    156,
+    48,
+    255,
+    67,
+    180,
+    83,
+    199,
+    101,
+    224,
+    127,
+    254
+  ],
+  "checked_result": -1
+}

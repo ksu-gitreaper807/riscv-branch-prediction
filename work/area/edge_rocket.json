@@ -1,0 +1,71 @@
+{
+   "creator": "Yosys 0.66 (git sha1 86f2ddebc-dirty, g++ 16.1.1 -march=x86-64 -mtune=generic -O2 -fno-plt -fexceptions -fstack-clash-protection -fcf-protection -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/build/yosys/src=/usr/src/debug/yosys -fPIC -O3) [startdir/yosys at makepkg]",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\edge_rocket": {
+         "num_wires":         2941,
+         "num_wire_bits":     16489,
+         "num_pub_wires":     563,
+         "num_pub_wire_bits": 8458,
+         "num_ports":         15,
+         "num_port_bits":     36,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         6364,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$scopeinfo": 6,
+            "BUFG": 1,
+            "CARRY4": 101,
+            "FDRE": 2261,
+            "FDSE": 30,
+            "IBUF": 6,
+            "INV": 112,
+            "LUT1": 29,
+            "LUT2": 750,
+            "LUT3": 281,
+            "LUT4": 355,
+            "LUT5": 339,
+            "LUT6": 1463,
+            "MUXF7": 450,
+            "MUXF8": 142,
+            "OBUF": 30,
+            "RAM64M": 8
+         }
+      }
+   },
+      "design": {
+         "num_wires":         2941,
+         "num_wire_bits":     16489,
+         "num_pub_wires":     563,
+         "num_pub_wire_bits": 8458,
+         "num_ports":         15,
+         "num_port_bits":     36,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         6364,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$scopeinfo": 6,
+            "BUFG": 1,
+            "CARRY4": 101,
+            "FDRE": 2261,
+            "FDSE": 30,
+            "IBUF": 6,
+            "INV": 112,
+            "LUT1": 29,
+            "LUT2": 750,
+            "LUT3": 281,
+            "LUT4": 355,
+            "LUT5": 339,
+            "LUT6": 1463,
+            "MUXF7": 450,
+            "MUXF8": 142,
+            "OBUF": 30,
+            "RAM64M": 8
+         }
+      }
+}
+

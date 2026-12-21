@@ -1,0 +1,26 @@
+{
+  "scalar": {
+    "instructions": 1840,
+    "replay_misses": 2,
+    "first_cycles": 2810,
+    "repeat_cycles": 2585,
+    "branches": 368,
+    "dark_pixels": 35
+  },
+  "four_serial": {
+    "instructions": 1288,
+    "replay_misses": 2,
+    "first_cycles": 2303,
+    "repeat_cycles": 2033,
+    "branches": 92,
+    "dark_pixels": 35
+  },
+  "four_scheduled": {
+    "instructions": 1288,
+    "replay_misses": 2,
+    "first_cycles": 1571,
+    "repeat_cycles": 1297,
+    "branches": 92,
+    "dark_pixels": 35
+  }
+}

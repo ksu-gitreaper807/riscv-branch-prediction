@@ -1,0 +1,11 @@
+[ROCKET] Compiled. Running the program and checking its result.
+[ROCKET] Compiled. Running the program and checking its result.
+[ROCKET] Compiled. Running the program and checking its result.
+[ROCKET] Compiled. Running the program and checking its result.
+1x-backedge {'misses': 7, 'cycles': 2810, 'conditionals': 368, 'jumps': 0} best: 1x-backedge
+Review PROJECT_ROOT/outputs/ffmpeg-blackframe/ai_loop/review-demo/ai-run/proposal-1/review-packet.txt and submit a JSON reply.
+Reply (JSON or @path to reply file)> [ROCKET] Compiled. Running the program and checking its result.
+[ROCKET] Compiled. Running the program and checking its result.
+[ROCKET] Compiled. Running the program and checking its result.
+[ROCKET] Compiled. Running the program and checking its result.
+rewrite-1 {'misses': 2, 'cycles': 1796, 'conditionals': 126, 'jumps': 124} best: rewrite-1

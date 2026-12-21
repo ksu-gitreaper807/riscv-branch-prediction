@@ -1,0 +1,171 @@
+lcd_16x2.vhd:15:12:note: found ROM "n112", width: 8 bits, depth: 8
+  constant init : init_bytes := (x"30", x"30", x"30", x"38",
+           ^
+uart_link.vhd:17:13:warning: unhandled attribute "async_reg" [-Wunhandled-attribute]
+  attribute ASYNC_REG of meta, sample : signal is "TRUE";
+            ^
+uart_link.vhd:17:13:warning: unhandled attribute "async_reg" [-Wunhandled-attribute]
+  attribute ASYNC_REG of meta, sample : signal is "TRUE";
+            ^
+%Warning-PINMISSING: engine.sv:28:14: Cell has missing pin: 'iBusWishbone_WE'
+   28 |     VexRiscv cpu(
+      |              ^~~
+                     ... For warning description see https://verilator.org/warn/PINMISSING?v=5.022
+                     ... Use "/* verilator lint_off PINMISSING */" and lint_on around source to disable this message.
+%Warning-PINMISSING: engine.sv:28:14: Cell has missing pin: 'iBusWishbone_DAT_MOSI'
+   28 |     VexRiscv cpu(
+      |              ^~~
+%Warning-PINMISSING: engine.sv:28:14: Cell has missing pin: 'iBusWishbone_SEL'
+   28 |     VexRiscv cpu(
+      |              ^~~
+%Warning-PINMISSING: engine.sv:28:14: Cell has missing pin: 'iBusWishbone_CTI'
+   28 |     VexRiscv cpu(
+      |              ^~~
+%Warning-PINMISSING: engine.sv:28:14: Cell has missing pin: 'iBusWishbone_BTE'
+   28 |     VexRiscv cpu(
+      |              ^~~
+%Warning-PINMISSING: engine.sv:28:14: Cell has missing pin: 'dBusWishbone_SEL'
+   28 |     VexRiscv cpu(
+      |              ^~~
+%Warning-PINMISSING: engine.sv:28:14: Cell has missing pin: 'dBusWishbone_CTI'
+   28 |     VexRiscv cpu(
+      |              ^~~
+%Warning-PINMISSING: engine.sv:28:14: Cell has missing pin: 'dBusWishbone_BTE'
+   28 |     VexRiscv cpu(
+      |              ^~~
+%Warning-PINMISSING: edge_fuzzer.sv:13:12: Cell has missing pin: 'trial'
+   13 |     engine search(.clk(clk), .reset(reset), .done(done), .fault(fault),
+      |            ^~~~~~
+%Warning-PINMISSING: edge_fuzzer.sv:13:12: Cell has missing pin: 'pattern'
+   13 |     engine search(.clk(clk), .reset(reset), .done(done), .fault(fault),
+      |            ^~~~~~
+%Warning-PINMISSING: edge_fuzzer.sv:13:12: Cell has missing pin: 'masked'
+   13 |     engine search(.clk(clk), .reset(reset), .done(done), .fault(fault),
+      |            ^~~~~~
+%Warning-PINMISSING: edge_fuzzer.sv:13:12: Cell has missing pin: 'misses'
+   13 |     engine search(.clk(clk), .reset(reset), .done(done), .fault(fault),
+      |            ^~~~~~
+%Warning-PINMISSING: edge_fuzzer.sv:13:12: Cell has missing pin: 'branches'
+   13 |     engine search(.clk(clk), .reset(reset), .done(done), .fault(fault),
+      |            ^~~~~~
+%Warning-PINMISSING: edge_fuzzer.sv:13:12: Cell has missing pin: 'cycles'
+   13 |     engine search(.clk(clk), .reset(reset), .done(done), .fault(fault),
+      |            ^~~~~~
+%Warning-PINMISSING: edge_fuzzer.sv:13:12: Cell has missing pin: 'complete'
+   13 |     engine search(.clk(clk), .reset(reset), .done(done), .fault(fault),
+      |            ^~~~~~
+%Warning-PINMISSING: edge_fuzzer.sv:13:12: Cell has missing pin: 'result'
+   13 |     engine search(.clk(clk), .reset(reset), .done(done), .fault(fault),
+      |            ^~~~~~
+%Warning-PINMISSING: edge_fuzzer.sv:42:14: Cell has missing pin: 'received'
+   42 |     board_io io(.clk(clk), .rx(1'b1), .send(send), .tx_byte(message[255-pos[4:0]*8 -: 8]),
+      |              ^~
+%Warning-PINMISSING: edge_fuzzer.sv:42:14: Cell has missing pin: 'rx_byte'
+   42 |     board_io io(.clk(clk), .rx(1'b1), .send(send), .tx_byte(message[255-pos[4:0]*8 -: 8]),
+      |              ^~
+%Warning-WIDTHTRUNC: VexRiscv.v:1406:44: Operator ASSIGNW expects 27 bits on the Assign RHS, but Assign RHS's SHIFTR generates 32 bits.
+                                       : ... note: In instance 'test.dut.cpu'
+ 1406 |   assign _zz_io_cpu_flush_payload_lineId_1 = (execute_RS1 >>> 3'd5);
+      |                                            ^
+%Warning-WIDTHTRUNC: VexRiscv.v:1447:33: Operator ASSIGNW expects 27 bits on the Assign RHS, but Assign RHS's SHIFTR generates 32 bits.
+                                       : ... note: In instance 'test.dut.cpu'
+ 1447 |   assign _zz_iBusWishbone_ADR_1 = (iBus_cmd_payload_address >>> 3'd5);
+      |                                 ^
+%Warning-WIDTHTRUNC: VexRiscv.v:4814:27: Operator ASSIGNW expects 30 bits on the Assign RHS, but Assign RHS's SHIFTR generates 32 bits.
+                                       : ... note: In instance 'test.dut.cpu'
+ 4814 |   assign dBusWishbone_ADR = ((_zz_dBusWishbone_ADR_1 ? {{dBus_cmd_payload_address[31 : 5],_zz_dBusWishbone_ADR},2'b00} : {dBus_cmd_payload_address[31 : 2],2'b00}) >>> 2'd2);
+      |                           ^
+make: Entering directory '/tmp/tmp.v1qhvrwOao/test'
+/home/user/Desktop/chipyard/.conda-env/bin/x86_64-conda-linux-gnu-c++ -Os  -I.  -MMD -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated.o /home/user/Desktop/chipyard/.conda-env/share/verilator/include/verilated.cpp
+/home/user/Desktop/chipyard/.conda-env/bin/x86_64-conda-linux-gnu-c++ -Os  -I.  -MMD -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_dpi.o /home/user/Desktop/chipyard/.conda-env/share/verilator/include/verilated_dpi.cpp
+/home/user/Desktop/chipyard/.conda-env/bin/x86_64-conda-linux-gnu-c++ -Os  -I.  -MMD -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_timing.o /home/user/Desktop/chipyard/.conda-env/share/verilator/include/verilated_timing.cpp
+/home/user/Desktop/chipyard/.conda-env/bin/x86_64-conda-linux-gnu-c++ -Os  -I.  -MMD -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_threads.o /home/user/Desktop/chipyard/.conda-env/share/verilator/include/verilated_threads.cpp
+/home/user/Desktop/chipyard/.conda-env/bin/python3 /home/user/Desktop/chipyard/.conda-env/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtest.cpp Vtest___024root__DepSet_h9b2d61ff__0.cpp Vtest___024root__DepSet_hc07518e4__0.cpp Vtest_test__DepSet_h559a73d4__0.cpp Vtest_engine__DepSet_hd680d786__0.cpp Vtest_engine__DepSet_h73dfc28b__0.cpp Vtest_VexRiscv__DepSet_ha903ea01__0.cpp Vtest_VexRiscv__DepSet_hf84bcad7__0.cpp Vtest__main.cpp Vtest__Dpi.cpp Vtest__ConstPool_0.cpp Vtest___024root__Slow.cpp Vtest___024root__DepSet_h9b2d61ff__0__Slow.cpp Vtest___024root__DepSet_hc07518e4__0__Slow.cpp Vtest_test__Slow.cpp Vtest_test__DepSet_hf6ea26bd__0__Slow.cpp Vtest_engine__Slow.cpp Vtest_engine__DepSet_hd680d786__0__Slow.cpp Vtest_engine__DepSet_h73dfc28b__0__Slow.cpp Vtest_VexRiscv__Slow.cpp Vtest_VexRiscv__DepSet_ha903ea01__0__Slow.cpp Vtest__Syms.cpp > Vtest__ALL.cpp
+echo "" > Vtest__ALL.verilator_deplist.tmp
+/home/user/Desktop/chipyard/.conda-env/bin/x86_64-conda-linux-gnu-c++ -Os  -I.  -MMD -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -c -o Vtest__ALL.o Vtest__ALL.cpp
+Archive /home/user/Desktop/chipyard/.conda-env/bin/x86_64-conda-linux-gnu-ar -rcs Vtest__ALL.a Vtest__ALL.o
+/home/user/Desktop/chipyard/.conda-env/bin/x86_64-conda-linux-gnu-c++    verilated.o verilated_dpi.o verilated_timing.o verilated_threads.o Vtest__ALL.a    -pthread -lpthread -latomic   -o Vtest
+rm Vtest__ALL.verilator_deplist.tmp
+make: Leaving directory '/tmp/tmp.v1qhvrwOao/test'
+%Warning-PINMISSING: engine.sv:28:14: Cell has missing pin: 'iBusWishbone_WE'
+   28 |     VexRiscv cpu(
+      |              ^~~
+                     ... For warning description see https://verilator.org/warn/PINMISSING?v=5.022
+                     ... Use "/* verilator lint_off PINMISSING */" and lint_on around source to disable this message.
+%Warning-PINMISSING: engine.sv:28:14: Cell has missing pin: 'iBusWishbone_DAT_MOSI'
+   28 |     VexRiscv cpu(
+      |              ^~~
+%Warning-PINMISSING: engine.sv:28:14: Cell has missing pin: 'iBusWishbone_SEL'
+   28 |     VexRiscv cpu(
+      |              ^~~
+%Warning-PINMISSING: engine.sv:28:14: Cell has missing pin: 'iBusWishbone_CTI'
+   28 |     VexRiscv cpu(
+      |              ^~~
+%Warning-PINMISSING: engine.sv:28:14: Cell has missing pin: 'iBusWishbone_BTE'
+   28 |     VexRiscv cpu(
+      |              ^~~
+%Warning-PINMISSING: engine.sv:28:14: Cell has missing pin: 'dBusWishbone_SEL'
+   28 |     VexRiscv cpu(
+      |              ^~~
+%Warning-PINMISSING: engine.sv:28:14: Cell has missing pin: 'dBusWishbone_CTI'
+   28 |     VexRiscv cpu(
+      |              ^~~
+%Warning-PINMISSING: engine.sv:28:14: Cell has missing pin: 'dBusWishbone_BTE'
+   28 |     VexRiscv cpu(
+      |              ^~~
+%Warning-PINMISSING: edge_fuzzer.sv:13:12: Cell has missing pin: 'trial'
+   13 |     engine search(.clk(clk), .reset(reset), .done(done), .fault(fault),
+      |            ^~~~~~
+%Warning-PINMISSING: edge_fuzzer.sv:13:12: Cell has missing pin: 'pattern'
+   13 |     engine search(.clk(clk), .reset(reset), .done(done), .fault(fault),
+      |            ^~~~~~
+%Warning-PINMISSING: edge_fuzzer.sv:13:12: Cell has missing pin: 'masked'
+   13 |     engine search(.clk(clk), .reset(reset), .done(done), .fault(fault),
+      |            ^~~~~~
+%Warning-PINMISSING: edge_fuzzer.sv:13:12: Cell has missing pin: 'misses'
+   13 |     engine search(.clk(clk), .reset(reset), .done(done), .fault(fault),
+      |            ^~~~~~
+%Warning-PINMISSING: edge_fuzzer.sv:13:12: Cell has missing pin: 'branches'
+   13 |     engine search(.clk(clk), .reset(reset), .done(done), .fault(fault),
+      |            ^~~~~~
+%Warning-PINMISSING: edge_fuzzer.sv:13:12: Cell has missing pin: 'cycles'
+   13 |     engine search(.clk(clk), .reset(reset), .done(done), .fault(fault),
+      |            ^~~~~~
+%Warning-PINMISSING: edge_fuzzer.sv:13:12: Cell has missing pin: 'complete'
+   13 |     engine search(.clk(clk), .reset(reset), .done(done), .fault(fault),
+      |            ^~~~~~
+%Warning-PINMISSING: edge_fuzzer.sv:13:12: Cell has missing pin: 'result'
+   13 |     engine search(.clk(clk), .reset(reset), .done(done), .fault(fault),
+      |            ^~~~~~
+%Warning-PINMISSING: edge_fuzzer.sv:42:14: Cell has missing pin: 'received'
+   42 |     board_io io(.clk(clk), .rx(1'b1), .send(send), .tx_byte(message[255-pos[4:0]*8 -: 8]),
+      |              ^~
+%Warning-PINMISSING: edge_fuzzer.sv:42:14: Cell has missing pin: 'rx_byte'
+   42 |     board_io io(.clk(clk), .rx(1'b1), .send(send), .tx_byte(message[255-pos[4:0]*8 -: 8]),
+      |              ^~
+%Warning-WIDTHTRUNC: VexRiscv.v:1406:44: Operator ASSIGNW expects 27 bits on the Assign RHS, but Assign RHS's SHIFTR generates 32 bits.
+                                       : ... note: In instance 'board_test.dut.search.cpu'
+ 1406 |   assign _zz_io_cpu_flush_payload_lineId_1 = (execute_RS1 >>> 3'd5);
+      |                                            ^
+%Warning-WIDTHTRUNC: VexRiscv.v:1447:33: Operator ASSIGNW expects 27 bits on the Assign RHS, but Assign RHS's SHIFTR generates 32 bits.
+                                       : ... note: In instance 'board_test.dut.search.cpu'
+ 1447 |   assign _zz_iBusWishbone_ADR_1 = (iBus_cmd_payload_address >>> 3'd5);
+      |                                 ^
+%Warning-WIDTHTRUNC: VexRiscv.v:4814:27: Operator ASSIGNW expects 30 bits on the Assign RHS, but Assign RHS's SHIFTR generates 32 bits.
+                                       : ... note: In instance 'board_test.dut.search.cpu'
+ 4814 |   assign dBusWishbone_ADR = ((_zz_dBusWishbone_ADR_1 ? {{dBus_cmd_payload_address[31 : 5],_zz_dBusWishbone_ADR},2'b00} : {dBus_cmd_payload_address[31 : 2],2'b00}) >>> 2'd2);
+      |                           ^
+make: Entering directory '/tmp/tmp.v1qhvrwOao/board_test'
+/home/user/Desktop/chipyard/.conda-env/bin/x86_64-conda-linux-gnu-c++ -Os  -I.  -MMD -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated.o /home/user/Desktop/chipyard/.conda-env/share/verilator/include/verilated.cpp
+/home/user/Desktop/chipyard/.conda-env/bin/x86_64-conda-linux-gnu-c++ -Os  -I.  -MMD -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_dpi.o /home/user/Desktop/chipyard/.conda-env/share/verilator/include/verilated_dpi.cpp
+/home/user/Desktop/chipyard/.conda-env/bin/x86_64-conda-linux-gnu-c++ -Os  -I.  -MMD -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_timing.o /home/user/Desktop/chipyard/.conda-env/share/verilator/include/verilated_timing.cpp
+/home/user/Desktop/chipyard/.conda-env/bin/x86_64-conda-linux-gnu-c++ -Os  -I.  -MMD -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_threads.o /home/user/Desktop/chipyard/.conda-env/share/verilator/include/verilated_threads.cpp
+/home/user/Desktop/chipyard/.conda-env/bin/python3 /home/user/Desktop/chipyard/.conda-env/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vboard_test.cpp Vboard_test___024root__DepSet_hf989c2cb__0.cpp Vboard_test___024root__DepSet_h530df3d7__0.cpp Vboard_test_board_test__DepSet_h62393fef__0.cpp Vboard_test_edge_fuzzer__DepSet_h2caa3f69__0.cpp Vboard_test_edge_fuzzer__DepSet_h7ff13875__0.cpp Vboard_test_engine__DepSet_h19619382__0.cpp Vboard_test_engine__DepSet_h7335a48e__0.cpp Vboard_test_VexRiscv__DepSet_hd54160e4__0.cpp Vboard_test_VexRiscv__DepSet_hc0e74dad__0.cpp Vboard_test__main.cpp Vboard_test__Dpi.cpp Vboard_test__ConstPool_0.cpp Vboard_test___024root__Slow.cpp Vboard_test___024root__DepSet_hf989c2cb__0__Slow.cpp Vboard_test___024root__DepSet_h530df3d7__0__Slow.cpp Vboard_test_board_test__Slow.cpp Vboard_test_board_test__DepSet_hca5e38fb__0__Slow.cpp Vboard_test_edge_fuzzer__Slow.cpp Vboard_test_edge_fuzzer__DepSet_h2caa3f69__0__Slow.cpp Vboard_test_edge_fuzzer__DepSet_h7ff13875__0__Slow.cpp Vboard_test_engine__Slow.cpp Vboard_test_engine__DepSet_h19619382__0__Slow.cpp Vboard_test_engine__DepSet_h7335a48e__0__Slow.cpp Vboard_test_VexRiscv__Slow.cpp Vboard_test_VexRiscv__DepSet_hd54160e4__0__Slow.cpp Vboard_test__Syms.cpp > Vboard_test__ALL.cpp
+echo "" > Vboard_test__ALL.verilator_deplist.tmp
+/home/user/Desktop/chipyard/.conda-env/bin/x86_64-conda-linux-gnu-c++ -Os  -I.  -MMD -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include -I/home/user/Desktop/chipyard/.conda-env/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -DVL_TIME_CONTEXT   -fcoroutines -c -o Vboard_test__ALL.o Vboard_test__ALL.cpp
+Archive /home/user/Desktop/chipyard/.conda-env/bin/x86_64-conda-linux-gnu-ar -rcs Vboard_test__ALL.a Vboard_test__ALL.o
+/home/user/Desktop/chipyard/.conda-env/bin/x86_64-conda-linux-gnu-c++    verilated.o verilated_dpi.o verilated_timing.o verilated_threads.o Vboard_test__ALL.a    -pthread -lpthread -latomic   -o Vboard_test
+rm Vboard_test__ALL.verilator_deplist.tmp
+make: Leaving directory '/tmp/tmp.v1qhvrwOao/board_test'
+P=AAD49B4D M=1B/02 C=018E/0150 {'original': {'branches': 64, 'misses': 22.3046875, 'cycles': 386.359375}, 'edited': {'branches': 32, 'misses': 2, 'cycles': 336}}
+Report: PROJECT_ROOT/outputs/edge-fuzzer/results.json

@@ -1,0 +1,84 @@
+PROJECT_ROOT/outputs/edge-vhdl/tb_edge_demo.vhd:74:5:@38680ns:(report note): PASS: manual and auto, pause/resume, both Rocket traces, all 24 predictions and displayed counts
+PROJECT_ROOT/outputs/edge-vhdl/tb_live.vhd:68:5:@7582230ns:(report note): PASS UART replay
+[RESET ACK] FPGA ready; predictor initialized weakly not taken
+[UPLOAD START] 16 branch records, one outstanding at a time
+[UPLOAD ACK] 1/16 pc=0x8000000c index=3
+[WAIT FOR RESULT] SW4 low: press SW21 once when D10 lights. SW4 high: automatic.
+[RESULT] #1 pc=0x8000000c predicted=0 actual=1 MISS state=1->2
+[UPLOAD ACK] 2/16 pc=0x80000018 index=6
+[WAIT FOR RESULT] SW4 low: press SW21 once when D10 lights. SW4 high: automatic.
+[RESULT] #2 pc=0x80000018 predicted=0 actual=1 MISS state=1->2
+[UPLOAD ACK] 3/16 pc=0x8000000c index=3
+[WAIT FOR RESULT] SW4 low: press SW21 once when D10 lights. SW4 high: automatic.
+[RESULT] #3 pc=0x8000000c predicted=1 actual=0 MISS state=2->1
+[UPLOAD ACK] 4/16 pc=0x80000018 index=6
+[WAIT FOR RESULT] SW4 low: press SW21 once when D10 lights. SW4 high: automatic.
+[RESULT] #4 pc=0x80000018 predicted=1 actual=1 HIT state=2->3
+[UPLOAD ACK] 5/16 pc=0x8000000c index=3
+[WAIT FOR RESULT] SW4 low: press SW21 once when D10 lights. SW4 high: automatic.
+[RESULT] #5 pc=0x8000000c predicted=0 actual=1 MISS state=1->2
+[UPLOAD ACK] 6/16 pc=0x80000018 index=6
+[WAIT FOR RESULT] SW4 low: press SW21 once when D10 lights. SW4 high: automatic.
+[RESULT] #6 pc=0x80000018 predicted=1 actual=1 HIT state=3->3
+[UPLOAD ACK] 7/16 pc=0x8000000c index=3
+[WAIT FOR RESULT] SW4 low: press SW21 once when D10 lights. SW4 high: automatic.
+[RESULT] #7 pc=0x8000000c predicted=1 actual=0 MISS state=2->1
+[UPLOAD ACK] 8/16 pc=0x80000018 index=6
+[WAIT FOR RESULT] SW4 low: press SW21 once when D10 lights. SW4 high: automatic.
+[RESULT] #8 pc=0x80000018 predicted=1 actual=1 HIT state=3->3
+[UPLOAD ACK] 9/16 pc=0x8000000c index=3
+[WAIT FOR RESULT] SW4 low: press SW21 once when D10 lights. SW4 high: automatic.
+[RESULT] #9 pc=0x8000000c predicted=0 actual=1 MISS state=1->2
+[UPLOAD ACK] 10/16 pc=0x80000018 index=6
+[WAIT FOR RESULT] SW4 low: press SW21 once when D10 lights. SW4 high: automatic.
+[RESULT] #10 pc=0x80000018 predicted=1 actual=1 HIT state=3->3
+[UPLOAD ACK] 11/16 pc=0x8000000c index=3
+[WAIT FOR RESULT] SW4 low: press SW21 once when D10 lights. SW4 high: automatic.
+[RESULT] #11 pc=0x8000000c predicted=1 actual=0 MISS state=2->1
+[UPLOAD ACK] 12/16 pc=0x80000018 index=6
+[WAIT FOR RESULT] SW4 low: press SW21 once when D10 lights. SW4 high: automatic.
+[RESULT] #12 pc=0x80000018 predicted=1 actual=1 HIT state=3->3
+[UPLOAD ACK] 13/16 pc=0x8000000c index=3
+[WAIT FOR RESULT] SW4 low: press SW21 once when D10 lights. SW4 high: automatic.
+[RESULT] #13 pc=0x8000000c predicted=0 actual=1 MISS state=1->2
+[UPLOAD ACK] 14/16 pc=0x80000018 index=6
+[WAIT FOR RESULT] SW4 low: press SW21 once when D10 lights. SW4 high: automatic.
+[RESULT] #14 pc=0x80000018 predicted=1 actual=1 HIT state=3->3
+[UPLOAD ACK] 15/16 pc=0x8000000c index=3
+[WAIT FOR RESULT] SW4 low: press SW21 once when D10 lights. SW4 high: automatic.
+[RESULT] #15 pc=0x8000000c predicted=1 actual=0 MISS state=2->1
+[UPLOAD ACK] 16/16 pc=0x80000018 index=6
+[TRACE UPLOADED] All 16 records acknowledged by FPGA
+[WAIT FOR RESULT] SW4 low: press SW21 once when D10 lights. SW4 high: automatic.
+[RESULT] #16 pc=0x80000018 predicted=1 actual=0 MISS state=3->2
+[READBACK COMPLETE] 16 results, 10 misses; end acknowledged
+[REPORT SAVED] examples/baseline-sim-report.json
+[RESET ACK] FPGA ready; predictor initialized weakly not taken
+[UPLOAD START] 8 branch records, one outstanding at a time
+[UPLOAD ACK] 1/8 pc=0x80000014 index=5
+[WAIT FOR RESULT] SW4 low: press SW21 once when D10 lights. SW4 high: automatic.
+[RESULT] #1 pc=0x80000014 predicted=0 actual=1 MISS state=1->2
+[UPLOAD ACK] 2/8 pc=0x80000014 index=5
+[WAIT FOR RESULT] SW4 low: press SW21 once when D10 lights. SW4 high: automatic.
+[RESULT] #2 pc=0x80000014 predicted=1 actual=1 HIT state=2->3
+[UPLOAD ACK] 3/8 pc=0x80000014 index=5
+[WAIT FOR RESULT] SW4 low: press SW21 once when D10 lights. SW4 high: automatic.
+[RESULT] #3 pc=0x80000014 predicted=1 actual=1 HIT state=3->3
+[UPLOAD ACK] 4/8 pc=0x80000014 index=5
+[WAIT FOR RESULT] SW4 low: press SW21 once when D10 lights. SW4 high: automatic.
+[RESULT] #4 pc=0x80000014 predicted=1 actual=1 HIT state=3->3
+[UPLOAD ACK] 5/8 pc=0x80000014 index=5
+[WAIT FOR RESULT] SW4 low: press SW21 once when D10 lights. SW4 high: automatic.
+[RESULT] #5 pc=0x80000014 predicted=1 actual=1 HIT state=3->3
+[UPLOAD ACK] 6/8 pc=0x80000014 index=5
+[WAIT FOR RESULT] SW4 low: press SW21 once when D10 lights. SW4 high: automatic.
+[RESULT] #6 pc=0x80000014 predicted=1 actual=1 HIT state=3->3
+[UPLOAD ACK] 7/8 pc=0x80000014 index=5
+[WAIT FOR RESULT] SW4 low: press SW21 once when D10 lights. SW4 high: automatic.
+[RESULT] #7 pc=0x80000014 predicted=1 actual=1 HIT state=3->3
+[UPLOAD ACK] 8/8 pc=0x80000014 index=5
+[TRACE UPLOADED] All 8 records acknowledged by FPGA
+[WAIT FOR RESULT] SW4 low: press SW21 once when D10 lights. SW4 high: automatic.
+[RESULT] #8 pc=0x80000014 predicted=1 actual=0 MISS state=3->2
+[READBACK COMPLETE] 8 results, 2 misses; end acknowledged
+[REPORT SAVED] examples/branchless-sim-report.json

@@ -1,0 +1,272 @@
+
+BEFORE
+[ROCKET] Compiled. Running the program and checking its result.
+RX d0
+[RESET ACK] Cold Rocket predictor. Uploading 48 records.
+RX d1
+[UPLOAD ACK 1/48] PC 0x80000020. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 00 08 00 00 00 00 00 00
+[RESULT] H=00000000 I=008 P=N A=N HIT
+RX d1
+[UPLOAD ACK 2/48] PC 0x80000024. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 00 09 00 00 00 00 00 00
+[RESULT] H=00000000 I=009 P=N A=N HIT
+RX d1
+[UPLOAD ACK 3/48] PC 0x80000034. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 00 0d 01 00 00 00 00 00
+[RESULT] H=00000000 I=00D P=N A=T MISS
+RX d1
+[UPLOAD ACK 4/48] PC 0x80000020. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 80 08 04 00 00 00 00 00
+[RESULT] H=10000000 I=108 P=N A=N HIT
+RX d1
+[UPLOAD ACK 5/48] PC 0x80000024. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 40 89 00 00 00 00 00 00
+[RESULT] H=01000000 I=089 P=N A=N HIT
+RX d1
+[UPLOAD ACK 6/48] PC 0x80000034. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 20 4d 05 00 00 00 00 00
+[RESULT] H=00100000 I=14D P=N A=T MISS
+RX d1
+[UPLOAD ACK 7/48] PC 0x80000020. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 90 88 00 00 00 00 00 00
+[RESULT] H=10010000 I=088 P=N A=N HIT
+RX d1
+[UPLOAD ACK 8/48] PC 0x80000024. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 48 49 01 00 00 00 00 00
+[RESULT] H=01001000 I=049 P=N A=T MISS
+RX d1
+[UPLOAD ACK 9/48] PC 0x80000034. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 a4 0d 05 00 00 00 00 00
+[RESULT] H=10100100 I=10D P=N A=T MISS
+RX d1
+[UPLOAD ACK 10/48] PC 0x80000020. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 d2 88 00 00 00 00 00 00
+[RESULT] H=11010010 I=088 P=N A=N HIT
+RX d1
+[UPLOAD ACK 11/48] PC 0x80000024. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 69 49 04 00 00 00 00 00
+[RESULT] H=01101001 I=149 P=N A=N HIT
+RX d1
+[UPLOAD ACK 12/48] PC 0x80000034. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 34 cd 05 00 00 00 00 00
+[RESULT] H=00110100 I=1CD P=N A=T MISS
+RX d1
+[UPLOAD ACK 13/48] PC 0x80000020. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 9a c8 04 00 00 00 00 00
+[RESULT] H=10011010 I=1C8 P=N A=N HIT
+RX d1
+[UPLOAD ACK 14/48] PC 0x80000024. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 4d c9 00 00 00 00 00 00
+[RESULT] H=01001101 I=0C9 P=N A=N HIT
+RX d1
+[UPLOAD ACK 15/48] PC 0x80000034. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 26 8d 05 00 00 00 00 00
+[RESULT] H=00100110 I=18D P=N A=T MISS
+RX d1
+[UPLOAD ACK 16/48] PC 0x80000020. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 93 c8 04 00 00 00 00 00
+[RESULT] H=10010011 I=1C8 P=N A=N HIT
+RX d1
+[UPLOAD ACK 17/48] PC 0x80000024. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 49 09 01 00 00 00 00 00
+[RESULT] H=01001001 I=009 P=N A=T MISS
+RX d1
+[UPLOAD ACK 18/48] PC 0x80000034. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 a4 0d 07 00 00 00 00 00
+[RESULT] H=10100100 I=10D P=T A=T HIT
+RX d1
+[UPLOAD ACK 19/48] PC 0x80000020. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 d2 88 00 00 00 00 00 00
+[RESULT] H=11010010 I=088 P=N A=N HIT
+RX d1
+[UPLOAD ACK 20/48] PC 0x80000024. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 69 49 05 00 00 00 00 00
+[RESULT] H=01101001 I=149 P=N A=T MISS
+RX d1
+[UPLOAD ACK 21/48] PC 0x80000034. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 b4 cd 01 00 00 00 00 00
+[RESULT] H=10110100 I=0CD P=N A=T MISS
+RX d1
+[UPLOAD ACK 22/48] PC 0x80000020. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 da 48 00 00 00 00 00 00
+[RESULT] H=11011010 I=048 P=N A=N HIT
+RX d1
+[UPLOAD ACK 23/48] PC 0x80000024. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 6d 09 03 00 00 00 00 00
+[RESULT] H=01101101 I=009 P=T A=T HIT
+RX d1
+[UPLOAD ACK 24/48] PC 0x80000034. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 b6 0d 03 00 00 00 00 00
+[RESULT] H=10110110 I=00D P=T A=T HIT
+RX d1
+[UPLOAD ACK 25/48] PC 0x80000020. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 db 08 00 00 00 00 00 00
+[RESULT] H=11011011 I=008 P=N A=N HIT
+RX d1
+[UPLOAD ACK 26/48] PC 0x80000024. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 6d 09 02 00 00 00 00 00
+[RESULT] H=01101101 I=009 P=T A=N MISS
+RX d1
+[UPLOAD ACK 27/48] PC 0x80000034. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 36 0d 07 00 00 00 00 00
+[RESULT] H=00110110 I=10D P=T A=T HIT
+RX d1
+[UPLOAD ACK 28/48] PC 0x80000020. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 9b 88 04 00 00 00 00 00
+[RESULT] H=10011011 I=188 P=N A=N HIT
+RX d1
+[UPLOAD ACK 29/48] PC 0x80000024. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 4d c9 01 00 00 00 00 00
+[RESULT] H=01001101 I=0C9 P=N A=T MISS
+RX d1
+[UPLOAD ACK 30/48] PC 0x80000034. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 a6 8d 01 00 00 00 00 00
+[RESULT] H=10100110 I=08D P=N A=T MISS
+RX d1
+[UPLOAD ACK 31/48] PC 0x80000020. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 d3 48 00 00 00 00 00 00
+[RESULT] H=11010011 I=048 P=N A=N HIT
+RX d1
+[UPLOAD ACK 32/48] PC 0x80000024. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 69 49 06 00 00 00 00 00
+[RESULT] H=01101001 I=149 P=T A=N MISS
+RX d1
+[UPLOAD ACK 33/48] PC 0x80000034. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 34 cd 07 00 00 00 00 00
+[RESULT] H=00110100 I=1CD P=T A=T HIT
+RX d1
+[UPLOAD ACK 34/48] PC 0x80000020. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 9a c8 04 00 00 00 00 00
+[RESULT] H=10011010 I=1C8 P=N A=N HIT
+RX d1
+[UPLOAD ACK 35/48] PC 0x80000024. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 4d c9 02 00 00 00 00 00
+[RESULT] H=01001101 I=0C9 P=T A=N MISS
+RX d1
+[UPLOAD ACK 36/48] PC 0x80000034. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 26 8d 07 00 00 00 00 00
+[RESULT] H=00100110 I=18D P=T A=T HIT
+RX d1
+[UPLOAD ACK 37/48] PC 0x80000020. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 93 c8 04 00 00 00 00 00
+[RESULT] H=10010011 I=1C8 P=N A=N HIT
+RX d1
+[UPLOAD ACK 38/48] PC 0x80000024. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 49 09 01 00 00 00 00 00
+[RESULT] H=01001001 I=009 P=N A=T MISS
+RX d1
+[UPLOAD ACK 39/48] PC 0x80000034. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 a4 0d 07 00 00 00 00 00
+[RESULT] H=10100100 I=10D P=T A=T HIT
+RX d1
+[UPLOAD ACK 40/48] PC 0x80000020. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 d2 88 00 00 00 00 00 00
+[RESULT] H=11010010 I=088 P=N A=N HIT
+RX d1
+[UPLOAD ACK 41/48] PC 0x80000024. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 69 49 04 00 00 00 00 00
+[RESULT] H=01101001 I=149 P=N A=N HIT
+RX d1
+[UPLOAD ACK 42/48] PC 0x80000034. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 34 cd 07 00 00 00 00 00
+[RESULT] H=00110100 I=1CD P=T A=T HIT
+RX d1
+[UPLOAD ACK 43/48] PC 0x80000020. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 9a c8 04 00 00 00 00 00
+[RESULT] H=10011010 I=1C8 P=N A=N HIT
+RX d1
+[UPLOAD ACK 44/48] PC 0x80000024. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 4d c9 01 00 00 00 00 00
+[RESULT] H=01001101 I=0C9 P=N A=T MISS
+RX d1
+[UPLOAD ACK 45/48] PC 0x80000034. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 a6 8d 03 00 00 00 00 00
+[RESULT] H=10100110 I=08D P=T A=T HIT
+RX d1
+[UPLOAD ACK 46/48] PC 0x80000020. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 d3 48 00 00 00 00 00 00
+[RESULT] H=11010011 I=048 P=N A=N HIT
+RX d1
+[UPLOAD ACK 47/48] PC 0x80000024. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 69 49 05 00 00 00 00 00
+[RESULT] H=01101001 I=149 P=N A=T MISS
+RX d1
+[UPLOAD ACK 48/48] PC 0x80000034. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+[TRACE UPLOADED] Final record acknowledged.
+RX d2 b4 cd 02 00 00 00 00 00
+[RESULT] H=10110100 I=0CD P=T A=N MISS
+RX df
+BEFORE sum=1451 branches=48 FPGA misses=18 Rocket cycles=182
+
+AFTER
+[ROCKET] Compiled. Running the program and checking its result.
+RX d0
+[RESET ACK] Cold Rocket predictor. Uploading 16 records.
+RX d1
+[UPLOAD ACK 1/16] PC 0x80000018. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 00 06 00 00 00 00 00 00
+[RESULT] H=00000000 I=006 P=N A=N HIT
+RX d1
+[UPLOAD ACK 2/16] PC 0x80000030. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 00 0c 00 00 00 00 00 00
+[RESULT] H=00000000 I=00C P=N A=N HIT
+RX d1
+[UPLOAD ACK 3/16] PC 0x80000048. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 00 12 00 00 00 00 00 00
+[RESULT] H=00000000 I=012 P=N A=N HIT
+RX d1
+[UPLOAD ACK 4/16] PC 0x80000060. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 00 18 00 00 00 00 00 00
+[RESULT] H=00000000 I=018 P=N A=N HIT
+RX d1
+[UPLOAD ACK 5/16] PC 0x80000078. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 00 1e 00 00 00 00 00 00
+[RESULT] H=00000000 I=01E P=N A=N HIT
+RX d1
+[UPLOAD ACK 6/16] PC 0x80000090. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 00 24 00 00 00 00 00 00
+[RESULT] H=00000000 I=024 P=N A=N HIT
+RX d1
+[UPLOAD ACK 7/16] PC 0x800000a8. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 00 2a 00 00 00 00 00 00
+[RESULT] H=00000000 I=02A P=N A=N HIT
+RX d1
+[UPLOAD ACK 8/16] PC 0x800000c0. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 00 30 00 00 00 00 00 00
+[RESULT] H=00000000 I=030 P=N A=N HIT
+RX d1
+[UPLOAD ACK 9/16] PC 0x800000d8. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 00 36 00 00 00 00 00 00
+[RESULT] H=00000000 I=036 P=N A=N HIT
+RX d1
+[UPLOAD ACK 10/16] PC 0x800000f0. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 00 3c 00 00 00 00 00 00
+[RESULT] H=00000000 I=03C P=N A=N HIT
+RX d1
+[UPLOAD ACK 11/16] PC 0x80000108. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 00 42 00 00 00 00 00 00
+[RESULT] H=00000000 I=042 P=N A=N HIT
+RX d1
+[UPLOAD ACK 12/16] PC 0x80000120. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 00 48 00 00 00 00 00 00
+[RESULT] H=00000000 I=048 P=N A=N HIT
+RX d1
+[UPLOAD ACK 13/16] PC 0x80000138. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 00 4e 00 00 00 00 00 00
+[RESULT] H=00000000 I=04E P=N A=N HIT
+RX d1
+[UPLOAD ACK 14/16] PC 0x80000150. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 00 54 00 00 00 00 00 00
+[RESULT] H=00000000 I=054 P=N A=N HIT
+RX d1
+[UPLOAD ACK 15/16] PC 0x80000168. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+RX d2 00 5a 00 00 00 00 00 00
+[RESULT] H=00000000 I=05A P=N A=N HIT
+RX d1
+[UPLOAD ACK 16/16] PC 0x80000180. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.
+[TRACE UPLOADED] Final record acknowledged.
+RX d2 00 60 00 00 00 00 00 00
+[RESULT] H=00000000 I=060 P=N A=N HIT
+RX df
+AFTER sum=1451 branches=16 FPGA misses=0 Rocket cycles=416

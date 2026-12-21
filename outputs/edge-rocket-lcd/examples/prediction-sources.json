@@ -1,0 +1,39 @@
+{
+  "description": "Teaching fixture for direction and target prediction, followed by repeated indirect-jump lookups with a changing destination. The last record omits the resolved target.",
+  "events": [
+    {
+      "pc": "0x80000000",
+      "kind": "branch",
+      "taken": false
+    },
+    {
+      "pc": "0x80000004",
+      "kind": "call",
+      "taken": true,
+      "target": "0x80000100"
+    },
+    {
+      "pc": "0x80000100",
+      "kind": "return",
+      "taken": true,
+      "target": "0x80000008"
+    },
+    {
+      "pc": "0x80000040",
+      "kind": "jump",
+      "taken": true,
+      "target": "0x80000080"
+    },
+    {
+      "pc": "0x80000040",
+      "kind": "jump",
+      "taken": true,
+      "target": "0x80000090"
+    },
+    {
+      "pc": "0x80000040",
+      "kind": "jump",
+      "taken": true
+    }
+  ]
+}

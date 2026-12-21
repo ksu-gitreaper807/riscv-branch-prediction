@@ -1,0 +1,1953 @@
+{
+  "backend": "Verilator RTL simulation",
+  "uart": "P=AAD49B4D M=1B/02 C=018E/0170",
+  "best": {
+    "trial": 50,
+    "pattern": "aad49b4d",
+    "lines": 15,
+    "original": {
+      "branches": 64,
+      "misses": 27,
+      "cycles": 398
+    },
+    "edited": {
+      "branches": 32,
+      "misses": 2,
+      "cycles": 368
+    }
+  },
+  "means": {
+    "original": {
+      "branches": 64,
+      "misses": 22.3046875,
+      "cycles": 386.359375
+    },
+    "edited": {
+      "branches": 32,
+      "misses": 2,
+      "cycles": 368
+    }
+  },
+  "trials": [
+    {
+      "trial": 0,
+      "pattern": "00000000",
+      "lines": 32,
+      "original": {
+        "branches": 64,
+        "misses": 2,
+        "cycles": 336
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 1,
+      "pattern": "ffffffff",
+      "lines": 0,
+      "original": {
+        "branches": 64,
+        "misses": 3,
+        "cycles": 338
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 2,
+      "pattern": "ffff0000",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 3,
+        "cycles": 338
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 3,
+      "pattern": "33333333",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 18,
+        "cycles": 376
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 4,
+      "pattern": "0a2dc9f4",
+      "lines": 17,
+      "original": {
+        "branches": 64,
+        "misses": 18,
+        "cycles": 376
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 5,
+      "pattern": "33333133",
+      "lines": 17,
+      "original": {
+        "branches": 64,
+        "misses": 18,
+        "cycles": 376
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 6,
+      "pattern": "333b3333",
+      "lines": 15,
+      "original": {
+        "branches": 64,
+        "misses": 18,
+        "cycles": 376
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 7,
+      "pattern": "333333b3",
+      "lines": 15,
+      "original": {
+        "branches": 64,
+        "misses": 18,
+        "cycles": 376
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 8,
+      "pattern": "a2dc9f4f",
+      "lines": 13,
+      "original": {
+        "branches": 64,
+        "misses": 19,
+        "cycles": 378
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 9,
+      "pattern": "22dc9f4f",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 18,
+        "cycles": 376
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 10,
+      "pattern": "22dc9f4f",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 18,
+        "cycles": 376
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 11,
+      "pattern": "e2dc9f4f",
+      "lines": 12,
+      "original": {
+        "branches": 64,
+        "misses": 17,
+        "cycles": 373
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 12,
+      "pattern": "2dc9f4fc",
+      "lines": 13,
+      "original": {
+        "branches": 64,
+        "misses": 16,
+        "cycles": 371
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 13,
+      "pattern": "a3dc9f4f",
+      "lines": 12,
+      "original": {
+        "branches": 64,
+        "misses": 17,
+        "cycles": 373
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 14,
+      "pattern": "a2dd9f4f",
+      "lines": 12,
+      "original": {
+        "branches": 64,
+        "misses": 19,
+        "cycles": 378
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 15,
+      "pattern": "a2dc9f4e",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 19,
+        "cycles": 378
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 16,
+      "pattern": "dc9f4fc0",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 13,
+        "cycles": 363
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 17,
+      "pattern": "a2dc9f4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 21,
+        "cycles": 383
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 18,
+      "pattern": "a2dc9f45",
+      "lines": 15,
+      "original": {
+        "branches": 64,
+        "misses": 21,
+        "cycles": 383
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 19,
+      "pattern": "a2dc9fcd",
+      "lines": 13,
+      "original": {
+        "branches": 64,
+        "misses": 19,
+        "cycles": 378
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 20,
+      "pattern": "c9f4fc0e",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 13,
+        "cycles": 363
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 21,
+      "pattern": "82dc9f4d",
+      "lines": 15,
+      "original": {
+        "branches": 64,
+        "misses": 19,
+        "cycles": 378
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 22,
+      "pattern": "aadc9f4d",
+      "lines": 13,
+      "original": {
+        "branches": 64,
+        "misses": 23,
+        "cycles": 388
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 23,
+      "pattern": "aa9c9f4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 23,
+        "cycles": 388
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 24,
+      "pattern": "9f4fc0ec",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 13,
+        "cycles": 363
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 25,
+      "pattern": "a8dc9f4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 21,
+        "cycles": 383
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 26,
+      "pattern": "aad49f4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 27,
+      "pattern": "aad49fcd",
+      "lines": 13,
+      "original": {
+        "branches": 64,
+        "misses": 23,
+        "cycles": 388
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 28,
+      "pattern": "f4fc0ece",
+      "lines": 13,
+      "original": {
+        "branches": 64,
+        "misses": 13,
+        "cycles": 363
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 29,
+      "pattern": "8ad49f4d",
+      "lines": 15,
+      "original": {
+        "branches": 64,
+        "misses": 23,
+        "cycles": 388
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 30,
+      "pattern": "a2d49f4d",
+      "lines": 15,
+      "original": {
+        "branches": 64,
+        "misses": 23,
+        "cycles": 388
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 31,
+      "pattern": "aa949f4d",
+      "lines": 15,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 32,
+      "pattern": "4fc0eced",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 16,
+        "cycles": 371
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 33,
+      "pattern": "a2d49f4d",
+      "lines": 15,
+      "original": {
+        "branches": 64,
+        "misses": 23,
+        "cycles": 388
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 34,
+      "pattern": "aa549f4d",
+      "lines": 15,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 35,
+      "pattern": "aad4df4d",
+      "lines": 13,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 36,
+      "pattern": "fc0ecedd",
+      "lines": 12,
+      "original": {
+        "branches": 64,
+        "misses": 15,
+        "cycles": 368
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 37,
+      "pattern": "aed49f4d",
+      "lines": 13,
+      "original": {
+        "branches": 64,
+        "misses": 23,
+        "cycles": 388
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 38,
+      "pattern": "aac49f4d",
+      "lines": 15,
+      "original": {
+        "branches": 64,
+        "misses": 23,
+        "cycles": 388
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 39,
+      "pattern": "aad49e4d",
+      "lines": 15,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 40,
+      "pattern": "c0ecedd0",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 15,
+        "cycles": 368
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 41,
+      "pattern": "aad49f4c",
+      "lines": 15,
+      "original": {
+        "branches": 64,
+        "misses": 23,
+        "cycles": 388
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 42,
+      "pattern": "aad49f4f",
+      "lines": 13,
+      "original": {
+        "branches": 64,
+        "misses": 23,
+        "cycles": 388
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 43,
+      "pattern": "aad49f49",
+      "lines": 15,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 44,
+      "pattern": "0ecedd04",
+      "lines": 17,
+      "original": {
+        "branches": 64,
+        "misses": 16,
+        "cycles": 371
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 45,
+      "pattern": "aad49e4d",
+      "lines": 15,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 46,
+      "pattern": "aad59f4d",
+      "lines": 13,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 47,
+      "pattern": "aad49f4f",
+      "lines": 13,
+      "original": {
+        "branches": 64,
+        "misses": 23,
+        "cycles": 388
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 48,
+      "pattern": "ecedd042",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 17,
+        "cycles": 373
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 49,
+      "pattern": "aad49f6d",
+      "lines": 13,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 50,
+      "pattern": "aad49b4d",
+      "lines": 15,
+      "original": {
+        "branches": 64,
+        "misses": 27,
+        "cycles": 398
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 51,
+      "pattern": "aaf49b4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 52,
+      "pattern": "cedd042a",
+      "lines": 17,
+      "original": {
+        "branches": 64,
+        "misses": 19,
+        "cycles": 378
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 53,
+      "pattern": "aac49b4d",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 54,
+      "pattern": "aad49a4d",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 27,
+        "cycles": 398
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 55,
+      "pattern": "aad69b4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 27,
+        "cycles": 398
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 56,
+      "pattern": "edd042a2",
+      "lines": 18,
+      "original": {
+        "branches": 64,
+        "misses": 19,
+        "cycles": 378
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 57,
+      "pattern": "aad49b5d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 27,
+        "cycles": 398
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 58,
+      "pattern": "aad49a4d",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 27,
+        "cycles": 398
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 59,
+      "pattern": "aad69b4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 27,
+        "cycles": 398
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 60,
+      "pattern": "dd042a23",
+      "lines": 19,
+      "original": {
+        "branches": 64,
+        "misses": 19,
+        "cycles": 378
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 61,
+      "pattern": "aad49bcd",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 62,
+      "pattern": "aad41b4d",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 63,
+      "pattern": "ead49b4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 64,
+      "pattern": "d042a23d",
+      "lines": 19,
+      "original": {
+        "branches": 64,
+        "misses": 19,
+        "cycles": 378
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 65,
+      "pattern": "aed49b4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 66,
+      "pattern": "aac49b4d",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 67,
+      "pattern": "aad49a4d",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 27,
+        "cycles": 398
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 68,
+      "pattern": "042a23d1",
+      "lines": 21,
+      "original": {
+        "branches": 64,
+        "misses": 18,
+        "cycles": 376
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 69,
+      "pattern": "aad49b49",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 27,
+        "cycles": 398
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 70,
+      "pattern": "aad49b6d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 27,
+        "cycles": 398
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 71,
+      "pattern": "aad49f4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 72,
+      "pattern": "42a23d15",
+      "lines": 19,
+      "original": {
+        "branches": 64,
+        "misses": 22,
+        "cycles": 386
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 73,
+      "pattern": "aad49f4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 74,
+      "pattern": "aac49b4d",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 75,
+      "pattern": "aad49a4d",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 27,
+        "cycles": 398
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 76,
+      "pattern": "2a23d150",
+      "lines": 20,
+      "original": {
+        "branches": 64,
+        "misses": 20,
+        "cycles": 381
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 77,
+      "pattern": "aad49b4f",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 78,
+      "pattern": "aad49b45",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 27,
+        "cycles": 398
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 79,
+      "pattern": "aad49bcd",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 80,
+      "pattern": "a23d150e",
+      "lines": 18,
+      "original": {
+        "branches": 64,
+        "misses": 19,
+        "cycles": 378
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 81,
+      "pattern": "8ad49b4d",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 82,
+      "pattern": "aed49b4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 83,
+      "pattern": "aaf49b4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 84,
+      "pattern": "23d150ea",
+      "lines": 18,
+      "original": {
+        "branches": 64,
+        "misses": 20,
+        "cycles": 381
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 85,
+      "pattern": "aaf49b4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 86,
+      "pattern": "aad49f4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 87,
+      "pattern": "aac49b4d",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 88,
+      "pattern": "3d150ea8",
+      "lines": 18,
+      "original": {
+        "branches": 64,
+        "misses": 20,
+        "cycles": 381
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 89,
+      "pattern": "aad59b4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 27,
+        "cycles": 398
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 90,
+      "pattern": "aad49b4f",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 91,
+      "pattern": "aad49b49",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 27,
+        "cycles": 398
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 92,
+      "pattern": "d150ea85",
+      "lines": 18,
+      "original": {
+        "branches": 64,
+        "misses": 23,
+        "cycles": 388
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 93,
+      "pattern": "aad49f4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 94,
+      "pattern": "aaf49b4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 95,
+      "pattern": "aad4934d",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 27,
+        "cycles": 398
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 96,
+      "pattern": "150ea857",
+      "lines": 18,
+      "original": {
+        "branches": 64,
+        "misses": 22,
+        "cycles": 386
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 97,
+      "pattern": "aad4db4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 27,
+        "cycles": 398
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 98,
+      "pattern": "8ad49b4d",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 99,
+      "pattern": "aed49b4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 100,
+      "pattern": "50ea8575",
+      "lines": 17,
+      "original": {
+        "branches": 64,
+        "misses": 24,
+        "cycles": 391
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 101,
+      "pattern": "aad49f4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 102,
+      "pattern": "aac49b4d",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 103,
+      "pattern": "aad4994d",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 27,
+        "cycles": 398
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 104,
+      "pattern": "0ea85752",
+      "lines": 18,
+      "original": {
+        "branches": 64,
+        "misses": 22,
+        "cycles": 386
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 105,
+      "pattern": "aad49b5d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 27,
+        "cycles": 398
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 106,
+      "pattern": "aad49a4d",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 27,
+        "cycles": 398
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 107,
+      "pattern": "aad69b4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 27,
+        "cycles": 398
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 108,
+      "pattern": "ea857523",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 23,
+        "cycles": 388
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 109,
+      "pattern": "aad49bcd",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 110,
+      "pattern": "aad41b4d",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 111,
+      "pattern": "2ad49b4d",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 26,
+        "cycles": 396
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 112,
+      "pattern": "a857523f",
+      "lines": 15,
+      "original": {
+        "branches": 64,
+        "misses": 21,
+        "cycles": 383
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 113,
+      "pattern": "2ad49b4d",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 26,
+        "cycles": 396
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 114,
+      "pattern": "2ad49b4d",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 26,
+        "cycles": 396
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 115,
+      "pattern": "2ad49b4d",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 26,
+        "cycles": 396
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 116,
+      "pattern": "857523ff",
+      "lines": 13,
+      "original": {
+        "branches": 64,
+        "misses": 17,
+        "cycles": 373
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 117,
+      "pattern": "ead49b4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 118,
+      "pattern": "bad49b4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 119,
+      "pattern": "abd49b4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 120,
+      "pattern": "57523ff1",
+      "lines": 13,
+      "original": {
+        "branches": 64,
+        "misses": 18,
+        "cycles": 376
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 121,
+      "pattern": "aad49b45",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 27,
+        "cycles": 398
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 122,
+      "pattern": "aad49b0d",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 123,
+      "pattern": "aad4bb4d",
+      "lines": 14,
+      "original": {
+        "branches": 64,
+        "misses": 27,
+        "cycles": 398
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 124,
+      "pattern": "7523ff1a",
+      "lines": 13,
+      "original": {
+        "branches": 64,
+        "misses": 16,
+        "cycles": 371
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 125,
+      "pattern": "aac49b4d",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 126,
+      "pattern": "aad4994d",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 27,
+        "cycles": 398
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    },
+    {
+      "trial": 127,
+      "pattern": "aad09b4d",
+      "lines": 16,
+      "original": {
+        "branches": 64,
+        "misses": 25,
+        "cycles": 393
+      },
+      "edited": {
+        "branches": 32,
+        "misses": 2,
+        "cycles": 368
+      }
+    }
+  ]
+}

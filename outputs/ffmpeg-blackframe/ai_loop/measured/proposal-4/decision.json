@@ -1,0 +1,18 @@
+{
+  "model": "Bayesian linear surrogate",
+  "edit": "8x-backedge",
+  "predictions": {
+    "4x-backedge": {
+      "mean": 6.806203537554472,
+      "uncertainty": 1.284813147218182,
+      "acquisition": 5.52139039033629
+    },
+    "8x-backedge": {
+      "mean": 6.780569084850038,
+      "uncertainty": 1.708281620773593,
+      "acquisition": 5.072287464076445
+    }
+  },
+  "baseline_taken_misses": 6,
+  "reason": "Lowest predicted miss count minus one posterior standard deviation."
+}

@@ -1,0 +1,260 @@
+{
+  "baseline": {
+    "loop_instructions": 36,
+    "loop_cycles": 67,
+    "conditional_branches": 16,
+    "replay_misses": 10,
+    "simulation_wall_seconds": 2.221003,
+    "events": [
+      {
+        "cycle": 175,
+        "pc": "0x8000000c",
+        "label": "parity_branch",
+        "taken": true,
+        "predicted_taken": false,
+        "hit": false,
+        "state_before": 1,
+        "state_after": 2
+      },
+      {
+        "cycle": 180,
+        "pc": "0x80000018",
+        "label": "loop_branch",
+        "taken": true,
+        "predicted_taken": false,
+        "hit": false,
+        "state_before": 1,
+        "state_after": 2
+      },
+      {
+        "cycle": 185,
+        "pc": "0x8000000c",
+        "label": "parity_branch",
+        "taken": false,
+        "predicted_taken": true,
+        "hit": false,
+        "state_before": 2,
+        "state_after": 1
+      },
+      {
+        "cycle": 188,
+        "pc": "0x80000018",
+        "label": "loop_branch",
+        "taken": true,
+        "predicted_taken": true,
+        "hit": true,
+        "state_before": 2,
+        "state_after": 3
+      },
+      {
+        "cycle": 193,
+        "pc": "0x8000000c",
+        "label": "parity_branch",
+        "taken": true,
+        "predicted_taken": false,
+        "hit": false,
+        "state_before": 1,
+        "state_after": 2
+      },
+      {
+        "cycle": 196,
+        "pc": "0x80000018",
+        "label": "loop_branch",
+        "taken": true,
+        "predicted_taken": true,
+        "hit": true,
+        "state_before": 3,
+        "state_after": 3
+      },
+      {
+        "cycle": 198,
+        "pc": "0x8000000c",
+        "label": "parity_branch",
+        "taken": false,
+        "predicted_taken": true,
+        "hit": false,
+        "state_before": 2,
+        "state_after": 1
+      },
+      {
+        "cycle": 201,
+        "pc": "0x80000018",
+        "label": "loop_branch",
+        "taken": true,
+        "predicted_taken": true,
+        "hit": true,
+        "state_before": 3,
+        "state_after": 3
+      },
+      {
+        "cycle": 206,
+        "pc": "0x8000000c",
+        "label": "parity_branch",
+        "taken": true,
+        "predicted_taken": false,
+        "hit": false,
+        "state_before": 1,
+        "state_after": 2
+      },
+      {
+        "cycle": 211,
+        "pc": "0x80000018",
+        "label": "loop_branch",
+        "taken": true,
+        "predicted_taken": true,
+        "hit": true,
+        "state_before": 3,
+        "state_after": 3
+      },
+      {
+        "cycle": 213,
+        "pc": "0x8000000c",
+        "label": "parity_branch",
+        "taken": false,
+        "predicted_taken": true,
+        "hit": false,
+        "state_before": 2,
+        "state_after": 1
+      },
+      {
+        "cycle": 219,
+        "pc": "0x80000018",
+        "label": "loop_branch",
+        "taken": true,
+        "predicted_taken": true,
+        "hit": true,
+        "state_before": 3,
+        "state_after": 3
+      },
+      {
+        "cycle": 224,
+        "pc": "0x8000000c",
+        "label": "parity_branch",
+        "taken": true,
+        "predicted_taken": false,
+        "hit": false,
+        "state_before": 1,
+        "state_after": 2
+      },
+      {
+        "cycle": 229,
+        "pc": "0x80000018",
+        "label": "loop_branch",
+        "taken": true,
+        "predicted_taken": true,
+        "hit": true,
+        "state_before": 3,
+        "state_after": 3
+      },
+      {
+        "cycle": 231,
+        "pc": "0x8000000c",
+        "label": "parity_branch",
+        "taken": false,
+        "predicted_taken": true,
+        "hit": false,
+        "state_before": 2,
+        "state_after": 1
+      },
+      {
+        "cycle": 237,
+        "pc": "0x80000018",
+        "label": "loop_branch",
+        "taken": false,
+        "predicted_taken": true,
+        "hit": false,
+        "state_before": 3,
+        "state_after": 2
+      }
+    ]
+  },
+  "branchless": {
+    "loop_instructions": 32,
+    "loop_cycles": 47,
+    "conditional_branches": 8,
+    "replay_misses": 2,
+    "simulation_wall_seconds": 2.220937,
+    "events": [
+      {
+        "cycle": 177,
+        "pc": "0x80000014",
+        "label": "loop_branch",
+        "taken": true,
+        "predicted_taken": false,
+        "hit": false,
+        "state_before": 1,
+        "state_after": 2
+      },
+      {
+        "cycle": 184,
+        "pc": "0x80000014",
+        "label": "loop_branch",
+        "taken": true,
+        "predicted_taken": true,
+        "hit": true,
+        "state_before": 2,
+        "state_after": 3
+      },
+      {
+        "cycle": 191,
+        "pc": "0x80000014",
+        "label": "loop_branch",
+        "taken": true,
+        "predicted_taken": true,
+        "hit": true,
+        "state_before": 3,
+        "state_after": 3
+      },
+      {
+        "cycle": 198,
+        "pc": "0x80000014",
+        "label": "loop_branch",
+        "taken": true,
+        "predicted_taken": true,
+        "hit": true,
+        "state_before": 3,
+        "state_after": 3
+      },
+      {
+        "cycle": 205,
+        "pc": "0x80000014",
+        "label": "loop_branch",
+        "taken": true,
+        "predicted_taken": true,
+        "hit": true,
+        "state_before": 3,
+        "state_after": 3
+      },
+      {
+        "cycle": 209,
+        "pc": "0x80000014",
+        "label": "loop_branch",
+        "taken": true,
+        "predicted_taken": true,
+        "hit": true,
+        "state_before": 3,
+        "state_after": 3
+      },
+      {
+        "cycle": 213,
+        "pc": "0x80000014",
+        "label": "loop_branch",
+        "taken": true,
+        "predicted_taken": true,
+        "hit": true,
+        "state_before": 3,
+        "state_after": 3
+      },
+      {
+        "cycle": 220,
+        "pc": "0x80000014",
+        "label": "loop_branch",
+        "taken": false,
+        "predicted_taken": true,
+        "hit": false,
+        "state_before": 3,
+        "state_after": 2
+      }
+    ]
+  }
+}

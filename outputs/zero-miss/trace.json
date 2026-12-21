@@ -1,0 +1,8 @@
+{
+  "source_file": "count_odds.S",
+  "source_sha256": "cb19216511490aeeb988aa4562fc59dc40e39bebf241f0c155b2d750e60b19c8",
+  "elf_sha256": "150c31d800036cffd3592931f6559209da208860e221285a54b8121ce8917211",
+  "program_passed": true,
+  "loop_cycles": 3,
+  "events": []
+}

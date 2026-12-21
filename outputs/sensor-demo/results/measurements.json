@@ -1,0 +1,124 @@
+{
+  "alternate-branching": {
+    "packet": "alternate",
+    "kernel": "branching",
+    "checked_result": 1451,
+    "rocket_cycles": 187,
+    "warm_cycles": 172,
+    "branches": 48,
+    "rtl_misses": 18,
+    "frozen_software_model_misses": 0
+  },
+  "alternate-fixed": {
+    "packet": "alternate",
+    "kernel": "fixed",
+    "checked_result": 1451,
+    "rocket_cycles": 418,
+    "warm_cycles": 128,
+    "branches": 16,
+    "rtl_misses": 0
+  },
+  "alternate-masked": {
+    "packet": "alternate",
+    "kernel": "masked",
+    "checked_result": 1451,
+    "rocket_cycles": 235,
+    "warm_cycles": 185,
+    "branches": 32,
+    "rtl_misses": 2
+  },
+  "fault-branching": {
+    "packet": "fault",
+    "kernel": "branching",
+    "checked_result": -1,
+    "rocket_cycles": 145,
+    "warm_cycles": 92,
+    "branches": 22,
+    "rtl_misses": 9,
+    "frozen_software_model_misses": 1
+  },
+  "fault-fixed": {
+    "packet": "fault",
+    "kernel": "fixed",
+    "checked_result": -1,
+    "rocket_cycles": 260,
+    "warm_cycles": 62,
+    "branches": 8,
+    "rtl_misses": 1
+  },
+  "fault-masked": {
+    "packet": "fault",
+    "kernel": "masked",
+    "checked_result": -1,
+    "rocket_cycles": 145,
+    "warm_cycles": 93,
+    "branches": 15,
+    "rtl_misses": 2
+  },
+  "grouped-branching": {
+    "packet": "grouped",
+    "kernel": "branching",
+    "checked_result": 1451,
+    "rocket_cycles": 184,
+    "warm_cycles": 169,
+    "branches": 48,
+    "rtl_misses": 5,
+    "frozen_software_model_misses": 8
+  },
+  "grouped-fixed": {
+    "packet": "grouped",
+    "kernel": "fixed",
+    "checked_result": 1451,
+    "rocket_cycles": 418,
+    "warm_cycles": 128,
+    "branches": 16,
+    "rtl_misses": 0
+  },
+  "grouped-masked": {
+    "packet": "grouped",
+    "kernel": "masked",
+    "checked_result": 1451,
+    "rocket_cycles": 235,
+    "warm_cycles": 185,
+    "branches": 32,
+    "rtl_misses": 2
+  },
+  "mixed-branching": {
+    "packet": "mixed",
+    "kernel": "branching",
+    "checked_result": 1451,
+    "rocket_cycles": 182,
+    "warm_cycles": 169,
+    "branches": 48,
+    "rtl_misses": 11,
+    "frozen_software_model_misses": 8
+  },
+  "mixed-fixed": {
+    "packet": "mixed",
+    "kernel": "fixed",
+    "checked_result": 1451,
+    "rocket_cycles": 418,
+    "warm_cycles": 128,
+    "branches": 16,
+    "rtl_misses": 0
+  },
+  "mixed-masked": {
+    "packet": "mixed",
+    "kernel": "masked",
+    "checked_result": 1451,
+    "rocket_cycles": 235,
+    "warm_cycles": 185,
+    "branches": 32,
+    "rtl_misses": 2
+  },
+  "training-branching": {
+    "packet": "training",
+    "kernel": "branching",
+    "checked_result": 1188,
+    "rocket_cycles": 187,
+    "warm_cycles": 172,
+    "branches": 48,
+    "rtl_misses": 18,
+    "frozen_software_model_misses": 0
+  }
+}

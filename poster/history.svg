@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540">
+<rect x="0" y="0" width="1280" height="540" rx="5" fill="white"/>
+<text x="42" y="65" fill="#102C46" font-family="DejaVu Sans" font-size="38" font-weight="700">Why the same branch missed twice</text>
+<text x="43" y="110" fill="#466078" font-family="DejaVu Sans" font-size="23" font-weight="400">Rocket   /   Original loop at PC 0x8000002C   /   The first outcome changes the next lookup</text>
+<text x="42" y="183" fill="#466078" font-family="DejaVu Sans" font-size="25" font-weight="700">Visit</text>
+<text x="240" y="183" fill="#466078" font-family="DejaVu Sans" font-size="25" font-weight="700">History</text>
+<text x="472" y="183" fill="#466078" font-family="DejaVu Sans" font-size="25" font-weight="700">Table index</text>
+<text x="695" y="183" fill="#466078" font-family="DejaVu Sans" font-size="25" font-weight="700">Prediction</text>
+<text x="967" y="183" fill="#466078" font-family="DejaVu Sans" font-size="25" font-weight="700">Outcome</text>
+<rect x="38" y="205" width="1195" height="48" rx="5" fill="#F1F6F8"/>
+<text x="48" y="239" fill="#102C46" font-family="DejaVu Sans" font-size="25" font-weight="700">1</text>
+<text x="245" y="239" fill="#102C46" font-family="DejaVu Sans" font-size="25" font-weight="700">0</text>
+<text x="477" y="239" fill="#102C46" font-family="DejaVu Sans" font-size="25" font-weight="700">11</text>
+<text x="700" y="239" fill="#BB492C" font-family="DejaVu Sans" font-size="25" font-weight="700">Fall-through</text>
+<text x="972" y="239" fill="#BB492C" font-family="DejaVu Sans" font-size="25" font-weight="700">Taken</text>
+<rect x="38" y="264" width="1195" height="48" rx="5" fill="#F1F6F8"/>
+<text x="48" y="298" fill="#102C46" font-family="DejaVu Sans" font-size="25" font-weight="700">2</text>
+<text x="245" y="298" fill="#102C46" font-family="DejaVu Sans" font-size="25" font-weight="700">128</text>
+<text x="477" y="298" fill="#102C46" font-family="DejaVu Sans" font-size="25" font-weight="700">267</text>
+<text x="700" y="298" fill="#BB492C" font-family="DejaVu Sans" font-size="25" font-weight="700">Fall-through</text>
+<text x="972" y="298" fill="#BB492C" font-family="DejaVu Sans" font-size="25" font-weight="700">Taken</text>
+<rect x="38" y="323" width="1195" height="48" rx="5" fill="#F1F6F8"/>
+<text x="48" y="357" fill="#102C46" font-family="DejaVu Sans" font-size="25" font-weight="700">127</text>
+<text x="245" y="357" fill="#102C46" font-family="DejaVu Sans" font-size="25" font-weight="700">255</text>
+<text x="477" y="357" fill="#102C46" font-family="DejaVu Sans" font-size="25" font-weight="700">75</text>
+<text x="700" y="357" fill="#007C72" font-family="DejaVu Sans" font-size="25" font-weight="700">Taken</text>
+<text x="972" y="357" fill="#007C72" font-family="DejaVu Sans" font-size="25" font-weight="700">Taken</text>
+<rect x="38" y="382" width="1195" height="48" rx="5" fill="#F1F6F8"/>
+<text x="48" y="416" fill="#102C46" font-family="DejaVu Sans" font-size="25" font-weight="700">128</text>
+<text x="245" y="416" fill="#102C46" font-family="DejaVu Sans" font-size="25" font-weight="700">255</text>
+<text x="477" y="416" fill="#102C46" font-family="DejaVu Sans" font-size="25" font-weight="700">75</text>
+<text x="700" y="416" fill="#BB492C" font-family="DejaVu Sans" font-size="25" font-weight="700">Taken</text>
+<text x="972" y="416" fill="#BB492C" font-family="DejaVu Sans" font-size="25" font-weight="700">Fall-through</text>
+<text x="42" y="503" fill="#466078" font-family="DejaVu Sans" font-size="22" font-weight="400">Visits 3–126 omitted. At the exit, the history and index stay the same but the outcome changes.</text>
+</svg>

@@ -1,0 +1,58 @@
+{
+  "strip-threshold": {
+    "pixels": 12,
+    "branches": 24,
+    "model_misses": 5,
+    "first_cycles": 165,
+    "repeat_cycles": 151,
+    "instructions": 102
+  },
+  "strip-shift": {
+    "pixels": 12,
+    "branches": 12,
+    "model_misses": 2,
+    "first_cycles": 117,
+    "repeat_cycles": 108,
+    "instructions": 72
+  },
+  "levels-threshold": {
+    "pixels": 256,
+    "branches": 512,
+    "model_misses": 4,
+    "first_cycles": 3028,
+    "repeat_cycles": 2704,
+    "instructions": 2176
+  },
+  "levels-shift": {
+    "pixels": 256,
+    "branches": 256,
+    "model_misses": 2,
+    "first_cycles": 2367,
+    "repeat_cycles": 2057,
+    "instructions": 1536
+  },
+  "photo-threshold": {
+    "pixels": 1728,
+    "branches": 3456,
+    "model_misses": 241,
+    "first_cycles": 21232,
+    "repeat_cycles": 18944,
+    "instructions": 14406
+  },
+  "photo-shift": {
+    "pixels": 1728,
+    "branches": 1728,
+    "model_misses": 2,
+    "first_cycles": 16099,
+    "repeat_cycles": 13865,
+    "instructions": 10368
+  },
+  "shuffled-levels-threshold": {
+    "pixels": 256,
+    "branches": 512,
+    "model_misses": 134,
+    "first_cycles": 3382,
+    "repeat_cycles": 3072,
+    "instructions": 2176
+  }
+}

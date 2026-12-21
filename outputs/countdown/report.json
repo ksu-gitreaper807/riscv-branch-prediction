@@ -1,0 +1,62 @@
+{
+  "predictor": "Chipyard RocketConfig ece7b9ad, serialized cold replay",
+  "workload": {
+    "source_file": "countdown.S",
+    "source_sha256": "aea4a01f66807f6d9b46fcf6fda52e919a69a5d5690afcadd7f92232fbac522f",
+    "elf_sha256": "df19af273e5f0e2ef2d41a391d18cc01f3d4313b6ceb6d25d5372237306d8a17",
+    "program_passed": true,
+    "loop_cycles": 12
+  },
+  "events": [
+    {
+      "pc": "0x80000008",
+      "taken": true,
+      "cycle": 174,
+      "source": "countdown.S:10",
+      "sequence": 1,
+      "fetch_pc": "0x80000008",
+      "history_before": 0,
+      "table_index": 2,
+      "predicted_taken": false,
+      "direction_hit": false,
+      "btb_hit": false,
+      "predicted_target": null
+    },
+    {
+      "pc": "0x80000008",
+      "taken": true,
+      "cycle": 179,
+      "source": "countdown.S:10",
+      "sequence": 2,
+      "fetch_pc": "0x80000008",
+      "history_before": 128,
+      "table_index": 258,
+      "predicted_taken": false,
+      "direction_hit": false,
+      "btb_hit": false,
+      "predicted_target": null
+    },
+    {
+      "pc": "0x80000008",
+      "taken": false,
+      "cycle": 184,
+      "source": "countdown.S:10",
+      "sequence": 3,
+      "fetch_pc": "0x80000008",
+      "history_before": 192,
+      "table_index": 386,
+      "predicted_taken": false,
+      "direction_hit": true,
+      "btb_hit": false,
+      "predicted_target": null
+    }
+  ],
+  "records": 3,
+  "direction_misses": 2,
+  "measurement": {
+    "backend": "physical EDGE XC7A50T",
+    "usb_serial": "REDACTED",
+    "channel": "B",
+    "baud": 115200
+  }
+}

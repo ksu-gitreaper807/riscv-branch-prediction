@@ -1,0 +1,4 @@
+version,conditional_branches,direct_jumps,direction_misses,retired_instructions,first_cycles,repeat_cycles
+original,128,0,7,768,1088,1033
+inverted,128,127,1,895,1196,1157
+grouped,32,0,7,576,687,585

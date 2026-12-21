@@ -1,0 +1,124 @@
+{
+  "origin": "GHDL simulation of EDGE UART pins",
+  "workload": {
+    "source_file": "candidate.S",
+    "source_sha256": "fff312af6f7987439e04b81eb9890691c235a6dc29c658803c1e809508965be7",
+    "elf_sha256": "8165fa79a6dc7c257fd2b56a9df0bdae91ba6519bc5de07c139fb86f5cd32cc1",
+    "program_passed": true,
+    "loop_cycles": 47
+  },
+  "predictor": {
+    "kind": "bimodal",
+    "entries": 64,
+    "counter_bits": 2,
+    "initial_state": 1
+  },
+  "branches": 8,
+  "misses": 2,
+  "hot_branches": [
+    {
+      "pc": "0x80000014",
+      "source": "candidate.S:13",
+      "executions": 8,
+      "misses": 2
+    }
+  ],
+  "events": [
+    {
+      "pc": "0x80000014",
+      "taken": true,
+      "cycle": 177,
+      "source": "candidate.S:13",
+      "sequence": 0,
+      "table_index": 5,
+      "state_before": 1,
+      "predicted_taken": false,
+      "hit": false,
+      "state_after": 2
+    },
+    {
+      "pc": "0x80000014",
+      "taken": true,
+      "cycle": 184,
+      "source": "candidate.S:13",
+      "sequence": 1,
+      "table_index": 5,
+      "state_before": 2,
+      "predicted_taken": true,
+      "hit": true,
+      "state_after": 3
+    },
+    {
+      "pc": "0x80000014",
+      "taken": true,
+      "cycle": 191,
+      "source": "candidate.S:13",
+      "sequence": 2,
+      "table_index": 5,
+      "state_before": 3,
+      "predicted_taken": true,
+      "hit": true,
+      "state_after": 3
+    },
+    {
+      "pc": "0x80000014",
+      "taken": true,
+      "cycle": 198,
+      "source": "candidate.S:13",
+      "sequence": 3,
+      "table_index": 5,
+      "state_before": 3,
+      "predicted_taken": true,
+      "hit": true,
+      "state_after": 3
+    },
+    {
+      "pc": "0x80000014",
+      "taken": true,
+      "cycle": 205,
+      "source": "candidate.S:13",
+      "sequence": 4,
+      "table_index": 5,
+      "state_before": 3,
+      "predicted_taken": true,
+      "hit": true,
+      "state_after": 3
+    },
+    {
+      "pc": "0x80000014",
+      "taken": true,
+      "cycle": 209,
+      "source": "candidate.S:13",
+      "sequence": 5,
+      "table_index": 5,
+      "state_before": 3,
+      "predicted_taken": true,
+      "hit": true,
+      "state_after": 3
+    },
+    {
+      "pc": "0x80000014",
+      "taken": true,
+      "cycle": 213,
+      "source": "candidate.S:13",
+      "sequence": 6,
+      "table_index": 5,
+      "state_before": 3,
+      "predicted_taken": true,
+      "hit": true,
+      "state_after": 3
+    },
+    {
+      "pc": "0x80000014",
+      "taken": false,
+      "cycle": 220,
+      "source": "candidate.S:13",
+      "sequence": 7,
+      "table_index": 5,
+      "state_before": 3,
+      "predicted_taken": true,
+      "hit": false,
+      "state_after": 2
+    }
+  ]
+}

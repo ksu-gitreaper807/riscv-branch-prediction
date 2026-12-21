@@ -1,0 +1,133 @@
+Return one JSON object with keys "assembly" and "reason".
+{
+  "task": "Write your own RV64I loop body to minimize direction misses, then cycles. Return JSON with assembly and reason.",
+  "semantics": "Write the replacement assembly between region_begin and region_end. t0 is the start, t1 is the exclusive end, t2 starts at zero and must return the number of unsigned bytes <32. All rows are nonempty. t3-t6 and a0-a7 are scratch. Use lbu only within the row. Use .Lname labels on separate lines. No directives, stores, calls or preprocessor. Allowed mnemonics: add sub and or xor slt sltu sll srl sra addi andi ori xori slti sltiu slli srli srai li lui mv neg not seqz snez lbu beq bne blt bge bltu bgeu bgt ble bgtu bleu beqz bnez bltz bgez bgtz blez j",
+  "incumbent": "1x-backedge",
+  "incumbent_source": "    .if WIDTH >= 1\n.Lgroup:\n    lbu t3, 0(t0)\n    sltiu t3, t3, 32\n    add t2, t2, t3\n    addi t0, t0, 1\n    bne t0, t1, .Lgroup\n    .endif\n",
+  "scores": {
+    "1x-backedge": {
+      "misses": 7,
+      "cycles": 2810,
+      "conditionals": 368,
+      "jumps": 0
+    }
+  },
+  "branches_by_pc": {
+    "0x80000028": 368
+  },
+  "misses_by_pc": {
+    "0x80000028": 7
+  },
+  "sample_misses": [
+    {
+      "pc": "0x80000028",
+      "taken": true,
+      "cycle": 1008,
+      "kind": "branch",
+      "length": 4,
+      "target": "0x80000018",
+      "source": "row.S:21",
+      "sequence": 1,
+      "fetch_pc": "0x80000028",
+      "history_before": 0,
+      "table_index": 10,
+      "predicted_taken": false,
+      "direction_hit": false,
+      "btb_hit": false,
+      "predicted_target": null
+    },
+    {
+      "pc": "0x80000028",
+      "taken": true,
+      "cycle": 1018,
+      "kind": "branch",
+      "length": 4,
+      "target": "0x80000018",
+      "source": "row.S:21",
+      "sequence": 2,
+      "fetch_pc": "0x80000028",
+      "history_before": 128,
+      "table_index": 266,
+      "predicted_taken": false,
+      "direction_hit": false,
+      "btb_hit": true,
+      "predicted_target": null
+    },
+    {
+      "pc": "0x80000028",
+      "taken": true,
+      "cycle": 1028,
+      "kind": "branch",
+      "length": 4,
+      "target": "0x80000018",
+      "source": "row.S:21",
+      "sequence": 3,
+      "fetch_pc": "0x80000028",
+      "history_before": 192,
+      "table_index": 394,
+      "predicted_taken": false,
+      "direction_hit": false,
+      "btb_hit": true,
+      "predicted_target": null
+    },
+    {
+      "pc": "0x80000028",
+      "taken": true,
+      "cycle": 1038,
+      "kind": "branch",
+      "length": 4,
+      "target": "0x80000018",
+      "source": "row.S:21",
+      "sequence": 4,
+      "fetch_pc": "0x80000028",
+      "history_before": 224,
+      "table_index": 202,
+      "predicted_taken": false,
+      "direction_hit": false,
+      "btb_hit": true,
+      "predicted_target": null
+    },
+    {
+      "pc": "0x80000028",
+      "taken": true,
+      "cycle": 1048,
+      "kind": "branch",
+      "length": 4,
+      "target": "0x80000018",
+      "source": "row.S:21",
+      "sequence": 5,
+      "fetch_pc": "0x80000028",
+      "history_before": 240,
+      "table_index": 74,
+      "predicted_taken": false,
+      "direction_hit": false,
+      "btb_hit": true,
+      "predicted_target": null
+    },
+    {
+      "pc": "0x80000028",
+      "taken": true,
+      "cycle": 1072,
+      "kind": "branch",
+      "length": 4,
+      "target": "0x80000018",
+      "source": "row.S:21",
+      "sequence": 8,
+      "fetch_pc": "0x80000028",
+      "history_before": 254,
+      "table_index": 138,
+      "predicted_taken": false,
+      "direction_hit": false,
+      "btb_hit": true,
+      "predicted_target": null
+    }
+  ],
+  "previous_attempts": {
+    "1x-backedge": {
+      "misses": 7,
+      "cycles": 2810,
+      "conditionals": 368,
+      "jumps": 0
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "source_file": "posterize.S",
+  "source_sha256": "1c477b41b0d8f8f4a8c888fc7fcb2f9b7561f2a92b1b67d587826d14d298d0b4",
+  "elf_sha256": "e8850ec401cda9d366597eedd6b156b487fbd15d4e5571c3e1af4e7115e28b17",
+  "program_passed": true,
+  "retired_instructions": 102,
+  "loop_cycles": 165,
+  "warm_cycles": 151,
+  "events": [
+    {
+      "pc": "0x80000044",
+      "taken": false,
+      "cycle": 1062,
+      "source": "posterize.S:21"
+    },
+    {
+      "pc": "0x80000068",
+      "taken": true,
+      "cycle": 1069,
+      "source": "posterize.S:33"
+    },
+    {
+      "pc": "0x80000044",
+      "taken": false,
+      "cycle": 1076,
+      "source": "posterize.S:21"
+    },
+    {
+      "pc": "0x80000068",
+      "taken": true,
+      "cycle": 1083,
+      "source": "posterize.S:33"
+    },
+    {
+      "pc": "0x80000044",
+      "taken": false,
+      "cycle": 1090,
+      "source": "posterize.S:21"
+    },
+    {
+      "pc": "0x80000068",
+      "taken": true,
+      "cycle": 1097,
+      "source": "posterize.S:33"
+    },
+    {
+      "pc": "0x80000044",
+      "taken": false,
+      "cycle": 1101,
+      "source": "posterize.S:21"
+    },
+    {
+      "pc": "0x80000068",
+      "taken": true,
+      "cycle": 1108,
+      "source": "posterize.S:33"
+    },
+    {
+      "pc": "0x80000044",
+      "taken": false,
+      "cycle": 1115,
+      "source": "posterize.S:21"
+    },
+    {
+      "pc": "0x80000068",
+      "taken": true,
+      "cycle": 1122,
+      "source": "posterize.S:33"
+    },
+    {
+      "pc": "0x80000044",
+      "taken": true,
+      "cycle": 1126,
+      "source": "posterize.S:21"
+    },
+    {
+      "pc": "0x80000068",
+      "taken": true,
+      "cycle": 1135,
+      "source": "posterize.S:33"
+    },
+    {
+      "pc": "0x80000044",
+      "taken": false,
+      "cycle": 1142,
+      "source": "posterize.S:21"
+    },
+    {
+      "pc": "0x80000068",
+      "taken": true,
+      "cycle": 1149,
+      "source": "posterize.S:33"
+    },
+    {
+      "pc": "0x80000044",
+      "taken": true,
+      "cycle": 1153,
+      "source": "posterize.S:21"
+    },
+    {
+      "pc": "0x80000068",
+      "taken": true,
+      "cycle": 1162,
+      "source": "posterize.S:33"
+    },
+    {
+      "pc": "0x80000044",
+      "taken": true,
+      "cycle": 1169,
+      "source": "posterize.S:21"
+    },
+    {
+      "pc": "0x80000068",
+      "taken": true,
+      "cycle": 1178,
+      "source": "posterize.S:33"
+    },
+    {
+      "pc": "0x80000044",
+      "taken": true,
+      "cycle": 1185,
+      "source": "posterize.S:21"
+    },
+    {
+      "pc": "0x80000068",
+      "taken": true,
+      "cycle": 1194,
+      "source": "posterize.S:33"
+    },
+    {
+      "pc": "0x80000044",
+      "taken": true,
+      "cycle": 1198,
+      "source": "posterize.S:21"
+    },
+    {
+      "pc": "0x80000068",
+      "taken": true,
+      "cycle": 1207,
+      "source": "posterize.S:33"
+    },
+    {
+      "pc": "0x80000044",
+      "taken": true,
+      "cycle": 1211,
+      "source": "posterize.S:21"
+    },
+    {
+      "pc": "0x80000068",
+      "taken": false,
+      "cycle": 1220,
+      "source": "posterize.S:33"
+    }
+  ],
+  "case": "strip",
+  "kernel": "threshold",
+  "input_values": [
+    89,
+    93,
+    99,
+    103,
+    103,
+    128,
+    125,
+    138,
+    148,
+    163,
+    196,
+    199
+  ]
+}

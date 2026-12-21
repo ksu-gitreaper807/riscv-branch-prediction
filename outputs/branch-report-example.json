@@ -1,0 +1,275 @@
+{
+  "provenance": "Rocket RTL commit trace with host reference predictor replay",
+  "elf_sha256": "e49c13a89a42dff2d93ebea786e9d9ff4083e157a84c115f94ba66b1648b46b4",
+  "input": "count odd integers from 8 down to 1",
+  "predictor": {
+    "kind": "bimodal",
+    "entries": 64,
+    "index": "(pc >> 2) % 64",
+    "initial_state": 1,
+    "predict_taken_at": [
+      2,
+      3
+    ]
+  },
+  "hot_branch": {
+    "pc": "0x8000000c",
+    "source": "loop.S:15",
+    "instruction": "beqz t2, skip_increment",
+    "table_index": 3,
+    "executions": 8,
+    "misses": 8,
+    "events": [
+      {
+        "trace_index": 0,
+        "cycle": 175,
+        "pc": "0x8000000c",
+        "label": "parity_branch",
+        "taken": true,
+        "predicted_taken": false,
+        "hit": false,
+        "state_before": 1,
+        "state_after": 2
+      },
+      {
+        "trace_index": 2,
+        "cycle": 185,
+        "pc": "0x8000000c",
+        "label": "parity_branch",
+        "taken": false,
+        "predicted_taken": true,
+        "hit": false,
+        "state_before": 2,
+        "state_after": 1
+      },
+      {
+        "trace_index": 4,
+        "cycle": 193,
+        "pc": "0x8000000c",
+        "label": "parity_branch",
+        "taken": true,
+        "predicted_taken": false,
+        "hit": false,
+        "state_before": 1,
+        "state_after": 2
+      },
+      {
+        "trace_index": 6,
+        "cycle": 198,
+        "pc": "0x8000000c",
+        "label": "parity_branch",
+        "taken": false,
+        "predicted_taken": true,
+        "hit": false,
+        "state_before": 2,
+        "state_after": 1
+      },
+      {
+        "trace_index": 8,
+        "cycle": 206,
+        "pc": "0x8000000c",
+        "label": "parity_branch",
+        "taken": true,
+        "predicted_taken": false,
+        "hit": false,
+        "state_before": 1,
+        "state_after": 2
+      },
+      {
+        "trace_index": 10,
+        "cycle": 213,
+        "pc": "0x8000000c",
+        "label": "parity_branch",
+        "taken": false,
+        "predicted_taken": true,
+        "hit": false,
+        "state_before": 2,
+        "state_after": 1
+      },
+      {
+        "trace_index": 12,
+        "cycle": 224,
+        "pc": "0x8000000c",
+        "label": "parity_branch",
+        "taken": true,
+        "predicted_taken": false,
+        "hit": false,
+        "state_before": 1,
+        "state_after": 2
+      },
+      {
+        "trace_index": 14,
+        "cycle": 231,
+        "pc": "0x8000000c",
+        "label": "parity_branch",
+        "taken": false,
+        "predicted_taken": true,
+        "hit": false,
+        "state_before": 2,
+        "state_after": 1
+      }
+    ]
+  },
+  "trace": [
+    {
+      "cycle": 175,
+      "pc": "0x8000000c",
+      "label": "parity_branch",
+      "taken": true,
+      "predicted_taken": false,
+      "hit": false,
+      "state_before": 1,
+      "state_after": 2
+    },
+    {
+      "cycle": 180,
+      "pc": "0x80000018",
+      "label": "loop_branch",
+      "taken": true,
+      "predicted_taken": false,
+      "hit": false,
+      "state_before": 1,
+      "state_after": 2
+    },
+    {
+      "cycle": 185,
+      "pc": "0x8000000c",
+      "label": "parity_branch",
+      "taken": false,
+      "predicted_taken": true,
+      "hit": false,
+      "state_before": 2,
+      "state_after": 1
+    },
+    {
+      "cycle": 188,
+      "pc": "0x80000018",
+      "label": "loop_branch",
+      "taken": true,
+      "predicted_taken": true,
+      "hit": true,
+      "state_before": 2,
+      "state_after": 3
+    },
+    {
+      "cycle": 193,
+      "pc": "0x8000000c",
+      "label": "parity_branch",
+      "taken": true,
+      "predicted_taken": false,
+      "hit": false,
+      "state_before": 1,
+      "state_after": 2
+    },
+    {
+      "cycle": 196,
+      "pc": "0x80000018",
+      "label": "loop_branch",
+      "taken": true,
+      "predicted_taken": true,
+      "hit": true,
+      "state_before": 3,
+      "state_after": 3
+    },
+    {
+      "cycle": 198,
+      "pc": "0x8000000c",
+      "label": "parity_branch",
+      "taken": false,
+      "predicted_taken": true,
+      "hit": false,
+      "state_before": 2,
+      "state_after": 1
+    },
+    {
+      "cycle": 201,
+      "pc": "0x80000018",
+      "label": "loop_branch",
+      "taken": true,
+      "predicted_taken": true,
+      "hit": true,
+      "state_before": 3,
+      "state_after": 3
+    },
+    {
+      "cycle": 206,
+      "pc": "0x8000000c",
+      "label": "parity_branch",
+      "taken": true,
+      "predicted_taken": false,
+      "hit": false,
+      "state_before": 1,
+      "state_after": 2
+    },
+    {
+      "cycle": 211,
+      "pc": "0x80000018",
+      "label": "loop_branch",
+      "taken": true,
+      "predicted_taken": true,
+      "hit": true,
+      "state_before": 3,
+      "state_after": 3
+    },
+    {
+      "cycle": 213,
+      "pc": "0x8000000c",
+      "label": "parity_branch",
+      "taken": false,
+      "predicted_taken": true,
+      "hit": false,
+      "state_before": 2,
+      "state_after": 1
+    },
+    {
+      "cycle": 219,
+      "pc": "0x80000018",
+      "label": "loop_branch",
+      "taken": true,
+      "predicted_taken": true,
+      "hit": true,
+      "state_before": 3,
+      "state_after": 3
+    },
+    {
+      "cycle": 224,
+      "pc": "0x8000000c",
+      "label": "parity_branch",
+      "taken": true,
+      "predicted_taken": false,
+      "hit": false,
+      "state_before": 1,
+      "state_after": 2
+    },
+    {
+      "cycle": 229,
+      "pc": "0x80000018",
+      "label": "loop_branch",
+      "taken": true,
+      "predicted_taken": true,
+      "hit": true,
+      "state_before": 3,
+      "state_after": 3
+    },
+    {
+      "cycle": 231,
+      "pc": "0x8000000c",
+      "label": "parity_branch",
+      "taken": false,
+      "predicted_taken": true,
+      "hit": false,
+      "state_before": 2,
+      "state_after": 1
+    },
+    {
+      "cycle": 237,
+      "pc": "0x80000018",
+      "label": "loop_branch",
+      "taken": false,
+      "predicted_taken": true,
+      "hit": false,
+      "state_before": 3,
+      "state_after": 2
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "model": "Bayesian linear surrogate",
+  "edit": "1x-exit",
+  "predictions": {
+    "1x-exit": {
+      "mean": 1.6521739130434776,
+      "uncertainty": 1.7693034738587654,
+      "acquisition": -0.1171295608152878
+    },
+    "4x-backedge": {
+      "mean": 6.748792270531401,
+      "uncertainty": 1.3064931364611019,
+      "acquisition": 5.442299134070299
+    },
+    "4x-exit": {
+      "mean": 1.2657004830917868,
+      "uncertainty": 0.9563753364756966,
+      "acquisition": 0.30932514661609023
+    },
+    "8x-backedge": {
+      "mean": 6.652173913043478,
+      "uncertainty": 1.7693034738587654,
+      "acquisition": 4.882870439184712
+    }
+  },
+  "baseline_taken_misses": 6,
+  "reason": "Lowest predicted miss count minus one posterior standard deviation."
+}

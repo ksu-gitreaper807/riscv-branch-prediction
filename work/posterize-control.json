@@ -1,0 +1,10 @@
+{
+  "shuffled-levels-threshold": {
+    "pixels": 256,
+    "branches": 512,
+    "model_misses": 134,
+    "first_cycles": 3382,
+    "repeat_cycles": 3072,
+    "instructions": 2176
+  }
+}

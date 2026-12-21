@@ -1,0 +1,29 @@
+{
+  "seed": 41,
+  "population": [
+    0,
+    30,
+    31,
+    32,
+    33,
+    255
+  ],
+  "widths": [
+    2,
+    3,
+    4,
+    367,
+    369
+  ],
+  "expected_counts": [
+    1,
+    2,
+    1,
+    184,
+    191
+  ],
+  "passing": [
+    "ai",
+    "alternative"
+  ]
+}

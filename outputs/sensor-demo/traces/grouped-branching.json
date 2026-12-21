@@ -1,0 +1,319 @@
+{
+  "source_file": "sensor.S",
+  "source_sha256": "c3564c8964e9aa51afa1d226321fbac31ebf16eedafb2dfe32544eaf542754e1",
+  "elf_sha256": "617f8b88e5aa5e3894d51aebc596f0dbd47abf1f089a19e7fefd55599bc36b17",
+  "program_passed": true,
+  "loop_cycles": 184,
+  "warm_cycles": 169,
+  "events": [
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1007,
+      "source": "sensor.S:36"
+    },
+    {
+      "pc": "0x80000024",
+      "taken": true,
+      "cycle": 1008,
+      "source": "sensor.S:38"
+    },
+    {
+      "pc": "0x80000034",
+      "taken": true,
+      "cycle": 1014,
+      "source": "sensor.S:46"
+    },
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1021,
+      "source": "sensor.S:36"
+    },
+    {
+      "pc": "0x80000024",
+      "taken": true,
+      "cycle": 1022,
+      "source": "sensor.S:38"
+    },
+    {
+      "pc": "0x80000034",
+      "taken": true,
+      "cycle": 1028,
+      "source": "sensor.S:46"
+    },
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1035,
+      "source": "sensor.S:36"
+    },
+    {
+      "pc": "0x80000024",
+      "taken": true,
+      "cycle": 1036,
+      "source": "sensor.S:38"
+    },
+    {
+      "pc": "0x80000034",
+      "taken": true,
+      "cycle": 1042,
+      "source": "sensor.S:46"
+    },
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1049,
+      "source": "sensor.S:36"
+    },
+    {
+      "pc": "0x80000024",
+      "taken": true,
+      "cycle": 1050,
+      "source": "sensor.S:38"
+    },
+    {
+      "pc": "0x80000034",
+      "taken": true,
+      "cycle": 1053,
+      "source": "sensor.S:46"
+    },
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1060,
+      "source": "sensor.S:36"
+    },
+    {
+      "pc": "0x80000024",
+      "taken": true,
+      "cycle": 1061,
+      "source": "sensor.S:38"
+    },
+    {
+      "pc": "0x80000034",
+      "taken": true,
+      "cycle": 1064,
+      "source": "sensor.S:46"
+    },
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1068,
+      "source": "sensor.S:36"
+    },
+    {
+      "pc": "0x80000024",
+      "taken": true,
+      "cycle": 1069,
+      "source": "sensor.S:38"
+    },
+    {
+      "pc": "0x80000034",
+      "taken": true,
+      "cycle": 1075,
+      "source": "sensor.S:46"
+    },
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1082,
+      "source": "sensor.S:36"
+    },
+    {
+      "pc": "0x80000024",
+      "taken": true,
+      "cycle": 1083,
+      "source": "sensor.S:38"
+    },
+    {
+      "pc": "0x80000034",
+      "taken": true,
+      "cycle": 1089,
+      "source": "sensor.S:46"
+    },
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1096,
+      "source": "sensor.S:36"
+    },
+    {
+      "pc": "0x80000024",
+      "taken": true,
+      "cycle": 1097,
+      "source": "sensor.S:38"
+    },
+    {
+      "pc": "0x80000034",
+      "taken": true,
+      "cycle": 1100,
+      "source": "sensor.S:46"
+    },
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1104,
+      "source": "sensor.S:36"
+    },
+    {
+      "pc": "0x80000024",
+      "taken": false,
+      "cycle": 1105,
+      "source": "sensor.S:38"
+    },
+    {
+      "pc": "0x80000034",
+      "taken": true,
+      "cycle": 1112,
+      "source": "sensor.S:46"
+    },
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1119,
+      "source": "sensor.S:36"
+    },
+    {
+      "pc": "0x80000024",
+      "taken": false,
+      "cycle": 1120,
+      "source": "sensor.S:38"
+    },
+    {
+      "pc": "0x80000034",
+      "taken": true,
+      "cycle": 1124,
+      "source": "sensor.S:46"
+    },
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1128,
+      "source": "sensor.S:36"
+    },
+    {
+      "pc": "0x80000024",
+      "taken": false,
+      "cycle": 1129,
+      "source": "sensor.S:38"
+    },
+    {
+      "pc": "0x80000034",
+      "taken": true,
+      "cycle": 1136,
+      "source": "sensor.S:46"
+    },
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1140,
+      "source": "sensor.S:36"
+    },
+    {
+      "pc": "0x80000024",
+      "taken": false,
+      "cycle": 1141,
+      "source": "sensor.S:38"
+    },
+    {
+      "pc": "0x80000034",
+      "taken": true,
+      "cycle": 1145,
+      "source": "sensor.S:46"
+    },
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1149,
+      "source": "sensor.S:36"
+    },
+    {
+      "pc": "0x80000024",
+      "taken": false,
+      "cycle": 1150,
+      "source": "sensor.S:38"
+    },
+    {
+      "pc": "0x80000034",
+      "taken": true,
+      "cycle": 1154,
+      "source": "sensor.S:46"
+    },
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1158,
+      "source": "sensor.S:36"
+    },
+    {
+      "pc": "0x80000024",
+      "taken": false,
+      "cycle": 1159,
+      "source": "sensor.S:38"
+    },
+    {
+      "pc": "0x80000034",
+      "taken": true,
+      "cycle": 1166,
+      "source": "sensor.S:46"
+    },
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1170,
+      "source": "sensor.S:36"
+    },
+    {
+      "pc": "0x80000024",
+      "taken": false,
+      "cycle": 1171,
+      "source": "sensor.S:38"
+    },
+    {
+      "pc": "0x80000034",
+      "taken": true,
+      "cycle": 1175,
+      "source": "sensor.S:46"
+    },
+    {
+      "pc": "0x80000020",
+      "taken": false,
+      "cycle": 1179,
+      "source": "sensor.S:36"
+    },
+    {
+      "pc": "0x80000024",
+      "taken": false,
+      "cycle": 1180,
+      "source": "sensor.S:38"
+    },
+    {
+      "pc": "0x80000034",
+      "taken": false,
+      "cycle": 1184,
+      "source": "sensor.S:46"
+    }
+  ],
+  "kernel": "branching",
+  "packet": "grouped",
+  "samples": [
+    0,
+    12,
+    35,
+    48,
+    67,
+    83,
+    101,
+    127,
+    128,
+    141,
+    156,
+    169,
+    180,
+    199,
+    224,
+    254
+  ],
+  "checked_result": 1451
+}

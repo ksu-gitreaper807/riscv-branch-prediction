@@ -1,0 +1,5 @@
+{
+  "model": "ChatGPT (interactive reply)",
+  "assembly": "addi a0, t1, -3\n.Lgroup:\nbltu a0, t0, .Ltail\nlbu t3, 0(t0)\nlbu t4, 1(t0)\nlbu t5, 2(t0)\nsltiu t3, t3, 32\nsltiu t4, t4, 32\nsltiu t5, t5, 32\nadd t2, t2, t3\nadd t2, t2, t4\nadd t2, t2, t5\naddi t0, t0, 3\nj .Lgroup\n.Ltail:\nbeq t0, t1, region_end\nlbu t3, 0(t0)\nsltiu t3, t3, 32\nadd t2, t2, t3\naddi t0, t0, 1\nj .Ltail",
+  "reason": "The repeated taken backedge misses cold history entries. Test for exit ahead of a three-pixel group, schedule its independent loads together, and handle zero to two trailing pixels at runtime."
+}
