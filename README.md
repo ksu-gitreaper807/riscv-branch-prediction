@@ -11,6 +11,10 @@ Department of Computer Science, RV College of Engineering, Bengaluru
 
 The inverted loop avoided six direction misses but executed 127 additional jumps. Grouping four bytes per iteration eliminated 96 pointer updates and 96 branches. On this sample the grouped version used **36.9% fewer first-run cycles** than the original.
 
+## Development history
+
+[Read the Codex conversation](CONVERSATION.md) from December 1 to 23, 2026. The matching Entire checkpoint contains the same public messages. Use this history for design decisions and debugging context. The current paper supersedes early estimates.
+
 ## Explore without hardware
 
 Download the ZIP, extract it and open [the interactive branch graph](outputs/rocket-state-graph.html) in a browser. The built-in example illustrates predictor state. Use the [line-counter events](outputs/line-count/original.json) for the paper's measurements. See the [animation](outputs/rocket-state-graph-preview.gif) for a preview.
