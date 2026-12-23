@@ -1,0 +1,26 @@
+{
+  "cli_version": "0.13.6",
+  "checkpoint_id": "d98d8a4186cf",
+  "session_id": "01a2320e-c86f-7441-a759-11a51436a943",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-23T04:59:59.004347824Z",
+  "checkpoints_count": 95,
+  "files_touched": null,
+  "agent": "Codex",
+  "model": "",
+  "compact_transcript_start": 0,
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
