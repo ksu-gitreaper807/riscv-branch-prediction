@@ -2,7 +2,7 @@
 
 [Project overview](README.md) · [Poster and report guide](poster/README.md) · [Current paper](outputs/RISC-V-Branch-Prediction-Study.pdf)
 
-Public transcript of the visible conversation through the request to archive it. Times use IST. Includes progress messages and interrupted turns. Connection details, contact addresses, personal paths and device identifiers are redacted. Attachments, tool logs and internal records are excluded. Historical file references and commands reflect the workspace at that time and may be obsolete. Consult the current paper for the final results.
+Public transcript of the original project conversation and its continuation in a separate Codex session. Times use IST. Includes progress messages and interrupted turns. Connection details, contact addresses, personal paths and device identifiers are redacted. Attachments, tool logs and internal records are excluded. Historical file references and commands reflect the workspace at that time and may be obsolete. Consult the current paper for the final results.
 
 ## Dates
 
@@ -23,6 +23,7 @@ Public transcript of the visible conversation through the request to archive it.
 - [2026-12-21](#2026-12-21)
 
 - [2026-12-23](#2026-12-23)
+  - [Continuation in a new Codex session](#continuation-in-a-new-codex-session)
 
 ## 2026-12-01
 
@@ -3241,3 +3242,37 @@ Personal contact details, student IDs, credentials and unnecessary build files w
 ### 284 · User · 10:28
 
 push this whole conversation to the codex session onto guthub using entire CLI alongside the works and outputs
+
+### Continuation in a new Codex session
+
+The project resumed in a separate Codex chat after the original transcript was archived. The entries below continue the same project history.
+
+### 285 · User · 10:34
+
+pull the branch_predict repo from my github
+
+### 286 · Codex update · 10:34
+
+I’ll find `branch_predict` in your GitHub account and check whether there’s already a local copy.
+
+### 287 · User · 10:34
+
+and update the codex chat with this codex instance
+
+### 288 · Codex update · 10:34
+
+GitHub lists the repo as `riscv-branch-prediction`. I’ll clone it and attach the checkout to this Codex chat.
+
+### 289 · Codex · 10:35
+
+Cloned [riscv-branch-prediction](https://github.com/ksu-gitreaper807/riscv-branch-prediction) and verified that its worktree is attached to this Codex chat. The local branch `codex/branch-predict-pu` tracks `origin/main` and is clean at commit `0b39bee`.
+
+### 290 · User · 10:38
+
+update CONVERSATION.md in the repo with this codex instance too
+I need a continuation of that chat
+use entire cli if needed
+
+### 291 · Codex update · 10:38
+
+I’ll check how `CONVERSATION.md` records the original chat, then append this Codex session as a continuation.
