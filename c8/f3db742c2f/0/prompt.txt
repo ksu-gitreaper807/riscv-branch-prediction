@@ -1,0 +1,2 @@
+generate bitsream
+can you some how simulate it or anything like that
