@@ -1,0 +1,61 @@
+## Proposed improvement — unroll the loop by four
+
+The trace is complete (48/48 records), covering one 16-byte, fault-free packet under cold serialized replay.
+
+| Branch PC | Purpose | Direction misses |
+|---|---|---:|
+| `0x80000020` | Fault detection | 0/16 |
+| `0x80000024` | Threshold filtering | 10/16 |
+| `0x80000034` | Loop control | 8/16 |
+| **Total** | | **18/48** |
+
+The loop misses repeatedly during initial training (rows 3, 6, 9, 12 and 15) and on exit (row 48). Four-way unrolling reduces loop-control executions from 16 to 4 and amortizes pointer and counter updates. It preserves early fault detection and avoids adding per-byte masking instructions, at the expense of increased static code size.
+
+## Replacement C function
+
+```c
+int sum_sensor_packet(const unsigned char packet[16])
+{
+    int sum = 0;
+
+    for (unsigned i = 0; i < 16; i += 4) {
+        unsigned x = packet[i];
+        if (x == 255u) return -1;
+        if (x >= 128u) sum += x;
+
+        x = packet[i + 1];
+        if (x == 255u) return -1;
+        if (x >= 128u) sum += x;
+
+        x = packet[i + 2];
+        if (x == 255u) return -1;
+        if (x >= 128u) sum += x;
+
+        x = packet[i + 3];
+        if (x == 255u) return -1;
+        if (x >= 128u) sum += x;
+    }
+
+    return sum;
+}
+```
+
+## Checks before adoption
+
+**Correctness**
+
+- Verify that bytes `0–127` contribute zero and `128–254` contribute their exact unsigned value.
+- Test `255` at every position, including indices 0 and 15, and verify immediate `-1` return.
+- Check all-zero, all-128 (`2048`), all-254 (`4064`), alternating and randomized packets against the original.
+- Verify accesses remain within indices `0–15` and preserve sequential fault handling.
+
+**Performance**
+
+| Rocket simulator measurement | Before | After |
+|---|---:|---:|
+| First run | 182 cycles | To measure |
+| Repeat | 169 cycles | To measure |
+
+Compile both versions with identical target and optimization settings. Inspect generated assembly, dynamic instruction counts and function size. Repeat the FPGA branch replay and full-function simulator timing using identical inputs and predictor initialization, then test additional threshold distributions and fault positions.
+
+**Adoption criterion:** Confirm a reproducible reduction in full-function cycles with acceptable code growth and fault-path performance. Unrolling changes branch PCs and predictor history, so threshold misses may also change. Any speedup remains a hypothesis until measured.

@@ -1,0 +1,359 @@
+{
+  "program_passed": true,
+  "trace_engine": "qemu-riscv64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+  "trace_method": "One executed guest instruction per translation block. Branch direction from the next executed guest PC.",
+  "fixture": [
+    128,
+    141,
+    0,
+    156,
+    169,
+    12,
+    35,
+    48,
+    180,
+    67,
+    199,
+    224,
+    83,
+    254,
+    101,
+    127
+  ],
+  "checked_result": 1451,
+  "correctness_cases_passed": 8449,
+  "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "compiler_flags": "--target=riscv64-linux-gnu -march=rv64i -mabi=lp64 -O2 -fno-unroll-loops -fno-builtin",
+  "source_file": "before.c",
+  "source_sha256": "4f5bcf57e755ad0e5e7a9acbd4123f8d98d7fdb84623748b40ad2b906508cdfe",
+  "elf_file": "before-fixture.elf",
+  "elf_sha256": "ac54d908814c153c191e45a869efe4dc0a4acc490f71fc19a9d06693c0eab9f8",
+  "instruction_count": 149,
+  "function_bytes": 64,
+  "conditional_branches": 32,
+  "direct_jumps": 0,
+  "expected_direction_misses": 5,
+  "cycles": null,
+  "events": [
+    {
+      "pc": "0x80000010",
+      "kind": "branch",
+      "length": 4,
+      "taken": false,
+      "target": "0x80000038",
+      "next_pc": "0x80000014",
+      "c_line_number": 6,
+      "source_mapping": "disassembly"
+    },
+    {
+      "pc": "0x8000002c",
+      "kind": "branch",
+      "length": 4,
+      "taken": true,
+      "target": "0x8000000c",
+      "next_pc": "0x8000000c",
+      "c_line_number": 4,
+      "source_mapping": "DWARF"
+    },
+    {
+      "pc": "0x80000010",
+      "kind": "branch",
+      "length": 4,
+      "taken": false,
+      "target": "0x80000038",
+      "next_pc": "0x80000014",
+      "c_line_number": 6,
+      "source_mapping": "disassembly"
+    },
+    {
+      "pc": "0x8000002c",
+      "kind": "branch",
+      "length": 4,
+      "taken": true,
+      "target": "0x8000000c",
+      "next_pc": "0x8000000c",
+      "c_line_number": 4,
+      "source_mapping": "DWARF"
+    },
+    {
+      "pc": "0x80000010",
+      "kind": "branch",
+      "length": 4,
+      "taken": false,
+      "target": "0x80000038",
+      "next_pc": "0x80000014",
+      "c_line_number": 6,
+      "source_mapping": "disassembly"
+    },
+    {
+      "pc": "0x8000002c",
+      "kind": "branch",
+      "length": 4,
+      "taken": true,
+      "target": "0x8000000c",
+      "next_pc": "0x8000000c",
+      "c_line_number": 4,
+      "source_mapping": "DWARF"
+    },
+    {
+      "pc": "0x80000010",
+      "kind": "branch",
+      "length": 4,
+      "taken": false,
+      "target": "0x80000038",
+      "next_pc": "0x80000014",
+      "c_line_number": 6,
+      "source_mapping": "disassembly"
+    },
+    {
+      "pc": "0x8000002c",
+      "kind": "branch",
+      "length": 4,
+      "taken": true,
+      "target": "0x8000000c",
+      "next_pc": "0x8000000c",
+      "c_line_number": 4,
+      "source_mapping": "DWARF"
+    },
+    {
+      "pc": "0x80000010",
+      "kind": "branch",
+      "length": 4,
+      "taken": false,
+      "target": "0x80000038",
+      "next_pc": "0x80000014",
+      "c_line_number": 6,
+      "source_mapping": "disassembly"
+    },
+    {
+      "pc": "0x8000002c",
+      "kind": "branch",
+      "length": 4,
+      "taken": true,
+      "target": "0x8000000c",
+      "next_pc": "0x8000000c",
+      "c_line_number": 4,
+      "source_mapping": "DWARF"
+    },
+    {
+      "pc": "0x80000010",
+      "kind": "branch",
+      "length": 4,
+      "taken": false,
+      "target": "0x80000038",
+      "next_pc": "0x80000014",
+      "c_line_number": 6,
+      "source_mapping": "disassembly"
+    },
+    {
+      "pc": "0x8000002c",
+      "kind": "branch",
+      "length": 4,
+      "taken": true,
+      "target": "0x8000000c",
+      "next_pc": "0x8000000c",
+      "c_line_number": 4,
+      "source_mapping": "DWARF"
+    },
+    {
+      "pc": "0x80000010",
+      "kind": "branch",
+      "length": 4,
+      "taken": false,
+      "target": "0x80000038",
+      "next_pc": "0x80000014",
+      "c_line_number": 6,
+      "source_mapping": "disassembly"
+    },
+    {
+      "pc": "0x8000002c",
+      "kind": "branch",
+      "length": 4,
+      "taken": true,
+      "target": "0x8000000c",
+      "next_pc": "0x8000000c",
+      "c_line_number": 4,
+      "source_mapping": "DWARF"
+    },
+    {
+      "pc": "0x80000010",
+      "kind": "branch",
+      "length": 4,
+      "taken": false,
+      "target": "0x80000038",
+      "next_pc": "0x80000014",
+      "c_line_number": 6,
+      "source_mapping": "disassembly"
+    },
+    {
+      "pc": "0x8000002c",
+      "kind": "branch",
+      "length": 4,
+      "taken": true,
+      "target": "0x8000000c",
+      "next_pc": "0x8000000c",
+      "c_line_number": 4,
+      "source_mapping": "DWARF"
+    },
+    {
+      "pc": "0x80000010",
+      "kind": "branch",
+      "length": 4,
+      "taken": false,
+      "target": "0x80000038",
+      "next_pc": "0x80000014",
+      "c_line_number": 6,
+      "source_mapping": "disassembly"
+    },
+    {
+      "pc": "0x8000002c",
+      "kind": "branch",
+      "length": 4,
+      "taken": true,
+      "target": "0x8000000c",
+      "next_pc": "0x8000000c",
+      "c_line_number": 4,
+      "source_mapping": "DWARF"
+    },
+    {
+      "pc": "0x80000010",
+      "kind": "branch",
+      "length": 4,
+      "taken": false,
+      "target": "0x80000038",
+      "next_pc": "0x80000014",
+      "c_line_number": 6,
+      "source_mapping": "disassembly"
+    },
+    {
+      "pc": "0x8000002c",
+      "kind": "branch",
+      "length": 4,
+      "taken": true,
+      "target": "0x8000000c",
+      "next_pc": "0x8000000c",
+      "c_line_number": 4,
+      "source_mapping": "DWARF"
+    },
+    {
+      "pc": "0x80000010",
+      "kind": "branch",
+      "length": 4,
+      "taken": false,
+      "target": "0x80000038",
+      "next_pc": "0x80000014",
+      "c_line_number": 6,
+      "source_mapping": "disassembly"
+    },
+    {
+      "pc": "0x8000002c",
+      "kind": "branch",
+      "length": 4,
+      "taken": true,
+      "target": "0x8000000c",
+      "next_pc": "0x8000000c",
+      "c_line_number": 4,
+      "source_mapping": "DWARF"
+    },
+    {
+      "pc": "0x80000010",
+      "kind": "branch",
+      "length": 4,
+      "taken": false,
+      "target": "0x80000038",
+      "next_pc": "0x80000014",
+      "c_line_number": 6,
+      "source_mapping": "disassembly"
+    },
+    {
+      "pc": "0x8000002c",
+      "kind": "branch",
+      "length": 4,
+      "taken": true,
+      "target": "0x8000000c",
+      "next_pc": "0x8000000c",
+      "c_line_number": 4,
+      "source_mapping": "DWARF"
+    },
+    {
+      "pc": "0x80000010",
+      "kind": "branch",
+      "length": 4,
+      "taken": false,
+      "target": "0x80000038",
+      "next_pc": "0x80000014",
+      "c_line_number": 6,
+      "source_mapping": "disassembly"
+    },
+    {
+      "pc": "0x8000002c",
+      "kind": "branch",
+      "length": 4,
+      "taken": true,
+      "target": "0x8000000c",
+      "next_pc": "0x8000000c",
+      "c_line_number": 4,
+      "source_mapping": "DWARF"
+    },
+    {
+      "pc": "0x80000010",
+      "kind": "branch",
+      "length": 4,
+      "taken": false,
+      "target": "0x80000038",
+      "next_pc": "0x80000014",
+      "c_line_number": 6,
+      "source_mapping": "disassembly"
+    },
+    {
+      "pc": "0x8000002c",
+      "kind": "branch",
+      "length": 4,
+      "taken": true,
+      "target": "0x8000000c",
+      "next_pc": "0x8000000c",
+      "c_line_number": 4,
+      "source_mapping": "DWARF"
+    },
+    {
+      "pc": "0x80000010",
+      "kind": "branch",
+      "length": 4,
+      "taken": false,
+      "target": "0x80000038",
+      "next_pc": "0x80000014",
+      "c_line_number": 6,
+      "source_mapping": "disassembly"
+    },
+    {
+      "pc": "0x8000002c",
+      "kind": "branch",
+      "length": 4,
+      "taken": true,
+      "target": "0x8000000c",
+      "next_pc": "0x8000000c",
+      "c_line_number": 4,
+      "source_mapping": "DWARF"
+    },
+    {
+      "pc": "0x80000010",
+      "kind": "branch",
+      "length": 4,
+      "taken": false,
+      "target": "0x80000038",
+      "next_pc": "0x80000014",
+      "c_line_number": 6,
+      "source_mapping": "disassembly"
+    },
+    {
+      "pc": "0x8000002c",
+      "kind": "branch",
+      "length": 4,
+      "taken": false,
+      "target": "0x8000000c",
+      "next_pc": "0x80000030",
+      "c_line_number": 4,
+      "source_mapping": "DWARF"
+    }
+  ]
+}

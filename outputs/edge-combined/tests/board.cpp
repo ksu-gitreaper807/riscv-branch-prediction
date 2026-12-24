@@ -18,8 +18,8 @@ struct Board {
     std::deque<unsigned> reply;
 
     Board() {
-        dut.clk=0; dut.usb_uart_rxd=1; dut.step_button=0; dut.reset_button=0;
-        dut.mode_switch=0; dut.trace_switch=0; dut.auto_switch=0; dut.eval();
+        dut.clk=0; dut.usb_uart_rxd=1; dut.step_button=0; dut.page_button=0; dut.reset_button=0;
+        dut.mode_switch=0; dut.trace_switch=0; dut.auto_switch=0; dut.phase_button=0; dut.eval();
     }
     void clocks(int n) {
         while (n-- > 0) {
@@ -63,10 +63,14 @@ int main() {
         if (cmd=="tick") { in >> v; b.clocks(v); }
         else if (cmd=="mode") { in >> v; b.dut.mode_switch=v; b.clocks(20); }
         else if (cmd=="step") { in >> v; b.dut.step_button=v; b.clocks(20); }
+        else if (cmd=="page") { in >> v; b.dut.page_button=v; b.clocks(20); }
+        else if (cmd=="phase") { in >> v; b.dut.phase_button=v; b.clocks(20); }
+        else if (cmd=="resetkey") { in >> v; b.dut.reset_button=v; b.clocks(20); }
         else if (cmd=="reset") {
             in >> v; b.dut.trace_switch=v; b.dut.reset_button=1; b.clocks(20);
             b.dut.reset_button=0; b.clocks(600);
-        } else if (cmd=="auto") { in >> v; b.dut.auto_switch=v; b.clocks(4); }
+        } else if (cmd=="trace") { in >> v; b.dut.trace_switch=v; b.clocks(4); }
+        else if (cmd=="auto") { in >> v; b.dut.auto_switch=v; b.clocks(4); }
         else if (cmd=="write") { while(in >> std::hex >> v) b.send(v); }
         else if (cmd=="read") {
             in >> v; int timeout = 6000*(v+1);

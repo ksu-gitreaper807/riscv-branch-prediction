@@ -8,6 +8,59 @@ from pathlib import Path
 LOG = logging.getLogger("rocket-replay")
 KINDS = ("branch", "jump", "call", "return")
 MASK = (1 << 39) - 1
+RESET_BYTE = b"\xf1"
+RESET_LENGTH = 10
+PAGE_BASE = 0xE8
+PHASE_TOGGLE = b"\xee"
+LCD_PAGES = ("prediction", "sources", "history", "trainer", "result", "target")
+
+
+class PhysicalReset(InterruptedError):
+    """SW22 cancelled the active replay."""
+
+
+class PhysicalPhaseToggle(InterruptedError):
+    """SW20 requested the other trace version."""
+
+
+class ResetAwarePort:
+    """Read complete replay replies while handling physical button events."""
+
+    def __init__(self, port, on_page=None):
+        self.port = port
+        self.on_page = on_page
+        self.buffer = bytearray()
+        self.marker_count = 0
+
+    def write(self, data):
+        return self.port.write(data)
+
+    def read_byte(self):
+        return self.port.read(1)
+
+    def read(self, size):
+        while len(self.buffer) < size:
+            byte = self.read_byte()
+            if not byte:
+                break
+            if byte == RESET_BYTE:
+                self.marker_count += 1
+                if self.marker_count == RESET_LENGTH:
+                    raise PhysicalReset("SW22 reset the board")
+            elif not self.buffer and not self.marker_count and byte == PHASE_TOGGLE:
+                raise PhysicalPhaseToggle("SW20 changed the trace version")
+            elif (not self.buffer and not self.marker_count and
+                  PAGE_BASE <= byte[0] < PAGE_BASE + len(LCD_PAGES)):
+                if self.on_page is not None:
+                    self.on_page(LCD_PAGES[byte[0] - PAGE_BASE])
+            else:
+                if self.marker_count:
+                    self.buffer.extend(RESET_BYTE * self.marker_count)
+                    self.marker_count = 0
+                self.buffer.extend(byte)
+        data = bytes(self.buffer[:size])
+        del self.buffer[:size]
+        return data
 
 
 def address(value):
@@ -50,7 +103,9 @@ def encode(event):
 def read(port, n, stage):
     data = port.read(n)
     if len(data) != n:
-        raise TimeoutError(f"{stage}: received {len(data)}/{n} bytes. In manual mode use SW21 to reach the hit/miss page for this record.")
+        hint = (" In manual mode press SW23 to process the queued branch." if stage == "Prediction" else
+                " Check that SW5 is low and the Rocket replay bitstream is loaded.")
+        raise TimeoutError(f"{stage}: received {len(data)}/{n} bytes.{hint}")
     return data
 
 
@@ -59,16 +114,16 @@ def ack(port, expected, stage):
         raise ValueError(f"{stage}: unexpected acknowledgement. Check the Rocket LCD image.")
 
 
-def replay(port, trace):
+def replay(port, trace, on_result=None, *, phase_toggle=False):
     records = [(e, *encode(e)) for e in trace["events"]]
-    port.write(b"\xa0")
+    port.write(b"\xa2" if phase_toggle else b"\xa0")
     ack(port, 0xD0, "Reset")
     LOG.info("[RESET ACK] Cold Rocket predictor. Uploading %d records.", len(records))
     rows = []
     for n, (event, packet, fetch) in enumerate(records, 1):
         port.write(packet)
         ack(port, 0xD1, "Upload")
-        LOG.info("[UPLOAD ACK %d/%d] PC %s. D10 ready. Step through prediction, sources, history, last trainer and result with SW21.", n, len(records), event["pc"])
+        LOG.info("[UPLOAD ACK %d/%d] PC %s. Branch ready. In manual mode press SW23 to process the branch; SW21 browses its LCD pages.", n, len(records), event["pc"])
         if n == len(records):
             LOG.info("[TRACE UPLOADED] Final record acknowledged.")
         data = read(port, 9, "Prediction")
@@ -78,10 +133,13 @@ def replay(port, trace):
         index = ((flags & 4) << 6) | index_low
         predicted = bool(flags & 2)
         hit = predicted == event["taken"]
-        rows.append(dict(event, sequence=n, fetch_pc=hex(fetch), history_before=history,
-                         table_index=index, predicted_taken=predicted, direction_hit=hit,
-                         btb_hit=bool(flags & 8), predicted_target=(
-                             hex(int.from_bytes(data[4:], "big")) if flags & 16 else None)))
+        row = dict(event, sequence=n, fetch_pc=hex(fetch), history_before=history,
+                   table_index=index, predicted_taken=predicted, direction_hit=hit,
+                   btb_hit=bool(flags & 8), predicted_target=(
+                       hex(int.from_bytes(data[4:], "big")) if flags & 16 else None))
+        rows.append(row)
+        if on_result is not None:
+            on_result(row)
         LOG.info("[RESULT] H=%08s I=%03X P=%s A=%s %s", format(history, "08b"), index,
                  "T" if predicted else "N", "T" if event["taken"] else "N", "HIT" if hit else "MISS")
     port.write(b"\xaf")
@@ -104,7 +162,11 @@ def main():
     with serial.Serial(args.port, 115200, timeout=args.timeout, write_timeout=5) as port:
         time.sleep(0.05)
         port.reset_input_buffer()
-        report = replay(port, trace)
+        try:
+            report = replay(ResetAwarePort(port), trace)
+        except PhysicalReset:
+            LOG.info("[SW22 RESET] Replay cancelled.")
+            return
     temp = args.report.with_suffix(args.report.suffix + ".tmp")
     temp.write_text(json.dumps(report, indent=2) + "\n")
     temp.replace(args.report)

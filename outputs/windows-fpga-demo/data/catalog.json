@@ -1,0 +1,98 @@
+{
+  "examples": {
+    "1": {
+      "id": "sensor",
+      "name": "Sensor packet / compiled Codex comparison",
+      "before": {
+        "trace": "sensor-before-trace.json",
+        "conditionals": 32,
+        "jumps": 0,
+        "expected_misses": 5,
+        "source": {
+          "c": "../Code/before.c",
+          "assembly": "../Code/before-compiled.S"
+        },
+        "sites": {
+          "0x80000010": {
+            "id": "pc-80000010",
+            "c_line": 6,
+            "assembly_line": "    80000010: beq a4, a3, 0x80000038 <sum_sensor_packet+0x38>",
+            "meaning": "Taken goes to the sensor-fault return path."
+          },
+          "0x8000002c": {
+            "id": "pc-8000002c",
+            "c_line": 4,
+            "assembly_line": "    8000002c: bnez    a2, 0x8000000c <sum_sensor_packet+0xc>",
+            "meaning": "Taken continues with the next reading."
+          }
+        }
+      },
+      "after": {
+        "trace": "sensor-after-trace.json",
+        "conditionals": 20,
+        "jumps": 0,
+        "expected_misses": 3,
+        "source": {
+          "c": "../Code/after.c",
+          "assembly": "../Code/after-compiled.S"
+        },
+        "sites": {
+          "0x80000020": {
+            "id": "pc-80000020",
+            "c_line": 7,
+            "assembly_line": "    80000020: beq a7, a2, 0x80000088 <sum_sensor_packet+0x88>",
+            "meaning": "Taken goes to the sensor-fault return path."
+          },
+          "0x80000028": {
+            "id": "pc-80000028",
+            "c_line": 11,
+            "assembly_line": "    80000028: beq t0, a2, 0x80000088 <sum_sensor_packet+0x88>",
+            "meaning": "Taken goes to the sensor-fault return path."
+          },
+          "0x80000030": {
+            "id": "pc-80000030",
+            "c_line": 15,
+            "assembly_line": "    80000030: beq t1, a2, 0x80000088 <sum_sensor_packet+0x88>",
+            "meaning": "Taken goes to the sensor-fault return path."
+          },
+          "0x80000038": {
+            "id": "pc-80000038",
+            "c_line": 19,
+            "assembly_line": "    80000038: beq a6, a2, 0x80000088 <sum_sensor_packet+0x88>",
+            "meaning": "Taken goes to the sensor-fault return path."
+          },
+          "0x80000084": {
+            "id": "pc-80000084",
+            "c_line": 5,
+            "assembly_line": "    80000084: bltu    a4, a3, 0x80000010 <sum_sensor_packet+0x10>",
+            "meaning": "Taken continues with the next four readings."
+          }
+        }
+      }
+    },
+    "2": {
+      "id": "line",
+      "name": "Line counter",
+      "before": {
+        "trace": "line-before-trace.json",
+        "conditionals": 128,
+        "jumps": 0,
+        "expected_misses": 7
+      },
+      "after": {
+        "trace": "line-after-trace.json",
+        "conditionals": 128,
+        "jumps": 127,
+        "expected_misses": 1
+      }
+    }
+  },
+  "sensor_comparison": {
+    "branches": "32 \u2192 20",
+    "misses": "5 \u2192 3",
+    "instructions": "149 \u2192 126",
+    "bytes": "64 \u2192 144",
+    "ai_input": "sensor-before-20261224T062454041116Z-ai-input.json",
+    "ai_proposal": "sensor-before-20261224T062454041116Z-ai-proposal.txt"
+  }
+}
