@@ -1,0 +1,1521 @@
+{
+  "schema_version": 1,
+  "example": "sensor",
+  "workload": "Sensor packet",
+  "phase": "before",
+  "started_at_utc": "2026-12-24T06:24:54.041116+00:00",
+  "status": "complete",
+  "predictor": "RocketConfig ece7b9ad on EDGE Artix-7, cold serialized replay",
+  "transport": {
+    "port": "COM6",
+    "baud": 115200
+  },
+  "provenance": {
+    "fpga_uart": "Prediction, lookup history, BHT index, BTB hit and predicted target",
+    "rocket_input_trace": "Branch addresses, kinds, resolved outcomes and actual targets",
+    "derived": "Updated history, trained bit and previous training PC reconstructed from the recorded events",
+    "cycles": "Saved Rocket simulator measurements for the full function"
+  },
+  "source": {
+    "equivalent_c": "int sum_sensor_packet(const unsigned char packet[16])\n{\n    int sum = 0;\n    for (unsigned i = 0; i < 16; ++i) {\n        unsigned x = packet[i];\n        if (x == 255)\n            return -1;\n        if (x >= 128)\n            sum += x;\n    }\n    return sum;\n}",
+    "riscv_assembly": "sum_sensor_packet:\n    mv   t0, a0\n    li   t1, 0\n    li   t3, 128\n    li   t5, 255\n    li   t6, 16\n.Lread:\n    lbu  t2, 0(t0)\n    beq  t2, t5, .Lfault\n    bltu t2, t3, .Lnext\n    add  t1, t1, t2\n.Lnext:\n    addi t0, t0, 1\n    addi t6, t6, -1\n    bnez t6, .Lread\n    mv   a0, t1\n    ret\n.Lfault:\n    li   a0, -1\n    ret"
+  },
+  "rocket_simulator_cycles": {
+    "first_run": 182,
+    "repeat": 169
+  },
+  "expected_records": 48,
+  "captured_records": 48,
+  "direction_hits": 30,
+  "direction_misses": 18,
+  "events": [
+    {
+      "sequence": 1,
+      "pc": "0x80000020",
+      "fetch_pc": "0x80000020",
+      "kind": "branch",
+      "source": {
+        "site": "fault",
+        "c_line": "if (x == 255)",
+        "assembly_line": "beq  t2, t5, .Lfault",
+        "meaning": "Taken means the reading is the fault marker."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": false,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "00000000",
+        "global_history_after": "00000000",
+        "bht_lookup_index": "0x008",
+        "direction_bit_before": 0,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": null,
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 2,
+      "pc": "0x80000024",
+      "fetch_pc": "0x80000024",
+      "kind": "branch",
+      "source": {
+        "site": "threshold",
+        "c_line": "if (x >= 128)",
+        "assembly_line": "bltu t2, t3, .Lnext",
+        "meaning": "The assembly branch takes the skip path when x is below 128."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": false,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "00000000",
+        "global_history_after": "00000000",
+        "bht_lookup_index": "0x009",
+        "direction_bit_before": 0,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": null,
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 3,
+      "pc": "0x80000034",
+      "fetch_pc": "0x80000034",
+      "kind": "branch",
+      "source": {
+        "site": "loop",
+        "c_line": "for (unsigned i = 0;",
+        "assembly_line": "bnez t6, .Lread",
+        "meaning": "Taken repeats the loop for another reading."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": true,
+        "direction_verdict": "miss",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "00000000",
+        "global_history_after": "10000000",
+        "bht_lookup_index": "0x00D",
+        "direction_bit_before": 0,
+        "direction_bit_after": 1,
+        "previous_trainer_pc": null,
+        "btb_hit": false,
+        "target_check": "no prediction",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 4,
+      "pc": "0x80000020",
+      "fetch_pc": "0x80000020",
+      "kind": "branch",
+      "source": {
+        "site": "fault",
+        "c_line": "if (x == 255)",
+        "assembly_line": "beq  t2, t5, .Lfault",
+        "meaning": "Taken means the reading is the fault marker."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": false,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "10000000",
+        "global_history_after": "01000000",
+        "bht_lookup_index": "0x108",
+        "direction_bit_before": 0,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": null,
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 5,
+      "pc": "0x80000024",
+      "fetch_pc": "0x80000024",
+      "kind": "branch",
+      "source": {
+        "site": "threshold",
+        "c_line": "if (x >= 128)",
+        "assembly_line": "bltu t2, t3, .Lnext",
+        "meaning": "The assembly branch takes the skip path when x is below 128."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": false,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "01000000",
+        "global_history_after": "00100000",
+        "bht_lookup_index": "0x089",
+        "direction_bit_before": 0,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": null,
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 6,
+      "pc": "0x80000034",
+      "fetch_pc": "0x80000034",
+      "kind": "branch",
+      "source": {
+        "site": "loop",
+        "c_line": "for (unsigned i = 0;",
+        "assembly_line": "bnez t6, .Lread",
+        "meaning": "Taken repeats the loop for another reading."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": true,
+        "direction_verdict": "miss",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "00100000",
+        "global_history_after": "10010000",
+        "bht_lookup_index": "0x14D",
+        "direction_bit_before": 0,
+        "direction_bit_after": 1,
+        "previous_trainer_pc": null,
+        "btb_hit": false,
+        "target_check": "no prediction",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 7,
+      "pc": "0x80000020",
+      "fetch_pc": "0x80000020",
+      "kind": "branch",
+      "source": {
+        "site": "fault",
+        "c_line": "if (x == 255)",
+        "assembly_line": "beq  t2, t5, .Lfault",
+        "meaning": "Taken means the reading is the fault marker."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": false,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "10010000",
+        "global_history_after": "01001000",
+        "bht_lookup_index": "0x088",
+        "direction_bit_before": 0,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": null,
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 8,
+      "pc": "0x80000024",
+      "fetch_pc": "0x80000024",
+      "kind": "branch",
+      "source": {
+        "site": "threshold",
+        "c_line": "if (x >= 128)",
+        "assembly_line": "bltu t2, t3, .Lnext",
+        "meaning": "The assembly branch takes the skip path when x is below 128."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": true,
+        "direction_verdict": "miss",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "01001000",
+        "global_history_after": "10100100",
+        "bht_lookup_index": "0x049",
+        "direction_bit_before": 0,
+        "direction_bit_after": 1,
+        "previous_trainer_pc": null,
+        "btb_hit": false,
+        "target_check": "no prediction",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 9,
+      "pc": "0x80000034",
+      "fetch_pc": "0x80000034",
+      "kind": "branch",
+      "source": {
+        "site": "loop",
+        "c_line": "for (unsigned i = 0;",
+        "assembly_line": "bnez t6, .Lread",
+        "meaning": "Taken repeats the loop for another reading."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": true,
+        "direction_verdict": "miss",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "10100100",
+        "global_history_after": "11010010",
+        "bht_lookup_index": "0x10D",
+        "direction_bit_before": 0,
+        "direction_bit_after": 1,
+        "previous_trainer_pc": null,
+        "btb_hit": false,
+        "target_check": "no prediction",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 10,
+      "pc": "0x80000020",
+      "fetch_pc": "0x80000020",
+      "kind": "branch",
+      "source": {
+        "site": "fault",
+        "c_line": "if (x == 255)",
+        "assembly_line": "beq  t2, t5, .Lfault",
+        "meaning": "Taken means the reading is the fault marker."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": false,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "11010010",
+        "global_history_after": "01101001",
+        "bht_lookup_index": "0x088",
+        "direction_bit_before": 0,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": "0x80000020",
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 11,
+      "pc": "0x80000024",
+      "fetch_pc": "0x80000024",
+      "kind": "branch",
+      "source": {
+        "site": "threshold",
+        "c_line": "if (x >= 128)",
+        "assembly_line": "bltu t2, t3, .Lnext",
+        "meaning": "The assembly branch takes the skip path when x is below 128."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": false,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "01101001",
+        "global_history_after": "00110100",
+        "bht_lookup_index": "0x149",
+        "direction_bit_before": 0,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": null,
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 12,
+      "pc": "0x80000034",
+      "fetch_pc": "0x80000034",
+      "kind": "branch",
+      "source": {
+        "site": "loop",
+        "c_line": "for (unsigned i = 0;",
+        "assembly_line": "bnez t6, .Lread",
+        "meaning": "Taken repeats the loop for another reading."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": true,
+        "direction_verdict": "miss",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "00110100",
+        "global_history_after": "10011010",
+        "bht_lookup_index": "0x1CD",
+        "direction_bit_before": 0,
+        "direction_bit_after": 1,
+        "previous_trainer_pc": null,
+        "btb_hit": false,
+        "target_check": "no prediction",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 13,
+      "pc": "0x80000020",
+      "fetch_pc": "0x80000020",
+      "kind": "branch",
+      "source": {
+        "site": "fault",
+        "c_line": "if (x == 255)",
+        "assembly_line": "beq  t2, t5, .Lfault",
+        "meaning": "Taken means the reading is the fault marker."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": false,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "10011010",
+        "global_history_after": "01001101",
+        "bht_lookup_index": "0x1C8",
+        "direction_bit_before": 0,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": null,
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 14,
+      "pc": "0x80000024",
+      "fetch_pc": "0x80000024",
+      "kind": "branch",
+      "source": {
+        "site": "threshold",
+        "c_line": "if (x >= 128)",
+        "assembly_line": "bltu t2, t3, .Lnext",
+        "meaning": "The assembly branch takes the skip path when x is below 128."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": false,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "01001101",
+        "global_history_after": "00100110",
+        "bht_lookup_index": "0x0C9",
+        "direction_bit_before": 0,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": null,
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 15,
+      "pc": "0x80000034",
+      "fetch_pc": "0x80000034",
+      "kind": "branch",
+      "source": {
+        "site": "loop",
+        "c_line": "for (unsigned i = 0;",
+        "assembly_line": "bnez t6, .Lread",
+        "meaning": "Taken repeats the loop for another reading."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": true,
+        "direction_verdict": "miss",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "00100110",
+        "global_history_after": "10010011",
+        "bht_lookup_index": "0x18D",
+        "direction_bit_before": 0,
+        "direction_bit_after": 1,
+        "previous_trainer_pc": null,
+        "btb_hit": false,
+        "target_check": "no prediction",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 16,
+      "pc": "0x80000020",
+      "fetch_pc": "0x80000020",
+      "kind": "branch",
+      "source": {
+        "site": "fault",
+        "c_line": "if (x == 255)",
+        "assembly_line": "beq  t2, t5, .Lfault",
+        "meaning": "Taken means the reading is the fault marker."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": false,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "10010011",
+        "global_history_after": "01001001",
+        "bht_lookup_index": "0x1C8",
+        "direction_bit_before": 0,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": "0x80000020",
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 17,
+      "pc": "0x80000024",
+      "fetch_pc": "0x80000024",
+      "kind": "branch",
+      "source": {
+        "site": "threshold",
+        "c_line": "if (x >= 128)",
+        "assembly_line": "bltu t2, t3, .Lnext",
+        "meaning": "The assembly branch takes the skip path when x is below 128."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": true,
+        "direction_verdict": "miss",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "01001001",
+        "global_history_after": "10100100",
+        "bht_lookup_index": "0x009",
+        "direction_bit_before": 0,
+        "direction_bit_after": 1,
+        "previous_trainer_pc": "0x80000024",
+        "btb_hit": false,
+        "target_check": "no prediction",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 18,
+      "pc": "0x80000034",
+      "fetch_pc": "0x80000034",
+      "kind": "branch",
+      "source": {
+        "site": "loop",
+        "c_line": "for (unsigned i = 0;",
+        "assembly_line": "bnez t6, .Lread",
+        "meaning": "Taken repeats the loop for another reading."
+      },
+      "prediction": {
+        "predicted_taken": true,
+        "actual_taken": true,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "10100100",
+        "global_history_after": "11010010",
+        "bht_lookup_index": "0x10D",
+        "direction_bit_before": 1,
+        "direction_bit_after": 1,
+        "previous_trainer_pc": "0x80000034",
+        "btb_hit": false,
+        "target_check": "no prediction",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 19,
+      "pc": "0x80000020",
+      "fetch_pc": "0x80000020",
+      "kind": "branch",
+      "source": {
+        "site": "fault",
+        "c_line": "if (x == 255)",
+        "assembly_line": "beq  t2, t5, .Lfault",
+        "meaning": "Taken means the reading is the fault marker."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": false,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "11010010",
+        "global_history_after": "01101001",
+        "bht_lookup_index": "0x088",
+        "direction_bit_before": 0,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": "0x80000020",
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 20,
+      "pc": "0x80000024",
+      "fetch_pc": "0x80000024",
+      "kind": "branch",
+      "source": {
+        "site": "threshold",
+        "c_line": "if (x >= 128)",
+        "assembly_line": "bltu t2, t3, .Lnext",
+        "meaning": "The assembly branch takes the skip path when x is below 128."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": true,
+        "direction_verdict": "miss",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "01101001",
+        "global_history_after": "10110100",
+        "bht_lookup_index": "0x149",
+        "direction_bit_before": 0,
+        "direction_bit_after": 1,
+        "previous_trainer_pc": "0x80000024",
+        "btb_hit": false,
+        "target_check": "no prediction",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 21,
+      "pc": "0x80000034",
+      "fetch_pc": "0x80000034",
+      "kind": "branch",
+      "source": {
+        "site": "loop",
+        "c_line": "for (unsigned i = 0;",
+        "assembly_line": "bnez t6, .Lread",
+        "meaning": "Taken repeats the loop for another reading."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": true,
+        "direction_verdict": "miss",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "10110100",
+        "global_history_after": "11011010",
+        "bht_lookup_index": "0x0CD",
+        "direction_bit_before": 0,
+        "direction_bit_after": 1,
+        "previous_trainer_pc": null,
+        "btb_hit": false,
+        "target_check": "no prediction",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 22,
+      "pc": "0x80000020",
+      "fetch_pc": "0x80000020",
+      "kind": "branch",
+      "source": {
+        "site": "fault",
+        "c_line": "if (x == 255)",
+        "assembly_line": "beq  t2, t5, .Lfault",
+        "meaning": "Taken means the reading is the fault marker."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": false,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "11011010",
+        "global_history_after": "01101101",
+        "bht_lookup_index": "0x048",
+        "direction_bit_before": 0,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": null,
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 23,
+      "pc": "0x80000024",
+      "fetch_pc": "0x80000024",
+      "kind": "branch",
+      "source": {
+        "site": "threshold",
+        "c_line": "if (x >= 128)",
+        "assembly_line": "bltu t2, t3, .Lnext",
+        "meaning": "The assembly branch takes the skip path when x is below 128."
+      },
+      "prediction": {
+        "predicted_taken": true,
+        "actual_taken": true,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "01101101",
+        "global_history_after": "10110110",
+        "bht_lookup_index": "0x009",
+        "direction_bit_before": 1,
+        "direction_bit_after": 1,
+        "previous_trainer_pc": "0x80000024",
+        "btb_hit": false,
+        "target_check": "no prediction",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 24,
+      "pc": "0x80000034",
+      "fetch_pc": "0x80000034",
+      "kind": "branch",
+      "source": {
+        "site": "loop",
+        "c_line": "for (unsigned i = 0;",
+        "assembly_line": "bnez t6, .Lread",
+        "meaning": "Taken repeats the loop for another reading."
+      },
+      "prediction": {
+        "predicted_taken": true,
+        "actual_taken": true,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "10110110",
+        "global_history_after": "11011011",
+        "bht_lookup_index": "0x00D",
+        "direction_bit_before": 1,
+        "direction_bit_after": 1,
+        "previous_trainer_pc": "0x80000034",
+        "btb_hit": false,
+        "target_check": "no prediction",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 25,
+      "pc": "0x80000020",
+      "fetch_pc": "0x80000020",
+      "kind": "branch",
+      "source": {
+        "site": "fault",
+        "c_line": "if (x == 255)",
+        "assembly_line": "beq  t2, t5, .Lfault",
+        "meaning": "Taken means the reading is the fault marker."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": false,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "11011011",
+        "global_history_after": "01101101",
+        "bht_lookup_index": "0x008",
+        "direction_bit_before": 0,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": "0x80000020",
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 26,
+      "pc": "0x80000024",
+      "fetch_pc": "0x80000024",
+      "kind": "branch",
+      "source": {
+        "site": "threshold",
+        "c_line": "if (x >= 128)",
+        "assembly_line": "bltu t2, t3, .Lnext",
+        "meaning": "The assembly branch takes the skip path when x is below 128."
+      },
+      "prediction": {
+        "predicted_taken": true,
+        "actual_taken": false,
+        "direction_verdict": "miss",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "01101101",
+        "global_history_after": "00110110",
+        "bht_lookup_index": "0x009",
+        "direction_bit_before": 1,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": "0x80000024",
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 27,
+      "pc": "0x80000034",
+      "fetch_pc": "0x80000034",
+      "kind": "branch",
+      "source": {
+        "site": "loop",
+        "c_line": "for (unsigned i = 0;",
+        "assembly_line": "bnez t6, .Lread",
+        "meaning": "Taken repeats the loop for another reading."
+      },
+      "prediction": {
+        "predicted_taken": true,
+        "actual_taken": true,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "00110110",
+        "global_history_after": "10011011",
+        "bht_lookup_index": "0x10D",
+        "direction_bit_before": 1,
+        "direction_bit_after": 1,
+        "previous_trainer_pc": "0x80000034",
+        "btb_hit": false,
+        "target_check": "no prediction",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 28,
+      "pc": "0x80000020",
+      "fetch_pc": "0x80000020",
+      "kind": "branch",
+      "source": {
+        "site": "fault",
+        "c_line": "if (x == 255)",
+        "assembly_line": "beq  t2, t5, .Lfault",
+        "meaning": "Taken means the reading is the fault marker."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": false,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "10011011",
+        "global_history_after": "01001101",
+        "bht_lookup_index": "0x188",
+        "direction_bit_before": 0,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": null,
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 29,
+      "pc": "0x80000024",
+      "fetch_pc": "0x80000024",
+      "kind": "branch",
+      "source": {
+        "site": "threshold",
+        "c_line": "if (x >= 128)",
+        "assembly_line": "bltu t2, t3, .Lnext",
+        "meaning": "The assembly branch takes the skip path when x is below 128."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": true,
+        "direction_verdict": "miss",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "01001101",
+        "global_history_after": "10100110",
+        "bht_lookup_index": "0x0C9",
+        "direction_bit_before": 0,
+        "direction_bit_after": 1,
+        "previous_trainer_pc": "0x80000024",
+        "btb_hit": false,
+        "target_check": "no prediction",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 30,
+      "pc": "0x80000034",
+      "fetch_pc": "0x80000034",
+      "kind": "branch",
+      "source": {
+        "site": "loop",
+        "c_line": "for (unsigned i = 0;",
+        "assembly_line": "bnez t6, .Lread",
+        "meaning": "Taken repeats the loop for another reading."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": true,
+        "direction_verdict": "miss",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "10100110",
+        "global_history_after": "11010011",
+        "bht_lookup_index": "0x08D",
+        "direction_bit_before": 0,
+        "direction_bit_after": 1,
+        "previous_trainer_pc": null,
+        "btb_hit": false,
+        "target_check": "no prediction",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 31,
+      "pc": "0x80000020",
+      "fetch_pc": "0x80000020",
+      "kind": "branch",
+      "source": {
+        "site": "fault",
+        "c_line": "if (x == 255)",
+        "assembly_line": "beq  t2, t5, .Lfault",
+        "meaning": "Taken means the reading is the fault marker."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": false,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "11010011",
+        "global_history_after": "01101001",
+        "bht_lookup_index": "0x048",
+        "direction_bit_before": 0,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": "0x80000020",
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 32,
+      "pc": "0x80000024",
+      "fetch_pc": "0x80000024",
+      "kind": "branch",
+      "source": {
+        "site": "threshold",
+        "c_line": "if (x >= 128)",
+        "assembly_line": "bltu t2, t3, .Lnext",
+        "meaning": "The assembly branch takes the skip path when x is below 128."
+      },
+      "prediction": {
+        "predicted_taken": true,
+        "actual_taken": false,
+        "direction_verdict": "miss",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "01101001",
+        "global_history_after": "00110100",
+        "bht_lookup_index": "0x149",
+        "direction_bit_before": 1,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": "0x80000024",
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 33,
+      "pc": "0x80000034",
+      "fetch_pc": "0x80000034",
+      "kind": "branch",
+      "source": {
+        "site": "loop",
+        "c_line": "for (unsigned i = 0;",
+        "assembly_line": "bnez t6, .Lread",
+        "meaning": "Taken repeats the loop for another reading."
+      },
+      "prediction": {
+        "predicted_taken": true,
+        "actual_taken": true,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "00110100",
+        "global_history_after": "10011010",
+        "bht_lookup_index": "0x1CD",
+        "direction_bit_before": 1,
+        "direction_bit_after": 1,
+        "previous_trainer_pc": "0x80000034",
+        "btb_hit": false,
+        "target_check": "no prediction",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 34,
+      "pc": "0x80000020",
+      "fetch_pc": "0x80000020",
+      "kind": "branch",
+      "source": {
+        "site": "fault",
+        "c_line": "if (x == 255)",
+        "assembly_line": "beq  t2, t5, .Lfault",
+        "meaning": "Taken means the reading is the fault marker."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": false,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "10011010",
+        "global_history_after": "01001101",
+        "bht_lookup_index": "0x1C8",
+        "direction_bit_before": 0,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": "0x80000020",
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 35,
+      "pc": "0x80000024",
+      "fetch_pc": "0x80000024",
+      "kind": "branch",
+      "source": {
+        "site": "threshold",
+        "c_line": "if (x >= 128)",
+        "assembly_line": "bltu t2, t3, .Lnext",
+        "meaning": "The assembly branch takes the skip path when x is below 128."
+      },
+      "prediction": {
+        "predicted_taken": true,
+        "actual_taken": false,
+        "direction_verdict": "miss",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "01001101",
+        "global_history_after": "00100110",
+        "bht_lookup_index": "0x0C9",
+        "direction_bit_before": 1,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": "0x80000024",
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 36,
+      "pc": "0x80000034",
+      "fetch_pc": "0x80000034",
+      "kind": "branch",
+      "source": {
+        "site": "loop",
+        "c_line": "for (unsigned i = 0;",
+        "assembly_line": "bnez t6, .Lread",
+        "meaning": "Taken repeats the loop for another reading."
+      },
+      "prediction": {
+        "predicted_taken": true,
+        "actual_taken": true,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "00100110",
+        "global_history_after": "10010011",
+        "bht_lookup_index": "0x18D",
+        "direction_bit_before": 1,
+        "direction_bit_after": 1,
+        "previous_trainer_pc": "0x80000034",
+        "btb_hit": false,
+        "target_check": "no prediction",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 37,
+      "pc": "0x80000020",
+      "fetch_pc": "0x80000020",
+      "kind": "branch",
+      "source": {
+        "site": "fault",
+        "c_line": "if (x == 255)",
+        "assembly_line": "beq  t2, t5, .Lfault",
+        "meaning": "Taken means the reading is the fault marker."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": false,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "10010011",
+        "global_history_after": "01001001",
+        "bht_lookup_index": "0x1C8",
+        "direction_bit_before": 0,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": "0x80000020",
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 38,
+      "pc": "0x80000024",
+      "fetch_pc": "0x80000024",
+      "kind": "branch",
+      "source": {
+        "site": "threshold",
+        "c_line": "if (x >= 128)",
+        "assembly_line": "bltu t2, t3, .Lnext",
+        "meaning": "The assembly branch takes the skip path when x is below 128."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": true,
+        "direction_verdict": "miss",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "01001001",
+        "global_history_after": "10100100",
+        "bht_lookup_index": "0x009",
+        "direction_bit_before": 0,
+        "direction_bit_after": 1,
+        "previous_trainer_pc": "0x80000024",
+        "btb_hit": false,
+        "target_check": "no prediction",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 39,
+      "pc": "0x80000034",
+      "fetch_pc": "0x80000034",
+      "kind": "branch",
+      "source": {
+        "site": "loop",
+        "c_line": "for (unsigned i = 0;",
+        "assembly_line": "bnez t6, .Lread",
+        "meaning": "Taken repeats the loop for another reading."
+      },
+      "prediction": {
+        "predicted_taken": true,
+        "actual_taken": true,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "10100100",
+        "global_history_after": "11010010",
+        "bht_lookup_index": "0x10D",
+        "direction_bit_before": 1,
+        "direction_bit_after": 1,
+        "previous_trainer_pc": "0x80000034",
+        "btb_hit": false,
+        "target_check": "no prediction",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 40,
+      "pc": "0x80000020",
+      "fetch_pc": "0x80000020",
+      "kind": "branch",
+      "source": {
+        "site": "fault",
+        "c_line": "if (x == 255)",
+        "assembly_line": "beq  t2, t5, .Lfault",
+        "meaning": "Taken means the reading is the fault marker."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": false,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "11010010",
+        "global_history_after": "01101001",
+        "bht_lookup_index": "0x088",
+        "direction_bit_before": 0,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": "0x80000020",
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 41,
+      "pc": "0x80000024",
+      "fetch_pc": "0x80000024",
+      "kind": "branch",
+      "source": {
+        "site": "threshold",
+        "c_line": "if (x >= 128)",
+        "assembly_line": "bltu t2, t3, .Lnext",
+        "meaning": "The assembly branch takes the skip path when x is below 128."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": false,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "01101001",
+        "global_history_after": "00110100",
+        "bht_lookup_index": "0x149",
+        "direction_bit_before": 0,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": "0x80000024",
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 42,
+      "pc": "0x80000034",
+      "fetch_pc": "0x80000034",
+      "kind": "branch",
+      "source": {
+        "site": "loop",
+        "c_line": "for (unsigned i = 0;",
+        "assembly_line": "bnez t6, .Lread",
+        "meaning": "Taken repeats the loop for another reading."
+      },
+      "prediction": {
+        "predicted_taken": true,
+        "actual_taken": true,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "00110100",
+        "global_history_after": "10011010",
+        "bht_lookup_index": "0x1CD",
+        "direction_bit_before": 1,
+        "direction_bit_after": 1,
+        "previous_trainer_pc": "0x80000034",
+        "btb_hit": false,
+        "target_check": "no prediction",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 43,
+      "pc": "0x80000020",
+      "fetch_pc": "0x80000020",
+      "kind": "branch",
+      "source": {
+        "site": "fault",
+        "c_line": "if (x == 255)",
+        "assembly_line": "beq  t2, t5, .Lfault",
+        "meaning": "Taken means the reading is the fault marker."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": false,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "10011010",
+        "global_history_after": "01001101",
+        "bht_lookup_index": "0x1C8",
+        "direction_bit_before": 0,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": "0x80000020",
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 44,
+      "pc": "0x80000024",
+      "fetch_pc": "0x80000024",
+      "kind": "branch",
+      "source": {
+        "site": "threshold",
+        "c_line": "if (x >= 128)",
+        "assembly_line": "bltu t2, t3, .Lnext",
+        "meaning": "The assembly branch takes the skip path when x is below 128."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": true,
+        "direction_verdict": "miss",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "01001101",
+        "global_history_after": "10100110",
+        "bht_lookup_index": "0x0C9",
+        "direction_bit_before": 0,
+        "direction_bit_after": 1,
+        "previous_trainer_pc": "0x80000024",
+        "btb_hit": false,
+        "target_check": "no prediction",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 45,
+      "pc": "0x80000034",
+      "fetch_pc": "0x80000034",
+      "kind": "branch",
+      "source": {
+        "site": "loop",
+        "c_line": "for (unsigned i = 0;",
+        "assembly_line": "bnez t6, .Lread",
+        "meaning": "Taken repeats the loop for another reading."
+      },
+      "prediction": {
+        "predicted_taken": true,
+        "actual_taken": true,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "10100110",
+        "global_history_after": "11010011",
+        "bht_lookup_index": "0x08D",
+        "direction_bit_before": 1,
+        "direction_bit_after": 1,
+        "previous_trainer_pc": "0x80000034",
+        "btb_hit": false,
+        "target_check": "no prediction",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 46,
+      "pc": "0x80000020",
+      "fetch_pc": "0x80000020",
+      "kind": "branch",
+      "source": {
+        "site": "fault",
+        "c_line": "if (x == 255)",
+        "assembly_line": "beq  t2, t5, .Lfault",
+        "meaning": "Taken means the reading is the fault marker."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": false,
+        "direction_verdict": "hit",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "11010011",
+        "global_history_after": "01101001",
+        "bht_lookup_index": "0x048",
+        "direction_bit_before": 0,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": "0x80000020",
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 47,
+      "pc": "0x80000024",
+      "fetch_pc": "0x80000024",
+      "kind": "branch",
+      "source": {
+        "site": "threshold",
+        "c_line": "if (x >= 128)",
+        "assembly_line": "bltu t2, t3, .Lnext",
+        "meaning": "The assembly branch takes the skip path when x is below 128."
+      },
+      "prediction": {
+        "predicted_taken": false,
+        "actual_taken": true,
+        "direction_verdict": "miss",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "01101001",
+        "global_history_after": "10110100",
+        "bht_lookup_index": "0x149",
+        "direction_bit_before": 0,
+        "direction_bit_after": 1,
+        "previous_trainer_pc": "0x80000024",
+        "btb_hit": false,
+        "target_check": "no prediction",
+        "sw21_pages_viewed": []
+      }
+    },
+    {
+      "sequence": 48,
+      "pc": "0x80000034",
+      "fetch_pc": "0x80000034",
+      "kind": "branch",
+      "source": {
+        "site": "loop",
+        "c_line": "for (unsigned i = 0;",
+        "assembly_line": "bnez t6, .Lread",
+        "meaning": "Taken repeats the loop for another reading."
+      },
+      "prediction": {
+        "predicted_taken": true,
+        "actual_taken": false,
+        "direction_verdict": "miss",
+        "predicted_target": null,
+        "actual_target": null
+      },
+      "heuristics": {
+        "direction_source": "BHT",
+        "global_history_before": "10110100",
+        "global_history_after": "01011010",
+        "bht_lookup_index": "0x0CD",
+        "direction_bit_before": 1,
+        "direction_bit_after": 0,
+        "previous_trainer_pc": "0x80000034",
+        "btb_hit": false,
+        "target_check": "fall-through",
+        "sw21_pages_viewed": []
+      }
+    }
+  ]
+}
