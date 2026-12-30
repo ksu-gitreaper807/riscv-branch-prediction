@@ -276,7 +276,6 @@ def main(binary):
         assert rows[1]["predicted_target"] == "0x4000001904", rows[1]
         assert rows[2]["btb_hit"] and rows[2]["predicted_target"] == "0x4100001102", rows[2]
         assert rows[3]["predicted_target"] == "0x4000001904", rows[3]
-        assert pins.pages[1][3] == pins.pages[0][3]
         assert pins.pages[5][2] == "H:10000000 I:100|BTB LOOKUP: MISS"
         assert pins.pages[5][1].endswith("|P:N A:N HIT     ")
         demo = json.loads((ROOT/"examples"/"prediction-sources.json").read_text())

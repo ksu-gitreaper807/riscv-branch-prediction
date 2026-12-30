@@ -1,0 +1,106 @@
+{
+  "source_file": "after.S",
+  "source_sha256": "e332b04830fd7aa93a6035d3fe2a69a68d8663fb16d8a048b9b9d67c006e2896",
+  "elf_sha256": "05bd0d25a0a473ddbe925e21fb306a4675955a53098d078d94967e1e37441441",
+  "program_passed": true,
+  "loop_cycles": 416,
+  "warm_cycles": 128,
+  "events": [
+    {
+      "pc": "0x80000018",
+      "taken": false,
+      "cycle": 1005,
+      "source": "after.S:16"
+    },
+    {
+      "pc": "0x80000030",
+      "taken": false,
+      "cycle": 1013,
+      "source": "after.S:16"
+    },
+    {
+      "pc": "0x80000048",
+      "taken": false,
+      "cycle": 1070,
+      "source": "after.S:16"
+    },
+    {
+      "pc": "0x80000060",
+      "taken": false,
+      "cycle": 1078,
+      "source": "after.S:16"
+    },
+    {
+      "pc": "0x80000078",
+      "taken": false,
+      "cycle": 1086,
+      "source": "after.S:16"
+    },
+    {
+      "pc": "0x80000090",
+      "taken": false,
+      "cycle": 1143,
+      "source": "after.S:16"
+    },
+    {
+      "pc": "0x800000a8",
+      "taken": false,
+      "cycle": 1151,
+      "source": "after.S:16"
+    },
+    {
+      "pc": "0x800000c0",
+      "taken": false,
+      "cycle": 1206,
+      "source": "after.S:16"
+    },
+    {
+      "pc": "0x800000d8",
+      "taken": false,
+      "cycle": 1214,
+      "source": "after.S:16"
+    },
+    {
+      "pc": "0x800000f0",
+      "taken": false,
+      "cycle": 1222,
+      "source": "after.S:16"
+    },
+    {
+      "pc": "0x80000108",
+      "taken": false,
+      "cycle": 1279,
+      "source": "after.S:16"
+    },
+    {
+      "pc": "0x80000120",
+      "taken": false,
+      "cycle": 1287,
+      "source": "after.S:16"
+    },
+    {
+      "pc": "0x80000138",
+      "taken": false,
+      "cycle": 1295,
+      "source": "after.S:16"
+    },
+    {
+      "pc": "0x80000150",
+      "taken": false,
+      "cycle": 1350,
+      "source": "after.S:16"
+    },
+    {
+      "pc": "0x80000168",
+      "taken": false,
+      "cycle": 1358,
+      "source": "after.S:16"
+    },
+    {
+      "pc": "0x80000180",
+      "taken": false,
+      "cycle": 1413,
+      "source": "after.S:16"
+    }
+  ]
+}

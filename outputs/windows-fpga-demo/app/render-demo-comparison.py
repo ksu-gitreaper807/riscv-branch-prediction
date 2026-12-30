@@ -64,7 +64,7 @@ def section(key, title, desc, takeaway, metrics, panels, evidence=""):
 sensor_example = section(
     "sensor", "Sensor packet filter", "Sum 16 byte readings at or above 128. A value of 255 marks a fault.",
     "Masking removes the threshold branch. Unrolling removes the loop backedge. All 16 fault checks remain.",
-    [("Verified sum", "1,451"), ("Direction misses", "18 â†’ 0"), ("Rocket repeat cycles", "169 â†’ 128")],
+    [("Verified sum", "1,451"), ("Direction misses", "18 → 0"), ("Rocket repeat cycles", "169 → 128")],
     [panel("Before", "C", sensor_before_c, ["for (", "if (x >= 128)"]),
      panel("Before", "ASM", sensor_before_asm, ["bltu", "bnez"]),
      panel("After", "C", sensor_after_c, ["unsigned mask", "sum += x &", "ADD_READING(0)"]),
@@ -83,8 +83,8 @@ if sensor_metrics:
       <a href="/traces/{escape(sensor_metrics['ai_proposal'])}" target="_blank" rel="noopener">Exact Codex proposal compiled for After</a>
     </p>"""
     sensor_example = section(
-        "sensor", "Sensor packet Â· compiled Codex comparison",
-        "The original C and Codexâ€™s four-way-unrolled C were built with matching RV64I flags.",
+        "sensor", "Sensor packet · compiled Codex comparison",
+        "The original C and Codex’s four-way-unrolled C were built with matching RV64I flags.",
         "Clang turns the threshold checks into arithmetic in both versions. The After loop processes four readings per iteration and expands the function body.",
         metrics,
         [panel("Before", "C", sensor_before_c, ["for ("]),
@@ -96,7 +96,7 @@ if sensor_metrics:
 line_example = section(
     "line", "Text line counter", "Count newline bytes in a fixed 128-byte buffer, like the inner scan of wc -l.",
     "Changing the conditional to exit only at the end reduces misses. The added unconditional jump runs 127 times and raises total execution cycles.",
-    [("Verified count", "2 newlines"), ("Direction misses", "7 â†’ 1"), ("Rocket first-run cycles", "1,088 â†’ 1,196")],
+    [("Verified count", "2 newlines"), ("Direction misses", "7 → 1"), ("Rocket first-run cycles", "1,088 → 1,196")],
     [panel("Before", "C", line_before_c, ["while (p != end)"]),
      panel("Before", "ASM", line_before_asm, ["bne "]),
      panel("After", "C", line_after_c, ["for (;;)", "if (p == end)"]),
@@ -105,7 +105,7 @@ line_example = section(
 
 html = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RISC-V branch changes Â· Demo code comparison</title>
+<title>RISC-V branch changes · Demo code comparison</title>
 <style>
 :root{color-scheme:dark;--bg:#0c141d;--card:#131f2a;--line:#304050;--ink:#eaf1f7;--muted:#aebdca;--teal:#9de5d8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
@@ -180,7 +180,7 @@ pre{margin:0;padding:8px 0 10px;overflow:auto;tab-size:4}code{display:inline-blo
 <section class="live" aria-label="Live FPGA result">
   <div class="live-top"><h2>Live FPGA UART</h2>
   <label class="follow"><input type="checkbox" id="follow-live" checked> Follow the terminal</label></div>
-  <p class="live-status" id="live-status" role="status">Waiting for replay terminalâ€¦</p>
+  <p class="live-status" id="live-status" role="status">Waiting for replay terminal…</p>
   <p class="active-phase" id="active-phase" hidden></p>
   <div class="result" id="live-result" hidden>
     <strong id="live-phase"></strong><code id="live-pc"></code>
@@ -209,7 +209,7 @@ pre{margin:0;padding:8px 0 10px;overflow:auto;tab-size:4}code{display:inline-blo
 </details>
 
 <details class="heuristics" id="heuristics">
-  <summary>Predictor heuristics <small>SW21 Â· LCD and web pages</small></summary>
+  <summary>Predictor heuristics <small>SW21 · LCD and web pages</small></summary>
   <div class="heur-body">
     <div class="heur-tabs" role="group" aria-label="Predictor heuristic">
       <button type="button" class="heur-tab" data-heur="prediction" aria-pressed="true">Prediction</button>
@@ -218,16 +218,16 @@ pre{margin:0;padding:8px 0 10px;overflow:auto;tab-size:4}code{display:inline-blo
     </div>
     <div class="heur-flow" id="heur-flow" aria-label="Predictor update from lookup through resolution">
       <div class="heur-node" id="heur-before-node"><strong>History before lookup</strong><div class="history-bits" id="heur-before"></div><small>Newest outcome at left</small></div>
-      <span class="heur-arrow" aria-hidden="true">â†’</span>
-      <div class="heur-node"><strong id="heur-index">BHT entry</strong><div id="heur-bht">â€”</div><small id="heur-write">Direction bit</small></div>
-      <span class="heur-arrow" aria-hidden="true">â†’</span>
+      <span class="heur-arrow" aria-hidden="true">→</span>
+      <div class="heur-node"><strong id="heur-index">BHT entry</strong><div id="heur-bht">—</div><small id="heur-write">Direction bit</small></div>
+      <span class="heur-arrow" aria-hidden="true">→</span>
       <div class="heur-node"><strong>History after resolution</strong><div class="history-bits" id="heur-after"></div><small id="heur-shift">Recorded outcome enters at left</small></div>
     </div>
     <div class="heur-detail" id="heur-detail" aria-live="polite">Run a trace and press SW23 to get a branch result.</div>
   </div>
 </details>
 """ + sensor_example + line_example + """
-<p class="foot">The compiled sensor comparison uses QEMU for executed RV64I instructions and the FPGA for predictor replay. Line-counter cycle counts come from Rocket simulation.</p>
+<p class="foot">The FPGA replays recorded control transfers. First-run and repeat cycle counts come from separate Rocket simulations.</p>
 </main><script>
 const tabs = Array.from(document.querySelectorAll('[role=tab]'));
 function select(tab, focus = false) {
@@ -348,7 +348,7 @@ el('ask-ai').addEventListener('click', () => {
   if (!proposalTrace || proposalStatus === 'running') return;
   el('ai-review').hidden = false;
   el('ai-review').open = true;
-  el('ai-status').textContent = 'Sending the Before trace and function to Codexâ€¦';
+  el('ai-status').textContent = 'Sending the Before trace and function to Codex…';
   el('ask-ai').disabled = true;
   requestProposal(proposalTrace, 'POST');
 });
@@ -361,7 +361,7 @@ let selectedBranch = null;
 let seenPage = null;
 
 function renderBits(id, bits, highlightedIndex, className) {
-  const boxes = Array.from(bits || 'Â·Â·Â·Â·Â·Â·Â·Â·', (bit, index) => {
+  const boxes = Array.from(bits || '········', (bit, index) => {
     const box = document.createElement('span');
     box.textContent = bit;
     if (index === highlightedIndex) box.className = className;
@@ -388,8 +388,8 @@ function showHeuristic() {
   renderBits('heur-before', result.history, branch ? 7 : -1, 'outgoing');
   renderBits('heur-after', result.history_after, branch ? 0 : -1, 'incoming');
   el('heur-index').textContent = branch ? 'BHT entry ' + result.index : 'BHT bypassed';
-  el('heur-bht').textContent = branch ? (result.predicted === 'T' ? '1' : '0') + ' â†’ ' + (result.actual === 'T' ? '1' : '0') : 'Unchanged';
-  el('heur-write').textContent = branch ? 'Prediction bit â†’ trained bit' : 'Unconditional transfer';
+  el('heur-bht').textContent = branch ? (result.predicted === 'T' ? '1' : '0') + ' → ' + (result.actual === 'T' ? '1' : '0') : 'Unchanged';
+  el('heur-write').textContent = branch ? 'Prediction bit → trained bit' : 'Unconditional transfer';
   el('heur-shift').textContent = branch ? 'Insert actual outcome; drop oldest bit' : 'Unconditional transfer leaves direction history unchanged';
 
   let description;
@@ -399,10 +399,10 @@ function showHeuristic() {
         'A direct jump does not train a direction-table entry or shift the history.';
       break;
     case 'result':
-      description = 'Predicted ' + direction(result.predicted) + ' Â· actual ' + direction(result.actual) + ' Â· ' + result.verdict;
+      description = 'Predicted ' + direction(result.predicted) + ' · actual ' + direction(result.actual) + ' · ' + result.verdict;
       break;
     default:
-      description = result.pc + ' Â· ' + (branch ? 'entry ' + result.index + ' predicted ' + direction(result.predicted) : 'unconditional transfer');
+      description = result.pc + ' · ' + (branch ? 'entry ' + result.index + ' predicted ' + direction(result.predicted) : 'unconditional transfer');
   }
   const heading = document.createElement('strong');
   heading.textContent = heuristicNames[heuristic];
@@ -441,22 +441,22 @@ function updateLive(state) {
   const phase = currentPhase(state);
   const phaseName = phase === 'after' ? 'After' : 'Before';
   el('active-phase').hidden = !phase;
-  el('active-phase').textContent = phase ? phaseName + ' code active Â· SW20 switches version' : '';
+  el('active-phase').textContent = phase ? phaseName + ' code active · SW20 switches version' : '';
   const status = el('live-status');
   status.dataset.wait = state.status === 'waiting';
   status.textContent = state.status === 'waiting' ?
-    'Branch ready Â· Event ' + state.pending.seq + ' of ' + state.pending.total + ' Â· SW23 step / SW4 high auto' :
+    'Branch ready · Event ' + state.pending.seq + ' of ' + state.pending.total + ' · SW23 step / SW4 high auto' :
     state.status === 'starting' ? 'Resetting the predictor for the selected trace.' :
     state.status === 'running' ? 'Receiving FPGA predictions over UART.' :
     state.status === 'complete' ? 'Trace complete. Open its JSON or press SW20 to switch code.' :
-    state.status === 'reset' ? 'SW22 reset Â· Choose an example in the terminal.' :
+    state.status === 'reset' ? 'SW22 reset · Choose an example in the terminal.' :
     state.status === 'stopped' ? 'Replay stopped. Choose a run in the terminal.' :
     state.status === 'error' ? state.error : 'Choose an example in the synced replay terminal.';
   const result = state.result;
   el('live-result').hidden = !result;
   el('live-explanation').textContent = result ? result.explanation : '';
   if (result) {
-    el('live-phase').textContent = phaseName + ' Â· ' + result.seq + '/' + result.total;
+    el('live-phase').textContent = phaseName + ' · ' + result.seq + '/' + result.total;
     el('live-pc').textContent = result.pc;
     el('live-predicted').textContent = direction(result.predicted);
     el('live-actual').textContent = direction(result.actual);
@@ -480,7 +480,7 @@ if (window.location.protocol === 'file:') {
       if (!response.ok) throw Error(response.statusText);
       updateLive(await response.json());
     } catch {
-      el('live-status').textContent = 'Live feed disconnected. Waiting to reconnectâ€¦';
+      el('live-status').textContent = 'Live feed disconnected. Waiting to reconnect…';
       el('live-status').dataset.wait = false;
       el('active-phase').hidden = true;
       clearHighlight();

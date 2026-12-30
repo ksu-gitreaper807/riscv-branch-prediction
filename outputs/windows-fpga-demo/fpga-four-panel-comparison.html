@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RISC-V branch changes Â· Demo code comparison</title>
+<title>RISC-V branch changes · Demo code comparison</title>
 <style>
 :root{color-scheme:dark;--bg:#0c141d;--card:#131f2a;--line:#304050;--ink:#eaf1f7;--muted:#aebdca;--teal:#9de5d8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
@@ -75,7 +75,7 @@ pre{margin:0;padding:8px 0 10px;overflow:auto;tab-size:4}code{display:inline-blo
 <section class="live" aria-label="Live FPGA result">
   <div class="live-top"><h2>Live FPGA UART</h2>
   <label class="follow"><input type="checkbox" id="follow-live" checked> Follow the terminal</label></div>
-  <p class="live-status" id="live-status" role="status">Waiting for replay terminalâ€¦</p>
+  <p class="live-status" id="live-status" role="status">Waiting for replay terminal…</p>
   <p class="active-phase" id="active-phase" hidden></p>
   <div class="result" id="live-result" hidden>
     <strong id="live-phase"></strong><code id="live-pc"></code>
@@ -104,7 +104,7 @@ pre{margin:0;padding:8px 0 10px;overflow:auto;tab-size:4}code{display:inline-blo
 </details>
 
 <details class="heuristics" id="heuristics">
-  <summary>Predictor heuristics <small>SW21 Â· LCD and web pages</small></summary>
+  <summary>Predictor heuristics <small>SW21 · LCD and web pages</small></summary>
   <div class="heur-body">
     <div class="heur-tabs" role="group" aria-label="Predictor heuristic">
       <button type="button" class="heur-tab" data-heur="prediction" aria-pressed="true">Prediction</button>
@@ -113,108 +113,85 @@ pre{margin:0;padding:8px 0 10px;overflow:auto;tab-size:4}code{display:inline-blo
     </div>
     <div class="heur-flow" id="heur-flow" aria-label="Predictor update from lookup through resolution">
       <div class="heur-node" id="heur-before-node"><strong>History before lookup</strong><div class="history-bits" id="heur-before"></div><small>Newest outcome at left</small></div>
-      <span class="heur-arrow" aria-hidden="true">â†’</span>
-      <div class="heur-node"><strong id="heur-index">BHT entry</strong><div id="heur-bht">â€”</div><small id="heur-write">Direction bit</small></div>
-      <span class="heur-arrow" aria-hidden="true">â†’</span>
+      <span class="heur-arrow" aria-hidden="true">→</span>
+      <div class="heur-node"><strong id="heur-index">BHT entry</strong><div id="heur-bht">—</div><small id="heur-write">Direction bit</small></div>
+      <span class="heur-arrow" aria-hidden="true">→</span>
       <div class="heur-node"><strong>History after resolution</strong><div class="history-bits" id="heur-after"></div><small id="heur-shift">Recorded outcome enters at left</small></div>
     </div>
     <div class="heur-detail" id="heur-detail" aria-live="polite">Run a trace and press SW23 to get a branch result.</div>
   </div>
 </details>
 <section class="example" id="sensor" role="tabpanel" aria-labelledby="tab-sensor">
-       <div class="example-head"><div><h2>Sensor packet Â· compiled Codex comparison</h2><p>The original C and Codexâ€™s four-way-unrolled C were built with matching RV64I flags.</p></div><dl><div><dt>Verified sum</dt><dd>1,451</dd></div><div><dt>Conditional branches</dt><dd>32 → 20</dd></div><div><dt>Direction misses</dt><dd>5 → 3</dd></div><div><dt>Executed RV64I instructions</dt><dd>149 → 126</dd></div><div><dt>Function bytes</dt><dd>64 → 144</dd></div></dl></div>
-       <p class="takeaway">Clang turns the threshold checks into arithmetic in both versions. The After loop processes four readings per iteration and expands the function body.</p><p class="build-proof">
-      <a href="/traces/sensor-before-20261224T062454041116Z-ai-input.json" target="_blank" rel="noopener">Original JSON sent to Codex</a>
-      <a href="/traces/sensor-before-20261224T062454041116Z-ai-proposal.txt" target="_blank" rel="noopener">Exact Codex proposal compiled for After</a>
-    </p>
+       <div class="example-head"><div><h2>Sensor packet filter</h2><p>Sum 16 byte readings at or above 128. A value of 255 marks a fault.</p></div><dl><div><dt>Verified sum</dt><dd>1,451</dd></div><div><dt>Direction misses</dt><dd>18 → 0</dd></div><div><dt>Rocket repeat cycles</dt><dd>169 → 128</dd></div></dl></div>
+       <p class="takeaway">Masking removes the threshold branch. Unrolling removes the loop backedge. All 16 fault checks remain.</p>
        <div class="comparison"><article class="panel before"><h3><span>Before</span>Equivalent C</h3><pre tabindex="0"><code class="language-c"><span class="code-line"><span class="op">int</span> sum_sensor_packet(<span class="op">const</span> <span class="op">unsigned</span> <span class="op">char</span> packet[<span class="literal">16</span>])</span>
 <span class="code-line">{</span>
 <span class="code-line">    <span class="op">int</span> sum = <span class="literal">0</span>;</span>
-<span class="code-line change" data-site="pc-8000002c">    <span class="op">for</span> (<span class="op">unsigned</span> i = <span class="literal">0</span>; i &lt; <span class="literal">16</span>; ++i) {</span>
+<span class="code-line change" data-site="loop">    <span class="op">for</span> (<span class="op">unsigned</span> i = <span class="literal">0</span>; i &lt; <span class="literal">16</span>; ++i) {</span>
 <span class="code-line">        <span class="op">unsigned</span> x = packet[i];</span>
-<span class="code-line" data-site="pc-80000010">        <span class="op">if</span> (x == <span class="literal">255</span>)</span>
+<span class="code-line" data-site="fault">        <span class="op">if</span> (x == <span class="literal">255</span>)</span>
 <span class="code-line">            <span class="op">return</span> -<span class="literal">1</span>;</span>
-<span class="code-line">        <span class="op">if</span> (x &gt;= <span class="literal">128</span>)</span>
+<span class="code-line change" data-site="threshold">        <span class="op">if</span> (x &gt;= <span class="literal">128</span>)</span>
 <span class="code-line">            sum += x;</span>
 <span class="code-line">    }</span>
 <span class="code-line">    <span class="op">return</span> sum;</span>
 <span class="code-line">}</span></code></pre></article><article class="panel before"><h3><span>Before</span>RISC-V assembly</h3><pre tabindex="0"><code class="language-asm"><span class="code-line">sum_sensor_packet:</span>
-<span class="code-line">    <span class="literal">80000000</span>: <span class="op">li</span>  a1, 0x0</span>
-<span class="code-line">    <span class="literal">80000004</span>: <span class="op">li</span>  a2, 0x10</span>
-<span class="code-line">    <span class="literal">80000008</span>: <span class="op">li</span>  a3, 0xff</span>
-<span class="code-line">    8000000c: <span class="op">lbu</span> a4, 0x0(a0)</span>
-<span class="code-line" data-site="pc-80000010">    <span class="literal">80000010</span>: <span class="op">beq</span> a4, a3, 0x80000038 &lt;sum_sensor_packet+0x38&gt;</span>
-<span class="code-line">    <span class="literal">80000014</span>: slli    a5, a4, 0x38</span>
-<span class="code-line">    <span class="literal">80000018</span>: srai    a5, a5, 0x3f</span>
-<span class="code-line">    8000001c: <span class="op">and</span> a4, a5, a4</span>
-<span class="code-line">    <span class="literal">80000020</span>: addw    a1, a1, a4</span>
-<span class="code-line">    <span class="literal">80000024</span>: <span class="op">addi</span>    a2, a2, -0x1</span>
-<span class="code-line">    <span class="literal">80000028</span>: <span class="op">addi</span>    a0, a0, 0x1</span>
-<span class="code-line change" data-site="pc-8000002c">    8000002c: <span class="op">bnez</span>    a2, 0x8000000c &lt;sum_sensor_packet+0xc&gt;</span>
-<span class="code-line">    <span class="literal">80000030</span>: <span class="op">mv</span>  a0, a1</span>
-<span class="code-line">    <span class="literal">80000034</span>: <span class="op">ret</span></span>
-<span class="code-line">    <span class="literal">80000038</span>: <span class="op">li</span>  a0, -0x1</span>
-<span class="code-line">    8000003c: <span class="op">ret</span></span></code></pre></article><article class="panel after"><h3><span>After</span>Equivalent C</h3><pre tabindex="0"><code class="language-c"><span class="code-line"><span class="op">int</span> sum_sensor_packet(<span class="op">const</span> <span class="op">unsigned</span> <span class="op">char</span> packet[<span class="literal">16</span>])</span>
+<span class="code-line">    <span class="op">mv</span>   t0, a0</span>
+<span class="code-line">    <span class="op">li</span>   t1, <span class="literal">0</span></span>
+<span class="code-line">    <span class="op">li</span>   t3, <span class="literal">128</span></span>
+<span class="code-line">    <span class="op">li</span>   t5, <span class="literal">255</span></span>
+<span class="code-line">    <span class="op">li</span>   t6, <span class="literal">16</span></span>
+<span class="code-line"><span class="symbol">.Lread</span>:</span>
+<span class="code-line">    <span class="op">lbu</span>  t2, <span class="literal">0</span>(t0)</span>
+<span class="code-line" data-site="fault">    <span class="op">beq</span>  t2, t5, <span class="symbol">.Lfault</span></span>
+<span class="code-line change" data-site="threshold">    <span class="op">bltu</span> t2, t3, <span class="symbol">.Lnext</span></span>
+<span class="code-line">    <span class="op">add</span>  t1, t1, t2</span>
+<span class="code-line"><span class="symbol">.Lnext</span>:</span>
+<span class="code-line">    <span class="op">addi</span> t0, t0, <span class="literal">1</span></span>
+<span class="code-line">    <span class="op">addi</span> t6, t6, -<span class="literal">1</span></span>
+<span class="code-line change" data-site="loop">    <span class="op">bnez</span> t6, <span class="symbol">.Lread</span></span>
+<span class="code-line">    <span class="op">mv</span>   a0, t1</span>
+<span class="code-line">    <span class="op">ret</span></span>
+<span class="code-line"><span class="symbol">.Lfault</span>:</span>
+<span class="code-line">    <span class="op">li</span>   a0, -<span class="literal">1</span></span>
+<span class="code-line">    <span class="op">ret</span></span></code></pre></article><article class="panel after"><h3><span>After</span>Equivalent C</h3><pre tabindex="0"><code class="language-c"><span class="code-line"><span class="op">int</span> sum_sensor_packet(<span class="op">const</span> <span class="op">unsigned</span> <span class="op">char</span> packet[<span class="literal">16</span>])</span>
 <span class="code-line">{</span>
 <span class="code-line">    <span class="op">int</span> sum = <span class="literal">0</span>;</span>
-<span class="code-line"> </span>
-<span class="code-line change" data-site="pc-80000084">    <span class="op">for</span> (<span class="op">unsigned</span> i = <span class="literal">0</span>; i &lt; <span class="literal">16</span>; i += <span class="literal">4</span>) {</span>
-<span class="code-line">        <span class="op">unsigned</span> x = packet[i];</span>
-<span class="code-line" data-site="pc-80000020">        <span class="op">if</span> (x == <span class="literal">255u</span>) <span class="op">return</span> -<span class="literal">1</span>;</span>
-<span class="code-line">        <span class="op">if</span> (x &gt;= <span class="literal">128u</span>) sum += x;</span>
-<span class="code-line"> </span>
-<span class="code-line change">        x = packet[i + <span class="literal">1</span>];</span>
-<span class="code-line" data-site="pc-80000028">        <span class="op">if</span> (x == <span class="literal">255u</span>) <span class="op">return</span> -<span class="literal">1</span>;</span>
-<span class="code-line">        <span class="op">if</span> (x &gt;= <span class="literal">128u</span>) sum += x;</span>
-<span class="code-line"> </span>
-<span class="code-line change">        x = packet[i + <span class="literal">2</span>];</span>
-<span class="code-line" data-site="pc-80000030">        <span class="op">if</span> (x == <span class="literal">255u</span>) <span class="op">return</span> -<span class="literal">1</span>;</span>
-<span class="code-line">        <span class="op">if</span> (x &gt;= <span class="literal">128u</span>) sum += x;</span>
-<span class="code-line"> </span>
-<span class="code-line change">        x = packet[i + <span class="literal">3</span>];</span>
-<span class="code-line" data-site="pc-80000038">        <span class="op">if</span> (x == <span class="literal">255u</span>) <span class="op">return</span> -<span class="literal">1</span>;</span>
-<span class="code-line">        <span class="op">if</span> (x &gt;= <span class="literal">128u</span>) sum += x;</span>
+<span class="code-line">#define ADD_READING(i)                          \</span>
+<span class="code-line">    {                                           \</span>
+<span class="code-line">        <span class="op">unsigned</span> x = packet[i];                 \</span>
+<span class="code-line" data-site="fault">        <span class="op">if</span> (x == <span class="literal">255</span>) <span class="op">return</span> -<span class="literal">1</span>;                \</span>
+<span class="code-line change">        <span class="op">unsigned</span> mask = <span class="literal">0u</span> - (x &gt;&gt; <span class="literal">7</span>);           \</span>
+<span class="code-line change">        sum += x &amp; mask;                        \</span>
 <span class="code-line">    }</span>
-<span class="code-line"> </span>
+<span class="code-line change">    ADD_READING(<span class="literal">0</span>)  ADD_READING(<span class="literal">1</span>)</span>
+<span class="code-line">    ADD_READING(<span class="literal">2</span>)  ADD_READING(<span class="literal">3</span>)</span>
+<span class="code-line">    ADD_READING(<span class="literal">4</span>)  ADD_READING(<span class="literal">5</span>)</span>
+<span class="code-line">    ADD_READING(<span class="literal">6</span>)  ADD_READING(<span class="literal">7</span>)</span>
+<span class="code-line">    ADD_READING(<span class="literal">8</span>)  ADD_READING(<span class="literal">9</span>)</span>
+<span class="code-line">    ADD_READING(<span class="literal">10</span>) ADD_READING(<span class="literal">11</span>)</span>
+<span class="code-line">    ADD_READING(<span class="literal">12</span>) ADD_READING(<span class="literal">13</span>)</span>
+<span class="code-line">    ADD_READING(<span class="literal">14</span>) ADD_READING(<span class="literal">15</span>)</span>
+<span class="code-line">#undef ADD_READING</span>
 <span class="code-line">    <span class="op">return</span> sum;</span>
 <span class="code-line">}</span></code></pre></article><article class="panel after"><h3><span>After</span>RISC-V assembly</h3><pre tabindex="0"><code class="language-asm"><span class="code-line">sum_sensor_packet:</span>
-<span class="code-line">    <span class="literal">80000000</span>: <span class="op">li</span>  a6, 0x0</span>
-<span class="code-line">    <span class="literal">80000004</span>: <span class="op">li</span>  a5, 0x0</span>
-<span class="code-line">    <span class="literal">80000008</span>: <span class="op">li</span>  a2, 0xff</span>
-<span class="code-line">    8000000c: <span class="op">li</span>  a3, 0xc</span>
-<span class="code-line">    <span class="literal">80000010</span>: <span class="op">mv</span>  a4, a6</span>
-<span class="code-line">    <span class="literal">80000014</span>: <span class="op">add</span> a6, a0, a6</span>
-<span class="code-line">    <span class="literal">80000018</span>: <span class="op">lbu</span> a7, 0x0(a6)</span>
-<span class="code-line">    8000001c: <span class="op">li</span>  a1, -0x1</span>
-<span class="code-line" data-site="pc-80000020">    <span class="literal">80000020</span>: <span class="op">beq</span> a7, a2, 0x80000088 &lt;sum_sensor_packet+0x88&gt;</span>
-<span class="code-line">    <span class="literal">80000024</span>: <span class="op">lbu</span> t0, 0x1(a6)</span>
-<span class="code-line" data-site="pc-80000028">    <span class="literal">80000028</span>: <span class="op">beq</span> t0, a2, 0x80000088 &lt;sum_sensor_packet+0x88&gt;</span>
-<span class="code-line">    8000002c: <span class="op">lbu</span> t1, 0x2(a6)</span>
-<span class="code-line" data-site="pc-80000030">    <span class="literal">80000030</span>: <span class="op">beq</span> t1, a2, 0x80000088 &lt;sum_sensor_packet+0x88&gt;</span>
-<span class="code-line">    <span class="literal">80000034</span>: <span class="op">lbu</span> a6, 0x3(a6)</span>
-<span class="code-line" data-site="pc-80000038">    <span class="literal">80000038</span>: <span class="op">beq</span> a6, a2, 0x80000088 &lt;sum_sensor_packet+0x88&gt;</span>
-<span class="code-line">    8000003c: slli    a1, a7, 0x38</span>
-<span class="code-line">    <span class="literal">80000040</span>: srai    a1, a1, 0x3f</span>
-<span class="code-line">    <span class="literal">80000044</span>: <span class="op">and</span> a1, a1, a7</span>
-<span class="code-line">    <span class="literal">80000048</span>: <span class="op">add</span> a1, a5, a1</span>
-<span class="code-line">    8000004c: slli    a5, t0, 0x38</span>
-<span class="code-line">    <span class="literal">80000050</span>: srai    a5, a5, 0x3f</span>
-<span class="code-line">    <span class="literal">80000054</span>: <span class="op">and</span> a5, a5, t0</span>
-<span class="code-line">    <span class="literal">80000058</span>: slli    a7, t1, 0x38</span>
-<span class="code-line">    8000005c: srai    a7, a7, 0x3f</span>
-<span class="code-line">    <span class="literal">80000060</span>: <span class="op">and</span> a7, a7, t1</span>
-<span class="code-line">    <span class="literal">80000064</span>: <span class="op">add</span> a5, a5, a7</span>
-<span class="code-line">    <span class="literal">80000068</span>: <span class="op">add</span> a1, a1, a5</span>
-<span class="code-line">    8000006c: slli    a5, a6, 0x38</span>
-<span class="code-line">    <span class="literal">80000070</span>: srai    a5, a5, 0x3f</span>
-<span class="code-line">    <span class="literal">80000074</span>: <span class="op">and</span> a5, a5, a6</span>
-<span class="code-line">    <span class="literal">80000078</span>: addw    a5, a1, a5</span>
-<span class="code-line">    8000007c: <span class="op">addi</span>    a6, a4, 0x4</span>
-<span class="code-line">    <span class="literal">80000080</span>: <span class="op">mv</span>  a1, a5</span>
-<span class="code-line change" data-site="pc-80000084">    <span class="literal">80000084</span>: <span class="op">bltu</span>    a4, a3, 0x80000010 &lt;sum_sensor_packet+0x10&gt;</span>
-<span class="code-line">    <span class="literal">80000088</span>: <span class="op">mv</span>  a0, a1</span>
-<span class="code-line">    8000008c: <span class="op">ret</span></span></code></pre></article></div></section><section class="example" id="line" role="tabpanel" aria-labelledby="tab-line" hidden>
-       <div class="example-head"><div><h2>Text line counter</h2><p>Count newline bytes in a fixed 128-byte buffer, like the inner scan of wc -l.</p></div><dl><div><dt>Verified count</dt><dd>2 newlines</dd></div><div><dt>Direction misses</dt><dd>7 â†’ 1</dd></div><div><dt>Rocket first-run cycles</dt><dd>1,088 â†’ 1,196</dd></div></dl></div>
+<span class="code-line">    <span class="op">mv</span>   t0, a0</span>
+<span class="code-line">    <span class="op">li</span>   t1, <span class="literal">0</span></span>
+<span class="code-line">    <span class="op">li</span>   t5, <span class="literal">255</span></span>
+<span class="code-line change">    <span class="symbol">.irp</span> i,<span class="literal">0</span>,<span class="literal">1</span>,<span class="literal">2</span>,<span class="literal">3</span>,<span class="literal">4</span>,<span class="literal">5</span>,<span class="literal">6</span>,<span class="literal">7</span>,<span class="literal">8</span>,<span class="literal">9</span>,<span class="literal">10</span>,<span class="literal">11</span>,<span class="literal">12</span>,<span class="literal">13</span>,<span class="literal">14</span>,<span class="literal">15</span></span>
+<span class="code-line">        <span class="op">lbu</span>  t2, \i(t0)</span>
+<span class="code-line" data-site="fault">        <span class="op">beq</span>  t2, t5, <span class="symbol">.Lfault</span></span>
+<span class="code-line change">        <span class="op">srli</span> t4, t2, <span class="literal">7</span></span>
+<span class="code-line change">        <span class="op">neg</span>  t4, t4</span>
+<span class="code-line change">        <span class="op">and</span>  t4, t4, t2</span>
+<span class="code-line">        <span class="op">add</span>  t1, t1, t4</span>
+<span class="code-line">    <span class="symbol">.endr</span></span>
+<span class="code-line">    <span class="op">mv</span>   a0, t1</span>
+<span class="code-line">    <span class="op">ret</span></span>
+<span class="code-line"><span class="symbol">.Lfault</span>:</span>
+<span class="code-line">    <span class="op">li</span>   a0, -<span class="literal">1</span></span>
+<span class="code-line">    <span class="op">ret</span></span></code></pre></article></div></section><section class="example" id="line" role="tabpanel" aria-labelledby="tab-line" hidden>
+       <div class="example-head"><div><h2>Text line counter</h2><p>Count newline bytes in a fixed 128-byte buffer, like the inner scan of wc -l.</p></div><dl><div><dt>Verified count</dt><dd>2 newlines</dd></div><div><dt>Direction misses</dt><dd>7 → 1</dd></div><div><dt>Rocket first-run cycles</dt><dd>1,088 → 1,196</dd></div></dl></div>
        <p class="takeaway">Changing the conditional to exit only at the end reduces misses. The added unconditional jump runs 127 times and raises total execution cycles.</p>
        <div class="comparison"><article class="panel before"><h3><span>Before</span>Equivalent C</h3><pre tabindex="0"><code class="language-c"><span class="code-line"><span class="op">unsigned</span> count_newlines(<span class="op">const</span> <span class="op">unsigned</span> <span class="op">char</span> text[<span class="literal">128</span>])</span>
 <span class="code-line">{</span>
@@ -269,7 +246,7 @@ pre{margin:0;padding:8px 0 10px;overflow:auto;tab-size:4}code{display:inline-blo
 <span class="code-line"><span class="symbol">.Ldone</span>:</span>
 <span class="code-line">    <span class="op">mv</span>   a0, t2</span>
 <span class="code-line">    <span class="op">ret</span></span></code></pre></article></div></section>
-<p class="foot">The compiled sensor comparison uses QEMU for executed RV64I instructions and the FPGA for predictor replay. Line-counter cycle counts come from Rocket simulation.</p>
+<p class="foot">The FPGA replays recorded control transfers. First-run and repeat cycle counts come from separate Rocket simulations.</p>
 </main><script>
 const tabs = Array.from(document.querySelectorAll('[role=tab]'));
 function select(tab, focus = false) {
@@ -390,7 +367,7 @@ el('ask-ai').addEventListener('click', () => {
   if (!proposalTrace || proposalStatus === 'running') return;
   el('ai-review').hidden = false;
   el('ai-review').open = true;
-  el('ai-status').textContent = 'Sending the Before trace and function to Codexâ€¦';
+  el('ai-status').textContent = 'Sending the Before trace and function to Codex…';
   el('ask-ai').disabled = true;
   requestProposal(proposalTrace, 'POST');
 });
@@ -403,7 +380,7 @@ let selectedBranch = null;
 let seenPage = null;
 
 function renderBits(id, bits, highlightedIndex, className) {
-  const boxes = Array.from(bits || 'Â·Â·Â·Â·Â·Â·Â·Â·', (bit, index) => {
+  const boxes = Array.from(bits || '········', (bit, index) => {
     const box = document.createElement('span');
     box.textContent = bit;
     if (index === highlightedIndex) box.className = className;
@@ -430,8 +407,8 @@ function showHeuristic() {
   renderBits('heur-before', result.history, branch ? 7 : -1, 'outgoing');
   renderBits('heur-after', result.history_after, branch ? 0 : -1, 'incoming');
   el('heur-index').textContent = branch ? 'BHT entry ' + result.index : 'BHT bypassed';
-  el('heur-bht').textContent = branch ? (result.predicted === 'T' ? '1' : '0') + ' â†’ ' + (result.actual === 'T' ? '1' : '0') : 'Unchanged';
-  el('heur-write').textContent = branch ? 'Prediction bit â†’ trained bit' : 'Unconditional transfer';
+  el('heur-bht').textContent = branch ? (result.predicted === 'T' ? '1' : '0') + ' → ' + (result.actual === 'T' ? '1' : '0') : 'Unchanged';
+  el('heur-write').textContent = branch ? 'Prediction bit → trained bit' : 'Unconditional transfer';
   el('heur-shift').textContent = branch ? 'Insert actual outcome; drop oldest bit' : 'Unconditional transfer leaves direction history unchanged';
 
   let description;
@@ -441,10 +418,10 @@ function showHeuristic() {
         'A direct jump does not train a direction-table entry or shift the history.';
       break;
     case 'result':
-      description = 'Predicted ' + direction(result.predicted) + ' Â· actual ' + direction(result.actual) + ' Â· ' + result.verdict;
+      description = 'Predicted ' + direction(result.predicted) + ' · actual ' + direction(result.actual) + ' · ' + result.verdict;
       break;
     default:
-      description = result.pc + ' Â· ' + (branch ? 'entry ' + result.index + ' predicted ' + direction(result.predicted) : 'unconditional transfer');
+      description = result.pc + ' · ' + (branch ? 'entry ' + result.index + ' predicted ' + direction(result.predicted) : 'unconditional transfer');
   }
   const heading = document.createElement('strong');
   heading.textContent = heuristicNames[heuristic];
@@ -483,22 +460,22 @@ function updateLive(state) {
   const phase = currentPhase(state);
   const phaseName = phase === 'after' ? 'After' : 'Before';
   el('active-phase').hidden = !phase;
-  el('active-phase').textContent = phase ? phaseName + ' code active Â· SW20 switches version' : '';
+  el('active-phase').textContent = phase ? phaseName + ' code active · SW20 switches version' : '';
   const status = el('live-status');
   status.dataset.wait = state.status === 'waiting';
   status.textContent = state.status === 'waiting' ?
-    'Branch ready Â· Event ' + state.pending.seq + ' of ' + state.pending.total + ' Â· SW23 step / SW4 high auto' :
+    'Branch ready · Event ' + state.pending.seq + ' of ' + state.pending.total + ' · SW23 step / SW4 high auto' :
     state.status === 'starting' ? 'Resetting the predictor for the selected trace.' :
     state.status === 'running' ? 'Receiving FPGA predictions over UART.' :
     state.status === 'complete' ? 'Trace complete. Open its JSON or press SW20 to switch code.' :
-    state.status === 'reset' ? 'SW22 reset Â· Choose an example in the terminal.' :
+    state.status === 'reset' ? 'SW22 reset · Choose an example in the terminal.' :
     state.status === 'stopped' ? 'Replay stopped. Choose a run in the terminal.' :
     state.status === 'error' ? state.error : 'Choose an example in the synced replay terminal.';
   const result = state.result;
   el('live-result').hidden = !result;
   el('live-explanation').textContent = result ? result.explanation : '';
   if (result) {
-    el('live-phase').textContent = phaseName + ' Â· ' + result.seq + '/' + result.total;
+    el('live-phase').textContent = phaseName + ' · ' + result.seq + '/' + result.total;
     el('live-pc').textContent = result.pc;
     el('live-predicted').textContent = direction(result.predicted);
     el('live-actual').textContent = direction(result.actual);
@@ -522,7 +499,7 @@ if (window.location.protocol === 'file:') {
       if (!response.ok) throw Error(response.statusText);
       updateLive(await response.json());
     } catch {
-      el('live-status').textContent = 'Live feed disconnected. Waiting to reconnectâ€¦';
+      el('live-status').textContent = 'Live feed disconnected. Waiting to reconnect…';
       el('live-status').dataset.wait = false;
       el('active-phase').hidden = true;
       clearHighlight();

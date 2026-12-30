@@ -1,5 +1,7 @@
 # RISC-V branch prediction
 
+**[Start here — EDGE setup and demonstration](handoff/instructions.md)** · [Latest three-page bitstream](outputs/windows-fpga-demo/FPGA/edge_combined_three_pages.bit) · [Windows runner](outputs/windows-fpga-demo/)
+
 **How much can a branch trace tell us about the cost of changing code?** We followed predictions through the history table, measured execution separately, and used input fuzzing to study how data changes the outcome.
 
 **[Poster and report handoff](poster/README.md) · [Current four-page paper](outputs/RISC-V-Branch-Prediction-Study.pdf) · [LaTeX source](outputs/RISC-V-Branch-Prediction-Study.tex) · [Download everything](https://github.com/ksu-gitreaper807/riscv-branch-prediction/archive/refs/heads/main.zip)**

@@ -71,17 +71,14 @@ module edge_rocket #(
     wire [1:0] kind = live ? flags[2:1] : 2'b00;
     wire ready, done;
     logic inflight = 0;
-    typedef enum logic [2:0] {PREDICTION, METHODS, CONTEXT, TRAINER, RESULT, TARGET_CHECK} page_t;
+    typedef enum logic [2:0] {PREDICTION = 3'd0, CONTEXT = 3'd2, RESULT = 3'd4} page_t;
     page_t page = RESULT;
     page_t following_page;
     logic page_pending = 0;
     always_comb begin
         case (page)
-            PREDICTION: following_page = METHODS;
-            METHODS: following_page = CONTEXT;
-            CONTEXT: following_page = TRAINER;
-            TRAINER: following_page = RESULT;
-            RESULT: following_page = TARGET_CHECK;
+            PREDICTION: following_page = RESULT;
+            RESULT: following_page = CONTEXT;
             default: following_page = PREDICTION;
         endcase
     end
@@ -187,7 +184,7 @@ module edge_rocket #(
             if (done) begin
                 inflight <= 0;
                 has_result <= 1;
-                page <= buttons[3] ? RESULT : PREDICTION;
+                page <= PREDICTION;
                 if (predicted != issued_actual) begin
                     if (misses_ones == 9) begin
                         misses_ones <= 0;
